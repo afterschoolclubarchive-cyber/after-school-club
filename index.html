@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="After School Club — tus historias de siempre.">
+  <title>After School Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="announcement">TU PROGRAMACIÓN PARA DESPUÉS DE CLASE YA ESTÁ LISTA</div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Inicio de After School Club">
+      <span class="wordmark-icon">ASC</span>
+      <span class="wordmark-text">after school <b>club</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-link active" data-view="home">Inicio</button>
+      <button class="nav-link" data-view="series">Series</button>
+      <button class="nav-link" data-view="movies">Películas</button>
+      <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
+    </nav>
+    <div class="header-note">DESPUÉS DE CLASE · SIEMPRE</div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> UN POCO DE NOSTALGIA NUNCA VIENE MAL</p>
+          <h1>Tus historias<br><em>de siempre.</em></h1>
+          <p class="hero-description">Series, películas y recuerdos a los que siempre apetece volver. Ponte cómodo y elige qué quieres ver.</p>
+          <button class="primary-button" data-view="series">Explorar la colección <span>↗</span></button>
+          <div class="hero-footnote"><span class="footnote-dot" aria-hidden="true"></span> PARA VOLVER A VERLAS SIEMPRE QUE QUIERAS</div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración decorativa de un televisor retro">
+          <div class="sun-shape"></div>
+          <div class="hero-sticker sticker-top">AQUELLOS<br>BUENOS TIEMPOS</div>
+          <div class="tv-set">
+            <div class="tv-screen"><div class="screen-shine"></div><span class="screen-play" aria-hidden="true"></span><span class="screen-caption">EN EMISIÓN</span></div>
+            <div class="tv-controls"><i></i><i></i><i></i></div>
+            <div class="tv-feet"></div>
+          </div>
+          <div class="hero-sticker sticker-bottom">DE VUELTA<br>DEL COLE</div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        </div>
+      </section>
+
+      <section class="welcome-strip">
+        <span class="welcome-mark" aria-hidden="true"></span>
+        <p><b>Ponte cómodo.</b> La programación de después de clase empieza ahora.</p>
+        <span class="welcome-side">NO NECESITAS MANDO</span>
+      </section>
+
+      <section class="collection-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">LO MEJOR DE LO MEJOR</p><h2>Elige tu plan.</h2></div>
+          <span class="section-index">01 / LA COLECCIÓN</span>
+        </div>
+        <div class="mood-grid">
+          <button class="mood-card mood-blue" data-view="series"><span class="mood-number">01</span><span class="mood-icon">▣</span><span class="mood-title">Después<br>de clase</span><span class="mood-link">VER SERIES ↗</span></button>
+          <button class="mood-card mood-coral" data-view="movies"><span class="mood-number">02</span><span class="mood-icon">▤</span><span class="mood-title">Viernes de<br>película</span><span class="mood-link">VER PELÍCULAS ↗</span></button>
+          <button class="mood-card mood-lilac" data-view="my-list"><span class="mood-number">03</span><span class="mood-icon">♡</span><span class="mood-title">Para tenerlo<br>a mano</span><span class="mood-link">ABRIR MI LISTA ↗</span></button>
+        </div>
+      </section>
+
+      <section class="shelf-section">
+        <div class="section-heading compact"><div><p class="eyebrow">UN BUEN LUGAR PARA EMPEZAR</p><h2>Muy pronto en el club.</h2></div><span class="section-index">02 / PRÓXIMAMENTE</span></div>
+        <div class="empty-shelf"><div class="empty-shelf-icon"><span aria-hidden="true">▶</span></div><div><h3>Tu colección empieza aquí.</h3><p>Cuando añadamos los primeros títulos, aparecerán aquí. Construiremos la colección poco a poco, favorita a favorita.</p></div><span class="empty-shelf-label">ESTANTE N.º 001</span></div>
+      </section>
+    </section>
+
+    <section class="view library-view" id="view-series">
+      <div class="page-intro"><p class="eyebrow">CAPÍTULO TRAS CAPÍTULO</p><h1>El rincón de las <em>series.</em></h1><p>Para esas series por las que merecía la pena llegar a casa a tiempo.</p></div>
+      <div class="library-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">Todo</button><button class="filter-tab" data-filter="series">Series</button></div><label class="search-box"><span>⌕</span><input id="series-search" type="search" placeholder="Busca una favorita…" aria-label="Buscar series"></label></div>
+      <div class="catalogue-grid" id="series-grid"></div>
+    </section>
+
+    <section class="view library-view" id="view-movies">
+      <div class="page-intro"><p class="eyebrow">¿UNA PELI MÁS?</p><h1>La sala de <em>cine.</em></h1><p>Para tardes de lluvia, noches de peli y esos clásicos que siempre apetece repetir.</p></div>
+      <div class="library-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">Todo</button><button class="filter-tab" data-filter="movies">Películas</button></div><label class="search-box"><span>⌕</span><input id="movies-search" type="search" placeholder="Busca una favorita…" aria-label="Buscar películas"></label></div>
+      <div class="catalogue-grid" id="movies-grid"></div>
+    </section>
+
+    <section class="view library-view" id="view-my-list">
+      <div class="page-intro"><p class="eyebrow">GUARDADO PARA MÁS TARDE</p><h1>Tu pequeña <em>lista.</em></h1><p>Todas las historias a las que quieres volver.</p></div>
+      <div class="catalogue-grid" id="my-list-grid"></div>
+      <p class="privacy-note">Tu lista se guarda en este navegador y en este dispositivo. No se comparte ni se sincroniza con tus amistades.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-mark" href="#home">ASC</a><p>TUS HISTORIAS DE SIEMPRE.</p><span>HECHO CON UN POCO DE NOSTALGIA</span></footer>
+</body>
+</html>
