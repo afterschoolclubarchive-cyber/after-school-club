@@ -98,6 +98,12 @@ function showView(name) {
   });
   const target = document.getElementById(`view-${name}`);
   if (target) target.classList.add('active');
+  if (name === 'series') {
+    const search = document.getElementById('series-search');
+    const query = (search?.value || '').trim().toLowerCase();
+    const series = demoItems.filter(item => item.kind === 'series' && `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')}`.toLowerCase().includes(query));
+    renderGrid('series-grid', series, query ? 'Todavía no hay títulos que coincidan con esa búsqueda.' : 'Tu estantería de series espera su primer título.');
+  }
   if (name === 'my-list') renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
