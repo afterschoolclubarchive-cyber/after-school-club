@@ -280,3 +280,130 @@ h1,h2,h3,p { margin-top:0; }
   .season-controls { justify-content:flex-start; }
   .season-select-label { flex-wrap:wrap; }
 }
+
+
+/* Versión 11: géneros, TV en directo y pie informativo */
+.main-nav { gap: clamp(9px, 1.8vw, 25px); }
+.nav-link { white-space: nowrap; font-size: 10px; }
+.mood-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 100%; }
+.mood-yellow { background: var(--yellow); }
+.library-toolbar-info { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.clear-filter-button { padding:6px 10px; border:1px solid var(--line); background:transparent; color:var(--navy); font-size:9px; font-weight:900; letter-spacing:.3px; }
+.clear-filter-button:hover { background:#EAE4DA; }
+.card-genre-line { color:#A17978; font-size:8px; line-height:1.45; letter-spacing:.35px; }
+.poster-with-image { background:#D8D2C9; }
+.poster-with-image::before,.poster-with-image::after { display:none; }
+.poster-image { position:absolute; z-index:0; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.poster-with-image .poster-tag { padding:5px 7px; background:rgba(245,240,231,.84); color:var(--navy); }
+.poster-with-image .poster-hover-label { z-index:3; }
+
+/* Catálogo de géneros */
+.genre-catalogue-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.genre-card { position:relative; min-height:190px; padding:22px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; overflow:hidden; border:0; color:var(--navy); text-align:left; transition:transform .2s, box-shadow .2s; }
+.genre-card:hover { transform:translateY(-4px); box-shadow:0 12px 25px rgba(65,70,91,.12); }
+.genre-card-blue { background:linear-gradient(145deg,#C5D8E5,#91B1C9); }
+.genre-card-coral { background:linear-gradient(145deg,#E8B9AC,#D58F89); }
+.genre-card-lilac { background:linear-gradient(145deg,#DDD3E8,#B5A7CC); }
+.genre-card-yellow { background:linear-gradient(145deg,#F0E3B8,#D7C58F); }
+.genre-card-index { position:absolute; top:17px; left:19px; color:rgba(65,70,91,.55); font-size:9px; font-weight:900; letter-spacing:1px; }
+.genre-card-symbol { position:absolute; top:12px; right:19px; color:rgba(65,70,91,.27); font-family:var(--serif); font-size:65px; line-height:1; }
+.genre-card strong { position:relative; z-index:1; font-family:var(--serif); font-size:clamp(20px,2.4vw,27px); font-weight:500; line-height:1.08; }
+.genre-card small { margin-top:8px; color:rgba(48,51,71,.72); font-size:9px; font-weight:700; }
+.genre-card-arrow { margin-top:16px; font-size:8px; font-weight:900; letter-spacing:1px; }
+.genre-footnote { margin:25px 0 0; color:#9691A0; font-size:10px; line-height:1.6; }
+
+/* Espacio reservado para el futuro canal en directo */
+.live-tv-view { max-width:1250px; min-height:70vh; margin:auto; padding:75px clamp(24px,8vw,112px) 100px; }
+.live-tv-panel { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr); gap:clamp(28px,5vw,65px); align-items:center; padding:clamp(22px,4vw,42px); background:#EAE4DA; border:1px solid var(--line); }
+.live-tv-screen-frame { padding:17px; border:7px solid #D99B91; border-radius:28px; background:#E4B0A3; box-shadow:10px 12px 0 rgba(65,70,91,.1); transform:rotate(-1.5deg); }
+.live-tv-screen { min-height:285px; position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; overflow:hidden; border:7px solid #596078; border-radius:18px; background:radial-gradient(circle at 50% 40%,rgba(196,185,213,.38),transparent 40%),linear-gradient(145deg,#66718D,#30374F); color:var(--cream); text-align:center; }
+.live-tv-screen::before,.live-tv-screen::after { content:""; position:absolute; width:130%; height:1px; background:rgba(245,240,231,.09); transform:rotate(-22deg); }
+.live-tv-screen::before { top:35%; }.live-tv-screen::after { top:67%; }
+.live-tv-screen-logo { position:absolute; top:18px; left:20px; color:rgba(245,240,231,.66); font-size:10px; font-weight:900; letter-spacing:2px; }
+.live-tv-screen-message { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.live-soon-badge { padding:6px 9px; background:var(--coral); color:var(--navy); font-size:8px; font-weight:900; letter-spacing:1.5px; }
+.live-tv-screen-message strong { font-family:var(--serif); font-size:clamp(25px,3.8vw,42px); font-weight:500; letter-spacing:1px; }
+.live-tv-screen-message small { color:rgba(245,240,231,.7); font-size:8px; font-weight:900; letter-spacing:3px; }
+.live-tv-screen-static { position:absolute; right:15px; bottom:13px; color:rgba(245,240,231,.48); font-size:7px; font-weight:900; letter-spacing:1.3px; }
+.live-tv-copy h2,.live-tv-guide h2 { margin:0 0 14px; color:var(--navy); font-family:var(--serif); font-size:clamp(29px,4vw,43px); font-weight:500; line-height:1.12; }
+.live-tv-copy > p:not(.eyebrow) { max-width:430px; margin:0 0 20px; color:var(--muted); font-size:12px; line-height:1.8; }
+.live-tv-status { display:flex; align-items:center; gap:9px; margin:0 0 22px; color:#797889; font-size:10px; }
+.status-dot { width:7px; height:7px; border-radius:50%; background:#C58D7C; box-shadow:0 0 0 4px rgba(197,141,124,.13); }
+.live-tv-guide { margin-top:48px; display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:28px; }
+.live-tv-guide .eyebrow { margin-bottom:8px; }
+.live-tv-guide h2 { margin-bottom:0; font-size:30px; }
+.live-guide-empty { min-height:96px; padding:18px 22px; display:flex; align-items:center; gap:16px; border:1px dashed rgba(65,70,91,.27); color:var(--muted); }
+.live-guide-empty > span { color:#B67E79; font-size:23px; }
+.live-guide-empty p { margin:0; font-size:11px; line-height:1.65; }
+
+/* Aviso y contacto al pie de página */
+.site-footer { display:block; padding:28px clamp(24px,6vw,90px) 19px; background:#ECE6DC; border-top:1px solid var(--line); }
+.footer-top-row { display:flex; align-items:center; justify-content:space-between; gap:15px; padding-bottom:19px; border-bottom:1px solid var(--line); }
+.footer-signoff,.footer-made { margin:0; color:#9691A0; font-size:8px; font-weight:900; letter-spacing:1.5px; }
+.footer-legal { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:45px; padding:25px 0 23px; }
+.footer-eyebrow,.footer-contact-label { margin:0 0 8px; color:#A17978; font-size:8px; font-weight:900; letter-spacing:1.5px; }
+.footer-legal-copy h2 { margin:0 0 10px; color:var(--navy); font-family:var(--serif); font-size:24px; font-weight:500; }
+.footer-legal-copy p:not(.footer-eyebrow) { max-width:850px; margin:0 0 9px; color:#777789; font-size:10px; line-height:1.75; }
+.footer-legal-copy a,.footer-contact a { color:#8F5F62; font-weight:700; text-decoration-thickness:1px; text-underline-offset:3px; }
+.footer-legal-copy .footer-legal-small { color:#A19AA1; font-size:9px; }
+.footer-contact { align-self:start; padding:19px; background:#E0D9D0; }
+.footer-contact h3 { margin:0 0 8px; color:var(--navy); font-family:var(--serif); font-size:24px; font-weight:500; }
+.footer-contact a { font-size:10px; line-height:1.6; overflow-wrap:anywhere; }
+.footer-bottom { display:flex; justify-content:space-between; gap:12px; padding-top:14px; border-top:1px solid var(--line); color:#A19AA1; font-size:7px; font-weight:900; letter-spacing:1.4px; }
+
+@media (max-width:900px) {
+  .mood-grid-four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .genre-catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .live-tv-panel { grid-template-columns:1fr; }
+  .live-tv-screen-frame { max-width:620px; width:100%; margin:auto; }
+  .footer-legal { grid-template-columns:minmax(0,1fr) 220px; gap:25px; }
+}
+@media (max-width:800px) {
+  .main-nav { flex-wrap:wrap; justify-content:flex-start; overflow-x:auto; padding-bottom:2px; }
+  .main-nav .nav-link { font-size:9px; }
+}
+@media (max-width:600px) {
+  .genre-catalogue-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .genre-card { min-height:155px; padding:16px; }
+  .live-tv-view { padding-left:20px; padding-right:20px; }
+  .live-tv-screen { min-height:215px; }
+  .live-tv-guide { grid-template-columns:1fr; gap:12px; }
+  .footer-top-row { flex-wrap:wrap; }
+  .footer-signoff { order:3; width:100%; }
+  .footer-made { display:none; }
+  .footer-legal { grid-template-columns:1fr; gap:18px; }
+  .footer-contact { max-width:none; }
+  .footer-bottom { flex-direction:column; }
+}
+@media (max-width:380px) {
+  .main-nav { gap:12px; }
+  .main-nav .nav-link { font-size:8px; }
+  .mood-grid-four { grid-template-columns:1fr; }
+}
+
+
+/* Versión 12: recomendaciones personalizadas, seguir viendo y jerarquía de géneros */
+.home-smart-shelf[hidden] { display:none !important; }
+.home-smart-shelf { padding-top:42px; padding-bottom:35px; }
+.home-smart-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.card-context-label { display:inline-block; margin-bottom:5px; color:#A17978; font-size:8px; font-weight:900; letter-spacing:1.05px; }
+.continue-card .poster { outline:2px solid rgba(65,70,91,.18); outline-offset:-2px; }
+.recommendation-note { margin:-8px 0 17px; color:var(--muted); font-size:10px; line-height:1.65; }
+.genre-catalogue-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
+.genre-entry { display:flex; min-width:0; flex-direction:column; gap:9px; }
+.genre-entry .genre-card { width:100%; min-height:170px; }
+.genre-subgenre-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:0 3px; }
+.genre-subgenre-label { flex:0 0 100%; margin-bottom:1px; color:#9B95A0; font-size:7px; font-weight:900; letter-spacing:1.1px; }
+.genre-subgenre-chip { padding:6px 9px; border:1px solid rgba(65,70,91,.18); border-radius:20px; background:rgba(255,255,255,.25); color:#686B7E; font-size:9px; cursor:pointer; }
+.genre-subgenre-chip:hover,.genre-subgenre-chip:focus-visible { border-color:var(--navy); background:#EAE4DA; color:var(--navy); }
+@media (max-width:900px) {
+  .home-smart-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .genre-catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  .home-smart-shelf { padding-top:32px; padding-bottom:25px; }
+  .home-smart-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .genre-catalogue-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .genre-entry .genre-card { min-height:145px; padding:14px; }
+  .genre-subgenre-chip { font-size:8px; padding:6px 8px; }
+}

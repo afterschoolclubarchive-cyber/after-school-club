@@ -7,9 +7,12 @@ const demoItems = [
     year: '2003',
     episodes: '1 temporada · 52 episodios',
     seasons: [{ number: 1, episodeCount: 52 }],
-    genres: ['Fantasía', 'Música', 'Chicas mágicas', 'Romance'],
+    genres: ['Animación', 'Fantasía', 'Romance', 'Musical'],
+    subgenres: ['Anime', 'Chicas mágicas', 'Sirenas', 'Aventura submarina', 'Romance juvenil', 'Música y canciones'],
+    subgenresByGenre: { 'Animación': ['Anime', 'Chicas mágicas'], 'Fantasía': ['Sirenas', 'Aventura submarina'], 'Romance': ['Romance juvenil'], 'Musical': ['Música y canciones'] },
     synopsis: 'Lucía, princesa sirena del Pacífico Norte, llega al mundo humano para recuperar la perla mágica que confió años atrás a un chico. Con el poder de la música, tendrá que proteger los reinos submarinos de una amenaza creciente.',
     posterClass: 'poster-mermaid',
+    posterImage: '', // Añade aquí una ruta como 'images/mermaid-melody.jpg' para usar una portada fotográfica.
     colour: '#78B9C9',
     // Solo se añadirán fuentes de vídeo cuya inserción y difusión estén autorizadas.
     episodeSources: {}
@@ -26,9 +29,12 @@ const demoItems = [
       { number: 1, episodeCount: 13 },
       { number: 2, episodeCount: 13 }
     ],
-    genres: ['Animación', 'Acción', 'Ciencia ficción', 'Comedia'],
+    genres: ['Animación', 'Acción y aventura', 'Ciencia ficción', 'Comedia'],
+    subgenres: ['Animación de superhéroes', 'Superhéroes', 'Futuro distópico', 'Humor de aventuras'],
+    subgenresByGenre: { 'Animación': ['Animación de superhéroes'], 'Acción y aventura': ['Superhéroes'], 'Ciencia ficción': ['Futuro distópico'], 'Comedia': ['Humor de aventuras'] },
     synopsis: 'En el año 2772, un meteorito transforma a varios habitantes de Acmetrópolis. Seis descendientes futuristas de los Looney Tunes desarrollan poderes especiales y forman un equipo de superhéroes para proteger la ciudad.',
     posterClass: 'poster-loonatics',
+    posterImage: '', // Añade aquí una ruta como 'images/loonatics.jpg' para usar una portada fotográfica.
     colour: '#7785A2',
     episodeSources: {}
   }
@@ -42,6 +48,8 @@ let savedIds = loadSaved();
 let episodeProgress = loadEpisodeProgress();
 let currentItem = null;
 let localVideoObjectUrl = null;
+let activeGenre = '';
+let activeGenreType = 'genre';
 
 function loadSaved() {
   try {
@@ -81,10 +89,10 @@ function getItemProgress(item) {
   const lastSeason = Number(saved.lastSeason) || 1;
   const season = getSeason(item, lastSeason);
   const lastEpisode = Math.min(Number(season.episodeCount || 1), Math.max(1, Number(saved.lastEpisode) || 1));
-  return { lastSeason: Number(season.number), lastEpisode, hasStarted: Boolean(saved.hasStarted) };
+  return { lastSeason: Number(season.number), lastEpisode, hasStarted: Boolean(saved.hasStarted), lastUpdated: Number(saved.lastUpdated) || 0 };
 }
 function setLastEpisode(item, seasonNumber, episodeNumber) {
-  episodeProgress[item.id] = { lastSeason: Number(seasonNumber), lastEpisode: Number(episodeNumber), hasStarted: true };
+  episodeProgress[item.id] = { lastSeason: Number(seasonNumber), lastEpisode: Number(episodeNumber), hasStarted: true, lastUpdated: Date.now() };
   saveEpisodeProgress();
 }
 function updateCount() {
@@ -98,36 +106,126 @@ function showView(name) {
   });
   const target = document.getElementById(`view-${name}`);
   if (target) target.classList.add('active');
-  if (name === 'series') {
-    const search = document.getElementById('series-search');
-    const query = (search?.value || '').trim().toLowerCase();
-    const series = demoItems.filter(item => item.kind === 'series' && `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')}`.toLowerCase().includes(query));
-    renderGrid('series-grid', series, query ? 'Todavía no hay títulos que coincidan con esa búsqueda.' : 'Tu estantería de series espera su primer título.');
-  }
+  if (name === 'home') renderHomeSections();
+  if (name === 'series') renderSeriesView();
+  if (name === 'genres') renderGenres();
   if (name === 'my-list') renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+function getFilteredSeries() {
+  const search = document.getElementById('series-search');
+  const query = (search?.value || '').trim().toLocaleLowerCase('es');
+  return demoItems.filter(item => {
+    if (item.kind !== 'series') return false;
+    const filterValues = activeGenreType === 'subgenre' ? (item.subgenres || []) : (item.genres || []);
+    const matchesGenre = !activeGenre || filterValues.some(value => value.toLocaleLowerCase('es') === activeGenre.toLocaleLowerCase('es'));
+    const searchable = `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')} ${(item.subgenres || []).join(' ')}`.toLocaleLowerCase('es');
+    return matchesGenre && searchable.includes(query);
+  });
+}
+function renderSeriesView() {
+  const series = getFilteredSeries();
+  const countLabel = document.getElementById('series-count-label');
+  const clearFilter = document.getElementById('clear-genre-filter');
+  if (countLabel) {
+    const countText = `${series.length} ${series.length === 1 ? 'SERIE' : 'SERIES'} EN EL CLUB`;
+    countLabel.textContent = activeGenre ? `${countText} · ${activeGenre.toLocaleUpperCase('es')}` : countText;
+  }
+  if (clearFilter) clearFilter.hidden = !activeGenre;
+  const query = (document.getElementById('series-search')?.value || '').trim();
+  const filterLabel = activeGenreType === 'subgenre' ? 'subgénero' : 'género';
+  const emptyText = query ? 'Todavía no hay títulos que coincidan con esa búsqueda.' : activeGenre ? `Todavía no hay series de ${filterLabel} «${activeGenre}».` : 'Tu estantería de series espera su primer título.';
+  renderGrid('series-grid', series, emptyText);
+}
+function renderGenres() {
+  const grid = document.getElementById('genres-grid');
+  if (!grid) return;
+  const byGenre = new Map();
+  demoItems.filter(item => item.kind === 'series').forEach(item => {
+    (item.genres || []).forEach(genre => {
+      if (!byGenre.has(genre)) byGenre.set(genre, { items: [], subgenres: new Set() });
+      const entry = byGenre.get(genre);
+      entry.items.push(item);
+      (item.subgenresByGenre?.[genre] || []).forEach(subgenre => entry.subgenres.add(subgenre));
+    });
+  });
+  const styles = ['genre-card-blue', 'genre-card-coral', 'genre-card-lilac', 'genre-card-yellow'];
+  const entries = [...byGenre.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+  grid.replaceChildren();
+  if (!entries.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-message';
+    empty.textContent = 'Los géneros aparecerán cuando añadamos las primeras series.';
+    grid.appendChild(empty);
+    return;
+  }
+  entries.forEach(([genre, data], index) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'genre-entry';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `genre-card ${styles[index % styles.length]}`;
+    button.dataset.genre = genre;
+    button.innerHTML = `<span class="genre-card-index">${String(index + 1).padStart(2, '0')}</span><span class="genre-card-symbol">✳</span><strong>${escapeHtml(genre)}</strong><small>${data.items.length} ${data.items.length === 1 ? 'serie' : 'series'}</small><span class="genre-card-arrow">EXPLORAR GÉNERO ↗</span>`;
+    button.addEventListener('click', () => applyGenreFilter('genre', genre));
+    wrapper.appendChild(button);
+    if (data.subgenres.size) {
+      const subgenreWrap = document.createElement('div');
+      subgenreWrap.className = 'genre-subgenre-wrap';
+      const label = document.createElement('span');
+      label.className = 'genre-subgenre-label';
+      label.textContent = 'SUBGÉNEROS';
+      subgenreWrap.appendChild(label);
+      [...data.subgenres].sort((a, b) => a.localeCompare(b, 'es')).forEach(subgenre => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'genre-subgenre-chip';
+        chip.textContent = subgenre;
+        chip.addEventListener('click', () => applyGenreFilter('subgenre', subgenre));
+        subgenreWrap.appendChild(chip);
+      });
+      wrapper.appendChild(subgenreWrap);
+    }
+    grid.appendChild(wrapper);
+  });
+}
+function applyGenreFilter(type, value) {
+  activeGenreType = type;
+  activeGenre = value;
+  const search = document.getElementById('series-search');
+  if (search) search.value = '';
+  showView('series');
+}
+
 function posterMarkup(item, colour) {
   const kindLabel = 'SERIE';
+  const rawImage = String(item.posterImage || '').trim();
+  // Las portadas pueden vivir en images/ dentro del repositorio o en una URL HTTPS.
+  const posterImage = rawImage.startsWith('images/') || rawImage.startsWith('https://') ? rawImage : '';
   let art = '<span class="poster-symbol">▶</span>';
-  if (item.posterClass === 'poster-mermaid') {
+  if (!posterImage && item.posterClass === 'poster-mermaid') {
     art = `<span class="mermaid-pearl pearl-one"></span><span class="mermaid-pearl pearl-two"></span><span class="mermaid-pearl pearl-three"></span><div class="mermaid-poster-title"><span>MERMAID</span><strong>MELODY</strong><small>PICHI PICHI PITCH</small></div><span class="mermaid-wave">✧　~　✧</span>`;
-  } else if (item.posterClass === 'poster-loonatics') {
+  } else if (!posterImage && item.posterClass === 'poster-loonatics') {
     art = `<span class="loonatics-orbit orbit-a"></span><span class="loonatics-orbit orbit-b"></span><div class="loonatics-poster-title"><small>THE NEXT GENERATION</small><strong>LOONATICS</strong><span>UNLEASHED</span></div><span class="loonatics-cityline">ACMETRÓPOLIS · 2772</span>`;
   }
-  return `<div class="poster ${escapeHtml(item.posterClass || '')}" style="--poster-colour:${escapeHtml(colour)}"><span class="poster-tag">${kindLabel}</span>${art}<span class="poster-hover-label">ABRIR SERIE</span></div>`;
+  const imageMarkup = posterImage ? `<img class="poster-image" src="${escapeHtml(posterImage)}" alt="Portada de ${escapeHtml(item.title)}" loading="lazy">` : '';
+  return `<div class="poster ${escapeHtml(item.posterClass || '')} ${posterImage ? 'poster-with-image' : ''}" style="--poster-colour:${escapeHtml(colour)}">${imageMarkup}<span class="poster-tag">${kindLabel}</span>${art}<span class="poster-hover-label">ABRIR SERIE</span></div>`;
 }
-function makeCard(item) {
+function makeCard(item, options = {}) {
   const card = document.createElement('article');
-  card.className = 'catalogue-card';
+  card.className = `catalogue-card${options.mode === 'continue' ? ' continue-card' : ''}`;
   const colour = item.colour || palette[Math.abs(item.id.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0)) % palette.length];
   const isSaved = savedIds.includes(item.id);
+  const progress = getItemProgress(item);
+  const contextLabel = options.mode === 'continue'
+    ? `CONTINUAR · ${getSeasons(item).length > 1 ? `T${progress.lastSeason} ` : ''}E${String(progress.lastEpisode).padStart(2, '0')}`
+    : options.mode === 'recommend' ? 'RECOMENDADA PARA TI' : '';
   card.innerHTML = `
     <button class="card-open" type="button" aria-label="Abrir ${escapeHtml(item.title)}">
       ${posterMarkup(item, colour)}
-      <span class="card-title-meta"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small></span>
+      <span class="card-title-meta">${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}<strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small><span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span></span>
     </button>
-    <div class="card-footer"><span class="card-open-hint">ENTRAR EN LA SERIE <span aria-hidden="true">↗</span></span><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
+    <div class="card-footer"><span class="card-open-hint">${options.mode === 'continue' ? 'CONTINUAR VIENDO' : 'ENTRAR EN LA SERIE'} <span aria-hidden="true">↗</span></span><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
   card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
@@ -140,6 +238,45 @@ function openTitle(item) {
   currentItem = item;
   renderTitlePage(item);
   showView('title');
+}
+function getRecommendations() {
+  const series = demoItems.filter(item => item.kind === 'series');
+  if (series.length <= 1) return series;
+  const preferenceSources = series.filter(item => savedIds.includes(item.id) || getItemProgress(item).hasStarted);
+  const sourceIds = new Set(preferenceSources.map(item => item.id));
+  const candidates = series.filter(item => !sourceIds.has(item.id));
+  const pool = candidates.length ? candidates : series;
+  if (!preferenceSources.length) return pool.slice(0, 4);
+
+  const genreAffinity = new Map();
+  const subgenreAffinity = new Map();
+  preferenceSources.forEach(item => {
+    const weight = (savedIds.includes(item.id) ? 4 : 0) + (getItemProgress(item).hasStarted ? 2 : 0);
+    (item.genres || []).forEach(genre => genreAffinity.set(genre, (genreAffinity.get(genre) || 0) + weight));
+    (item.subgenres || []).forEach(subgenre => subgenreAffinity.set(subgenre, (subgenreAffinity.get(subgenre) || 0) + weight));
+  });
+  return pool.map((item, index) => {
+    const genreScore = (item.genres || []).reduce((sum, genre) => sum + (genreAffinity.get(genre) || 0), 0);
+    const subgenreScore = (item.subgenres || []).reduce((sum, subgenre) => sum + (subgenreAffinity.get(subgenre) || 0), 0);
+    return { item, score: genreScore + subgenreScore * 1.5, index };
+  }).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 4).map(entry => entry.item);
+}
+function renderHomeSections() {
+  const continueSection = document.getElementById('home-continue-section');
+  const continueGrid = document.getElementById('home-continue-grid');
+  const started = demoItems.filter(item => item.kind === 'series' && getItemProgress(item).hasStarted)
+    .sort((a, b) => getItemProgress(b).lastUpdated - getItemProgress(a).lastUpdated);
+  if (continueSection && continueGrid) {
+    continueSection.hidden = started.length === 0;
+    continueGrid.replaceChildren();
+    started.forEach(item => continueGrid.appendChild(makeCard(item, { mode: 'continue' })));
+  }
+
+  const recommendedGrid = document.getElementById('home-recommend-grid');
+  if (recommendedGrid) {
+    recommendedGrid.replaceChildren();
+    getRecommendations().forEach(item => recommendedGrid.appendChild(makeCard(item, { mode: 'recommend' })));
+  }
 }
 function makeEpisodeButton(seasonNumber, episodeNumber, activeEpisode) {
   const number = String(episodeNumber).padStart(2, '0');
@@ -398,7 +535,7 @@ function renderEpisodePlayer(item, seasonNumber, episodeNumber) {
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
-function renderGrid(elementId, items, emptyText) {
+function renderGrid(elementId, items, emptyText, options = {}) {
   const grid = document.getElementById(elementId);
   if (!grid) return;
   grid.replaceChildren();
@@ -409,10 +546,12 @@ function renderGrid(elementId, items, emptyText) {
     grid.appendChild(empty);
     return;
   }
-  items.forEach(item => grid.appendChild(makeCard(item)));
+  items.forEach(item => grid.appendChild(makeCard(item, options)));
 }
 function renderAll() {
-  renderGrid('series-grid', demoItems.filter(item => item.kind === 'series'), 'Tu estantería de series espera su primer título.');
+  renderHomeSections();
+  renderSeriesView();
+  renderGenres();
   renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   updateCount();
 }
@@ -427,11 +566,11 @@ document.querySelectorAll('.filter-tab').forEach(button => button.addEventListen
   button.classList.add('active');
 }));
 const seriesSearch = document.getElementById('series-search');
-if (seriesSearch) {
-  seriesSearch.addEventListener('input', event => {
-    const query = event.target.value.toLowerCase();
-    const filtered = demoItems.filter(item => item.kind === 'series' && `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')}`.toLowerCase().includes(query));
-    renderGrid('series-grid', filtered, 'Todavía no hay títulos que coincidan con esa búsqueda.');
-  });
-}
+if (seriesSearch) seriesSearch.addEventListener('input', renderSeriesView);
+const clearGenreFilter = document.getElementById('clear-genre-filter');
+if (clearGenreFilter) clearGenreFilter.addEventListener('click', () => {
+  activeGenre = '';
+  activeGenreType = 'genre';
+  renderSeriesView();
+});
 renderAll();

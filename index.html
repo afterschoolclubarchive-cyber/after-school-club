@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10.1">
-  <script defer src="app.js?v=10.1"></script>
+  <link rel="stylesheet" href="styles.css?v=11.0">
+  <script defer src="app.js?v=11.0"></script>
 </head>
 <body>
   <div class="announcement">TU PROGRAMACIÓN PARA DESPUÉS DE CLASE YA ESTÁ LISTA</div>
@@ -21,6 +21,8 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <button class="nav-link active" data-view="home">Inicio</button>
       <button class="nav-link" data-view="series">Series</button>
+      <button class="nav-link" data-view="genres">Géneros</button>
+      <button class="nav-link" data-view="live-tv">TV en directo</button>
       <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
     </nav>
     <div class="header-note">DESPUÉS DE CLASE · SIEMPRE</div>
@@ -61,10 +63,23 @@
           <div><p class="eyebrow">TU PEQUEÑO UNIVERSO</p><h2>Elige tu rincón.</h2></div>
           <span class="section-index">01 / LA COLECCIÓN</span>
         </div>
-        <div class="mood-grid mood-grid-two">
+        <div class="mood-grid mood-grid-four">
           <button class="mood-card mood-blue" data-view="series"><span class="mood-number">01</span><span class="mood-icon">▣</span><span class="mood-title">Después<br>de clase</span><span class="mood-link">VER SERIES ↗</span></button>
-          <button class="mood-card mood-lilac" data-view="my-list"><span class="mood-number">02</span><span class="mood-icon">♡</span><span class="mood-title">Para tenerlo<br>a mano</span><span class="mood-link">ABRIR MI LISTA ↗</span></button>
+          <button class="mood-card mood-lilac" data-view="genres"><span class="mood-number">02</span><span class="mood-icon">✳</span><span class="mood-title">Por<br>géneros</span><span class="mood-link">EXPLORAR GÉNEROS ↗</span></button>
+          <button class="mood-card mood-coral" data-view="live-tv"><span class="mood-number">03</span><span class="mood-icon">▤</span><span class="mood-title">TV en<br>directo</span><span class="mood-link">VER CANALES ↗</span></button>
+          <button class="mood-card mood-yellow" data-view="my-list"><span class="mood-number">04</span><span class="mood-icon">♡</span><span class="mood-title">Para tenerlo<br>a mano</span><span class="mood-link">ABRIR MI LISTA ↗</span></button>
         </div>
+      </section>
+
+      <section class="shelf-section home-smart-shelf" id="home-continue-section" hidden>
+        <div class="section-heading compact"><div><p class="eyebrow">VUELVE JUSTO DONDE LO DEJASTE</p><h2>Seguir viendo.</h2></div><span class="section-index">TU ACTIVIDAD</span></div>
+        <div class="catalogue-grid home-smart-grid" id="home-continue-grid"></div>
+      </section>
+
+      <section class="shelf-section home-smart-shelf">
+        <div class="section-heading compact"><div><p class="eyebrow">SEGÚN LO QUE TE GUSTA</p><h2>Recomendadas para ti.</h2></div><span class="section-index">EL ALGORITMO DEL CLUB</span></div>
+        <p class="recommendation-note">Al principio verás títulos de la colección. A medida que abras series y las guardes en Mi lista, iremos priorizando las que compartan géneros y subgéneros. Tus preferencias se quedan en este navegador.</p>
+        <div class="catalogue-grid home-smart-grid" id="home-recommend-grid"></div>
       </section>
 
       <section class="shelf-section">
@@ -78,8 +93,41 @@
 
     <section class="view library-view" id="view-series">
       <div class="page-intro"><p class="eyebrow">CAPÍTULO TRAS CAPÍTULO</p><h1>El rincón de las <em>series.</em></h1><p>Para esas series por las que merecía la pena llegar a casa a tiempo.</p></div>
-      <div class="library-toolbar"><span class="library-count-label">2 SERIES EN EL CLUB</span><label class="search-box"><span>⌕</span><input id="series-search" type="search" placeholder="Busca una favorita…" aria-label="Buscar series"></label></div>
+      <div class="library-toolbar">
+        <div class="library-toolbar-info"><span class="library-count-label" id="series-count-label">2 SERIES EN EL CLUB</span><button class="clear-filter-button" id="clear-genre-filter" type="button" hidden>Quitar filtro ×</button></div>
+        <label class="search-box"><span>⌕</span><input id="series-search" type="search" placeholder="Busca una favorita…" aria-label="Buscar series"></label>
+      </div>
       <div class="catalogue-grid" id="series-grid"></div>
+    </section>
+
+    <section class="view library-view" id="view-genres">
+      <div class="page-intro"><p class="eyebrow">ENCUENTRA TU PRÓXIMA HISTORIA</p><h1>Un mundo de <em>géneros.</em></h1><p>Empieza por los géneros generales y descubre sus subgéneros.</p></div>
+      <div class="genre-catalogue-grid" id="genres-grid"></div>
+      <p class="genre-footnote">Los géneros principales reúnen categorías amplias; debajo encontrarás subgéneros más específicos.</p>
+    </section>
+
+    <section class="view live-tv-view" id="view-live-tv">
+      <div class="page-intro"><p class="eyebrow">CAMBIA DE CANAL</p><h1>La televisión del <em>club.</em></h1><p>Un espacio reservado para la programación continua de After School Club.</p></div>
+      <section class="live-tv-panel">
+        <div class="live-tv-screen-frame">
+          <div class="live-tv-screen">
+            <span class="live-tv-screen-logo">ASC</span>
+            <div class="live-tv-screen-message"><span class="live-soon-badge">PRÓXIMAMENTE</span><strong>TV EN DIRECTO</strong><small>AFTER SCHOOL CLUB</small></div>
+            <span class="live-tv-screen-static">SEÑAL EN PREPARACIÓN</span>
+          </div>
+        </div>
+        <div class="live-tv-copy">
+          <p class="eyebrow">CANAL 01 · ASC TV</p>
+          <h2>Tu programación, a tu manera.</h2>
+          <p>Estamos reservando este espacio para crear canales temáticos, horarios y una guía con lo que se está emitiendo y lo que viene después.</p>
+          <div class="live-tv-status"><span class="status-dot"></span><span>Este canal todavía no está emitiendo.</span></div>
+          <button class="primary-button" type="button" data-view="series">Explorar las series <span>↗</span></button>
+        </div>
+      </section>
+      <section class="live-tv-guide">
+        <div><p class="eyebrow">GUÍA DE PROGRAMACIÓN</p><h2>Ahora y a continuación.</h2></div>
+        <div class="live-guide-empty"><span>▤</span><p>La guía aparecerá aquí cuando configuremos la primera emisión.</p></div>
+      </section>
     </section>
 
     <section class="view library-view" id="view-my-list">
@@ -91,6 +139,20 @@
     <section class="view title-view" id="view-title" aria-live="polite"></section>
   </main>
 
-  <footer class="site-footer"><a class="footer-mark" href="#home">ASC</a><p>TUS HISTORIAS DE SIEMPRE.</p><span>HECHO CON UN POCO DE NOSTALGIA</span></footer>
+  <footer class="site-footer">
+    <div class="footer-top-row"><a class="footer-mark" href="#home" aria-label="Volver al inicio">ASC</a><p class="footer-signoff">TUS HISTORIAS DE SIEMPRE · AHORA, EN UN MISMO LUGAR.</p><span class="footer-made">HECHO CON UN POCO DE NOSTALGIA</span></div>
+    <div class="footer-legal">
+      <div class="footer-legal-copy">
+        <p class="footer-eyebrow">UN PROYECTO PERSONAL</p>
+        <h2>Sobre After School Club</h2>
+        <p>After School Club es un proyecto personal, independiente y sin ánimo de lucro, creado por afición. No es una plataforma oficial ni está afiliado, patrocinado o respaldado por productoras, distribuidoras o titulares de derechos.</p>
+        <p>Los derechos de las series, películas, personajes, imágenes, marcas y demás obras pertenecen a sus respectivos titulares. La presencia de un título en esta página no implica que After School Club sea su propietario ni que exista una relación oficial con sus creadores.</p>
+        <p>Si alguien desea solicitar la revisión o retirada de una serie, película o cualquier otro material, puede escribir a <a href="mailto:afterschoolclub.archive@gmail.com">afterschoolclub.archive@gmail.com</a>, indicando la obra y, si es posible, el enlace correspondiente. Revisaremos la petición y tomaremos las medidas oportunas.</p>
+        <p class="footer-legal-small">Este aviso es informativo y no sustituye las autorizaciones necesarias para alojar, reproducir o compartir contenidos.</p>
+      </div>
+      <aside class="footer-contact"><span class="footer-contact-label">¿NECESITAS CONTACTAR?</span><h3>Hablemos.</h3><a href="mailto:afterschoolclub.archive@gmail.com">afterschoolclub.archive@gmail.com ↗</a></aside>
+    </div>
+    <div class="footer-bottom"><span>AFTER SCHOOL CLUB</span><span>UN ARCHIVO PERSONAL DE SERIES Y RECUERDOS</span></div>
+  </footer>
 </body>
 </html>
