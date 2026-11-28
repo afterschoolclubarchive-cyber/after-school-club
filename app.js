@@ -3,17 +3,33 @@ const demoItems = [
     id: 'mermaid-melody-pichi-pichi-pitch',
     kind: 'series',
     title: 'Mermaid Melody: Pichi Pichi Pitch',
-    subtitle: 'Japón · 2003 · 52 episodios',
+    subtitle: 'Japón · 2003 · 1 temporada · 52 episodios',
     year: '2003',
-    episodes: '52 episodios',
-    episodeCount: 52,
+    episodes: '1 temporada · 52 episodios',
+    seasons: [{ number: 1, episodeCount: 52 }],
     genres: ['Fantasía', 'Música', 'Chicas mágicas', 'Romance'],
     synopsis: 'Lucía, princesa sirena del Pacífico Norte, llega al mundo humano para recuperar la perla mágica que confió años atrás a un chico. Con el poder de la música, tendrá que proteger los reinos submarinos de una amenaza creciente.',
     posterClass: 'poster-mermaid',
     colour: '#78B9C9',
-    // Añadiremos aquí únicamente fuentes de vídeo cuya inserción y difusión estén autorizadas.
-    // Vídeo directo: episodeSources: { 1: { type: 'video', url: 'https://...' } }
-    // Reproductor insertable autorizado: { type: 'embed', url: 'https://...' }
+    // Solo se añadirán fuentes de vídeo cuya inserción y difusión estén autorizadas.
+    episodeSources: {}
+  },
+  {
+    id: 'lunaticos-loonatics-unleashed',
+    kind: 'series',
+    title: 'Lunáticos',
+    originalTitle: 'Loonatics Unleashed',
+    subtitle: 'EE. UU. · 2005–2007 · 2 temporadas · 26 episodios',
+    year: '2005–2007',
+    episodes: '2 temporadas · 26 episodios',
+    seasons: [
+      { number: 1, episodeCount: 13 },
+      { number: 2, episodeCount: 13 }
+    ],
+    genres: ['Animación', 'Acción', 'Ciencia ficción', 'Comedia'],
+    synopsis: 'En el año 2772, un meteorito transforma a varios habitantes de Acmetrópolis. Seis descendientes futuristas de los Looney Tunes desarrollan poderes especiales y forman un equipo de superhéroes para proteger la ciudad.',
+    posterClass: 'poster-loonatics',
+    colour: '#7785A2',
     episodeSources: {}
   }
 ];
@@ -50,35 +66,30 @@ function loadEpisodeProgress() {
 }
 function saveEpisodeProgress() {
   try { localStorage.setItem(progressKey, JSON.stringify(episodeProgress)); }
-  catch { /* El seguimiento sigue funcionando durante esta visita aunque no se pueda guardar. */ }
+  catch { /* La web conserva el último episodio durante esta visita aunque no se pueda guardar. */ }
+}
+function getSeasons(item) {
+  if (Array.isArray(item.seasons) && item.seasons.length) return item.seasons;
+  return [{ number: 1, episodeCount: Number(item.episodeCount || 0) }];
+}
+function getSeason(item, seasonNumber) {
+  return getSeasons(item).find(season => Number(season.number) === Number(seasonNumber)) || getSeasons(item)[0];
 }
 function getItemProgress(item) {
   const saved = episodeProgress[item.id] || {};
-  const count = Number(item.episodeCount || 0);
-  const watched = Array.isArray(saved.watched)
-    ? [...new Set(saved.watched.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= count))].sort((a, b) => a - b)
-    : [];
-  const lastEpisode = Math.min(count || 1, Math.max(1, Number(saved.lastEpisode) || 1));
-  return { lastEpisode, watched };
+  const seasons = getSeasons(item);
+  const lastSeason = Number(saved.lastSeason) || 1;
+  const season = getSeason(item, lastSeason);
+  const lastEpisode = Math.min(Number(season.episodeCount || 1), Math.max(1, Number(saved.lastEpisode) || 1));
+  return { lastSeason: Number(season.number), lastEpisode, hasStarted: Boolean(saved.hasStarted) };
 }
-function setLastEpisode(item, episodeNumber) {
-  const progress = getItemProgress(item);
-  episodeProgress[item.id] = { lastEpisode: episodeNumber, watched: progress.watched };
+function setLastEpisode(item, seasonNumber, episodeNumber) {
+  episodeProgress[item.id] = { lastSeason: Number(seasonNumber), lastEpisode: Number(episodeNumber), hasStarted: true };
   saveEpisodeProgress();
-}
-function toggleEpisodeWatched(item, episodeNumber) {
-  const progress = getItemProgress(item);
-  const watched = progress.watched.includes(episodeNumber)
-    ? progress.watched.filter(number => number !== episodeNumber)
-    : [...progress.watched, episodeNumber].sort((a, b) => a - b);
-  episodeProgress[item.id] = { lastEpisode: episodeNumber, watched };
-  saveEpisodeProgress();
-  renderEpisodeList(item, episodeNumber);
-  renderEpisodeActions(item, episodeNumber);
-  updateEpisodeProgress(item);
 }
 function updateCount() {
-  document.getElementById('list-count').textContent = savedIds.length;
+  const count = document.getElementById('list-count');
+  if (count) count.textContent = savedIds.length;
 }
 function showView(name) {
   document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
@@ -91,11 +102,14 @@ function showView(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function posterMarkup(item, colour) {
-  const kindLabel = item.kind === 'movie' ? 'PELÍCULA' : 'SERIE';
-  const art = item.posterClass === 'poster-mermaid'
-    ? `<span class="mermaid-pearl pearl-one"></span><span class="mermaid-pearl pearl-two"></span><span class="mermaid-pearl pearl-three"></span><div class="mermaid-poster-title"><span>MERMAID</span><strong>MELODY</strong><small>PICHI PICHI PITCH</small></div><span class="mermaid-wave">✧　~　✧</span>`
-    : '<span class="poster-symbol">▶</span>';
-  return `<div class="poster ${escapeHtml(item.posterClass || '')}" style="--poster-colour:${escapeHtml(colour)}"><span class="poster-tag">${kindLabel}</span>${art}<span class="poster-hover-label">ABRIR ${kindLabel}</span></div>`;
+  const kindLabel = 'SERIE';
+  let art = '<span class="poster-symbol">▶</span>';
+  if (item.posterClass === 'poster-mermaid') {
+    art = `<span class="mermaid-pearl pearl-one"></span><span class="mermaid-pearl pearl-two"></span><span class="mermaid-pearl pearl-three"></span><div class="mermaid-poster-title"><span>MERMAID</span><strong>MELODY</strong><small>PICHI PICHI PITCH</small></div><span class="mermaid-wave">✧　~　✧</span>`;
+  } else if (item.posterClass === 'poster-loonatics') {
+    art = `<span class="loonatics-orbit orbit-a"></span><span class="loonatics-orbit orbit-b"></span><div class="loonatics-poster-title"><small>THE NEXT GENERATION</small><strong>LOONATICS</strong><span>UNLEASHED</span></div><span class="loonatics-cityline">ACMETRÓPOLIS · 2772</span>`;
+  }
+  return `<div class="poster ${escapeHtml(item.posterClass || '')}" style="--poster-colour:${escapeHtml(colour)}"><span class="poster-tag">${kindLabel}</span>${art}<span class="poster-hover-label">ABRIR SERIE</span></div>`;
 }
 function makeCard(item) {
   const card = document.createElement('article');
@@ -107,7 +121,7 @@ function makeCard(item) {
       ${posterMarkup(item, colour)}
       <span class="card-title-meta"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small></span>
     </button>
-    <div class="card-footer"><span class="card-open-hint">${item.kind === 'movie' ? 'VER PELÍCULA' : 'ENTRAR EN LA SERIE'} <span aria-hidden="true">↗</span></span><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
+    <div class="card-footer"><span class="card-open-hint">ENTRAR EN LA SERIE <span aria-hidden="true">↗</span></span><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
   card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
@@ -121,41 +135,49 @@ function openTitle(item) {
   renderTitlePage(item);
   showView('title');
 }
+function makeEpisodeButton(seasonNumber, episodeNumber, activeEpisode) {
+  const number = String(episodeNumber).padStart(2, '0');
+  return `<button class="episode-button${episodeNumber === activeEpisode ? ' active' : ''}" type="button" data-season="${seasonNumber}" data-episode="${episodeNumber}" aria-label="Temporada ${seasonNumber}, episodio ${number}"><span class="episode-number">${number}</span><span>Episodio ${number}</span><span class="episode-play">▶</span></button>`;
+}
 function renderTitlePage(item) {
   const titleView = document.getElementById('view-title');
   const colour = item.colour || '#9FB6C9';
   const genres = (item.genres || []).map(genre => `<span class="genre-pill">${escapeHtml(genre)}</span>`).join('');
-  const episodeCount = Number(item.episodeCount || 0);
+  const seasons = getSeasons(item);
+  const totalEpisodeCount = seasons.reduce((sum, season) => sum + Number(season.episodeCount || 0), 0);
   const progress = getItemProgress(item);
+  const initialSeason = progress.lastSeason;
   const initialEpisode = progress.lastEpisode;
-  const episodeButtons = Array.from({ length: episodeCount }, (_, index) => {
-    const number = index + 1;
-    const watched = progress.watched.includes(number);
-    return `<button class="episode-button${number === initialEpisode ? ' active' : ''}${watched ? ' watched' : ''}" type="button" data-episode="${number}" aria-label="Episodio ${String(number).padStart(2, '0')}${watched ? ', visto' : ''}"><span class="episode-number">${String(number).padStart(2, '0')}</span><span>Episodio ${String(number).padStart(2, '0')}</span><span class="episode-play">${watched ? '✓' : '▶'}</span></button>`;
-  }).join('');
+  const initialSeasonInfo = getSeason(item, initialSeason);
+  const episodeButtons = Array.from({ length: Number(initialSeasonInfo.episodeCount || 0) }, (_, index) => makeEpisodeButton(initialSeason, index + 1, initialEpisode)).join('');
+  const seasonSelector = seasons.length > 1
+    ? `<label class="season-select-label" for="season-select">Temporada <select id="season-select" class="season-select">${seasons.map(season => `<option value="${season.number}" ${Number(season.number) === initialSeason ? 'selected' : ''}>Temporada ${season.number}</option>`).join('')}</select></label>`
+    : `<span class="single-season-label">Temporada 1</span>`;
+  const continueLabel = progress.hasStarted
+    ? `Continuar · T${initialSeason} E${String(initialEpisode).padStart(2, '0')}`
+    : `Ver episodio 01`;
 
   titleView.innerHTML = `
     <div class="title-page-top"><button class="back-button" type="button" id="back-to-series"><span aria-hidden="true">←</span> Volver a series</button><span class="title-page-kicker">AFTER SCHOOL CLUB · AHORA EN REPRODUCCIÓN</span></div>
     <section class="title-hero">
       <div class="title-poster-wrap">${posterMarkup(item, colour).replace('poster-hover-label', 'poster-hover-label poster-hover-label-hidden')}</div>
       <div class="title-copy">
-        <p class="eyebrow">${item.kind === 'movie' ? 'PELÍCULA DE LA COLECCIÓN' : 'SERIE DE LA COLECCIÓN'}</p>
+        <p class="eyebrow">SERIE DE LA COLECCIÓN</p>
         <h1>${escapeHtml(item.title)}</h1>
         <p class="title-metadata">${escapeHtml(item.year || '')}${item.episodes ? ` <span>·</span> ${escapeHtml(item.episodes)}` : ''}</p>
         <div class="genre-list">${genres}</div>
         <p class="title-synopsis">${escapeHtml(item.synopsis || 'Próximamente añadiremos más información sobre esta historia.')}</p>
-        <div class="title-actions"><button class="title-save-button ${savedIds.includes(item.id) ? 'saved' : ''}" type="button" id="title-save">${savedIds.includes(item.id) ? '♥ En Mi lista' : '♡ Añadir a Mi lista'}</button><button class="title-continue-button" type="button" id="title-continue">▶ ${progress.watched.length || progress.lastEpisode > 1 ? `Continuar · Episodio ${String(initialEpisode).padStart(2, '0')}` : 'Ver episodio 01'}</button></div>
+        <div class="title-actions"><button class="title-save-button ${savedIds.includes(item.id) ? 'saved' : ''}" type="button" id="title-save">${savedIds.includes(item.id) ? '♥ En Mi lista' : '♡ Añadir a Mi lista'}</button><button class="title-continue-button" type="button" id="title-continue">▶ ${continueLabel}</button></div>
       </div>
     </section>
-    ${episodeCount ? `
+    ${totalEpisodeCount ? `
       <section class="watch-section" aria-label="Episodios">
-        <div class="watch-section-heading"><div><p class="eyebrow">ELIGE POR DÓNDE SEGUIR</p><h2>Episodios</h2></div><span>${episodeCount} CAPÍTULOS</span></div>
-        <div class="episode-progress-card"><div class="episode-progress-copy"><strong>Tu progreso</strong><span id="episode-progress-label">${progress.watched.length} de ${episodeCount} episodios vistos</span></div><div class="episode-progress-track" role="progressbar" aria-label="Progreso de episodios vistos" aria-valuemin="0" aria-valuemax="${episodeCount}" aria-valuenow="${progress.watched.length}"><span id="episode-progress-fill" style="width:${(progress.watched.length / episodeCount) * 100}%"></span></div></div>
+        <div class="watch-section-heading"><div><p class="eyebrow">ELIGE POR DÓNDE SEGUIR</p><h2>Episodios</h2></div><span>${totalEpisodeCount} CAPÍTULOS</span></div>
+        <div class="season-controls">${seasonSelector}</div>
         <div class="watch-layout">
           <div class="watch-player-column"><div class="episode-player" id="episode-player" aria-live="polite"></div><div class="episode-actions" id="episode-actions"></div></div>
           <div class="episode-list" id="episode-list" aria-label="Lista de episodios">${episodeButtons}</div>
         </div>
-        <p class="details-note">Tu progreso se guarda en este navegador y dispositivo; no se sincroniza automáticamente con otros dispositivos.</p>
       </section>` : ''}`;
 
   titleView.querySelector('#back-to-series').addEventListener('click', () => showView('series'));
@@ -164,59 +186,67 @@ function renderTitlePage(item) {
     saveSaved();
     renderTitlePage(item);
   });
-  if (episodeCount) {
+  if (totalEpisodeCount) {
+    if (!progress.hasStarted) setLastEpisode(item, initialSeason, initialEpisode);
     titleView.querySelector('#title-continue').addEventListener('click', () => {
       document.getElementById('episode-player').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+    const seasonSelect = titleView.querySelector('#season-select');
+    if (seasonSelect) {
+      seasonSelect.addEventListener('change', () => selectEpisode(item, Number(seasonSelect.value), 1));
+    }
     titleView.querySelectorAll('.episode-button').forEach(button => {
-      button.addEventListener('click', () => selectEpisode(item, Number(button.dataset.episode)));
+      button.addEventListener('click', () => selectEpisode(item, Number(button.dataset.season), Number(button.dataset.episode)));
     });
-    renderEpisodePlayer(item, initialEpisode);
-    renderEpisodeActions(item, initialEpisode);
+    renderEpisodePlayer(item, initialSeason, initialEpisode);
+    renderEpisodeActions(item, initialSeason, initialEpisode);
   }
 }
-function renderEpisodeList(item, activeEpisode) {
+function renderEpisodeList(item, seasonNumber, activeEpisode) {
   const list = document.getElementById('episode-list');
   if (!list) return;
-  const progress = getItemProgress(item);
-  list.innerHTML = Array.from({ length: Number(item.episodeCount || 0) }, (_, index) => {
-    const number = index + 1;
-    const watched = progress.watched.includes(number);
-    return `<button class="episode-button${number === activeEpisode ? ' active' : ''}${watched ? ' watched' : ''}" type="button" data-episode="${number}" aria-label="Episodio ${String(number).padStart(2, '0')}${watched ? ', visto' : ''}"><span class="episode-number">${String(number).padStart(2, '0')}</span><span>Episodio ${String(number).padStart(2, '0')}</span><span class="episode-play">${watched ? '✓' : '▶'}</span></button>`;
-  }).join('');
+  const season = getSeason(item, seasonNumber);
+  list.innerHTML = Array.from({ length: Number(season.episodeCount || 0) }, (_, index) => makeEpisodeButton(Number(season.number), index + 1, activeEpisode)).join('');
   list.querySelectorAll('.episode-button').forEach(button => {
-    button.addEventListener('click', () => selectEpisode(item, Number(button.dataset.episode)));
+    button.addEventListener('click', () => selectEpisode(item, Number(button.dataset.season), Number(button.dataset.episode)));
   });
 }
-function updateEpisodeProgress(item) {
-  const progress = getItemProgress(item);
-  const label = document.getElementById('episode-progress-label');
-  const fill = document.getElementById('episode-progress-fill');
-  const track = fill?.parentElement;
-  const count = Number(item.episodeCount || 0);
-  if (label) label.textContent = `${progress.watched.length} de ${count} episodios vistos`;
-  if (fill) fill.style.width = `${count ? (progress.watched.length / count) * 100 : 0}%`;
-  if (track) track.setAttribute('aria-valuenow', String(progress.watched.length));
-}
-function renderEpisodeActions(item, episodeNumber) {
+function renderEpisodeActions(item, seasonNumber, episodeNumber) {
   const actions = document.getElementById('episode-actions');
   if (!actions) return;
-  const progress = getItemProgress(item);
-  const watched = progress.watched.includes(episodeNumber);
-  const nextEpisode = episodeNumber < Number(item.episodeCount || 0) ? episodeNumber + 1 : null;
-  actions.innerHTML = `<div class="episode-action-meta"><strong>Episodio ${String(episodeNumber).padStart(2, '0')}</strong><span>de ${item.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="mark-watched-button ${watched ? 'is-watched' : ''}" id="mark-episode-watched">${watched ? '✓ Visto' : 'Marcar como visto'}</button><button type="button" class="next-episode-button" id="next-episode" ${nextEpisode ? '' : 'disabled'}>${nextEpisode ? 'Siguiente episodio →' : 'Fin de la serie'}</button></div>`;
-  actions.querySelector('#mark-episode-watched').addEventListener('click', () => toggleEpisodeWatched(item, episodeNumber));
+  const seasons = getSeasons(item);
+  const currentSeason = getSeason(item, seasonNumber);
+  const nextSeason = seasons.find(season => Number(season.number) > Number(currentSeason.number));
+  let buttonLabel = 'Fin de la serie';
+  let nextTarget = null;
+  if (episodeNumber < Number(currentSeason.episodeCount || 0)) {
+    buttonLabel = 'Siguiente episodio →';
+    nextTarget = { season: Number(currentSeason.number), episode: episodeNumber + 1 };
+  } else if (nextSeason) {
+    buttonLabel = 'Siguiente temporada →';
+    nextTarget = { season: Number(nextSeason.number), episode: 1 };
+  }
+  actions.innerHTML = `<div class="episode-action-meta"><strong>T${currentSeason.number} · Episodio ${String(episodeNumber).padStart(2, '0')}</strong><span>de ${currentSeason.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="next-episode-button" id="next-episode" ${nextTarget ? '' : 'disabled'}>${buttonLabel}</button></div>`;
   const nextButton = actions.querySelector('#next-episode');
-  if (nextEpisode) nextButton.addEventListener('click', () => selectEpisode(item, nextEpisode));
+  if (nextTarget) nextButton.addEventListener('click', () => selectEpisode(item, nextTarget.season, nextTarget.episode));
 }
-function selectEpisode(item, episodeNumber) {
-  const safeNumber = Math.min(Number(item.episodeCount || 1), Math.max(1, episodeNumber));
-  setLastEpisode(item, safeNumber);
-  renderEpisodeList(item, safeNumber);
-  renderEpisodePlayer(item, safeNumber);
-  renderEpisodeActions(item, safeNumber);
+function selectEpisode(item, seasonNumber, episodeNumber) {
+  const season = getSeason(item, seasonNumber);
+  const safeSeason = Number(season.number);
+  const safeEpisode = Math.min(Number(season.episodeCount || 1), Math.max(1, episodeNumber));
+  setLastEpisode(item, safeSeason, safeEpisode);
+  const seasonSelect = document.getElementById('season-select');
+  if (seasonSelect) seasonSelect.value = String(safeSeason);
+  renderEpisodeList(item, safeSeason, safeEpisode);
+  renderEpisodePlayer(item, safeSeason, safeEpisode);
+  renderEpisodeActions(item, safeSeason, safeEpisode);
 }
-function driveStorageKey(item, episodeNumber) {
+function driveStorageKey(item, seasonNumber, episodeNumber) {
+  const seasons = getSeasons(item);
+  if (seasons.length === 1) return `${driveLocalPrefix}${item.id}:${episodeNumber}`;
+  return `${driveLocalPrefix}${item.id}:S${seasonNumber}:E${episodeNumber}`;
+}
+function getLegacyDriveStorageKey(item, episodeNumber) {
   return `${driveLocalPrefix}${item.id}:${episodeNumber}`;
 }
 function getDriveFileId(input) {
@@ -234,8 +264,13 @@ function getDriveFileId(input) {
     return null;
   }
 }
-function renderDrivePlayer(player, item, episodeNumber, fileId) {
-  const episodeLabel = `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+function episodeLabelText(item, seasonNumber, episodeNumber) {
+  return getSeasons(item).length > 1
+    ? `Temporada ${seasonNumber} · Episodio ${String(episodeNumber).padStart(2, '0')}`
+    : `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+}
+function renderDrivePlayer(player, item, seasonNumber, episodeNumber, fileId) {
+  const episodeLabel = episodeLabelText(item, seasonNumber, episodeNumber);
   const frame = document.createElement('iframe');
   frame.src = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
   frame.title = `${item.title} — ${episodeLabel}`;
@@ -249,8 +284,8 @@ function renderDrivePlayer(player, item, episodeNumber, fileId) {
   caption.innerHTML = `<span>REPRODUCCIÓN DESDE GOOGLE DRIVE</span><button type="button" class="change-drive-button" id="change-drive-video">Cambiar vídeo</button>`;
   player.replaceChildren(frame, caption);
   caption.querySelector('#change-drive-video').addEventListener('click', () => {
-    try { localStorage.removeItem(driveStorageKey(item, episodeNumber)); } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
-    renderEpisodePlayer(item, episodeNumber);
+    try { localStorage.removeItem(driveStorageKey(item, seasonNumber, episodeNumber)); } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
+    renderEpisodePlayer(item, seasonNumber, episodeNumber);
   });
 }
 function clearLocalVideoUrl() {
@@ -259,22 +294,13 @@ function clearLocalVideoUrl() {
     localVideoObjectUrl = null;
   }
 }
-function markEpisodeWatchedFromPlayback(item, episodeNumber) {
-  const progress = getItemProgress(item);
-  if (!progress.watched.includes(episodeNumber)) {
-    episodeProgress[item.id] = { lastEpisode: episodeNumber, watched: [...progress.watched, episodeNumber].sort((a, b) => a - b) };
-    saveEpisodeProgress();
-    renderEpisodeList(item, episodeNumber);
-    renderEpisodeActions(item, episodeNumber);
-    updateEpisodeProgress(item);
-  }
-}
-function renderEpisodePlayer(item, episodeNumber) {
+function renderEpisodePlayer(item, seasonNumber, episodeNumber) {
   const player = document.getElementById('episode-player');
   if (!player) return;
   clearLocalVideoUrl();
-  const source = item.episodeSources?.[episodeNumber];
-  const episodeLabel = `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+  const sourceKey = getSeasons(item).length > 1 ? `${seasonNumber}:${episodeNumber}` : episodeNumber;
+  const source = item.episodeSources?.[sourceKey];
+  const episodeLabel = episodeLabelText(item, seasonNumber, episodeNumber);
   if (source && source.url) {
     let parsedUrl;
     try { parsedUrl = new URL(source.url); }
@@ -284,31 +310,33 @@ function renderEpisodePlayer(item, episodeNumber) {
       return;
     }
     if (source.type === 'video') {
-      player.innerHTML = `<video controls playsinline preload="metadata" aria-label="${episodeLabel}"><source src="${escapeHtml(parsedUrl.href)}">Tu navegador no puede reproducir este vídeo.</video>`;
-      player.querySelector('video').addEventListener('ended', () => markEpisodeWatchedFromPlayback(item, episodeNumber));
+      player.innerHTML = `<video controls playsinline preload="metadata" aria-label="${escapeHtml(episodeLabel)}"><source src="${escapeHtml(parsedUrl.href)}">Tu navegador no puede reproducir este vídeo.</video>`;
     } else if (source.type === 'embed') {
-      player.innerHTML = `<iframe src="${escapeHtml(parsedUrl.href)}" title="${episodeLabel}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      player.innerHTML = `<iframe src="${escapeHtml(parsedUrl.href)}" title="${escapeHtml(episodeLabel)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
     } else {
       player.textContent = 'El tipo de reproductor todavía no está configurado.';
     }
     return;
   }
   let savedDriveId = null;
-  try { savedDriveId = localStorage.getItem(driveStorageKey(item, episodeNumber)); }
-  catch { /* El usuario todavía puede probar el vídeo local. */ }
+  try {
+    savedDriveId = localStorage.getItem(driveStorageKey(item, seasonNumber, episodeNumber));
+    // Conserva los enlaces guardados en versiones anteriores para las series de una sola temporada.
+    if (!savedDriveId && getSeasons(item).length === 1) savedDriveId = localStorage.getItem(getLegacyDriveStorageKey(item, episodeNumber));
+  } catch { /* El usuario todavía puede probar el vídeo local. */ }
   if (savedDriveId) {
-    renderDrivePlayer(player, item, episodeNumber, savedDriveId);
+    renderDrivePlayer(player, item, seasonNumber, episodeNumber, savedDriveId);
     return;
   }
   player.innerHTML = `
     <div class="player-placeholder player-local-placeholder">
       <span class="player-play-mark">▶</span>
-      <strong>${episodeLabel}</strong>
+      <strong>${escapeHtml(episodeLabel)}</strong>
       <p>Conecta un vídeo de Google Drive para probar la reproducción integrada.</p>
       <label class="drive-link-label" for="drive-video-url">Enlace del vídeo de Drive</label>
       <input class="drive-link-input" id="drive-video-url" type="url" inputmode="url" autocomplete="url" placeholder="https://drive.google.com/file/d/…/view" aria-label="Enlace de Google Drive">
       <button class="local-file-button" type="button" id="connect-drive-video">Conectar vídeo de Drive</button>
-      <small class="local-file-note" id="drive-link-note">Para esta prueba, utiliza un vídeo propio o autorizado. El enlace se guarda solo en este navegador.</small>
+      <small class="local-file-note" id="drive-link-note">Utiliza vídeos propios o autorizados. El enlace se guarda solo en este navegador.</small>
       <div class="player-divider"><span>O BIEN</span></div>
       <button class="local-file-button local-file-button-secondary" type="button" id="choose-local-video">Elegir vídeo desde este Mac</button>
       <input class="local-video-input" id="local-video-file" type="file" accept="video/mp4,.mp4,video/*" aria-label="Seleccionar un vídeo guardado en este Mac">
@@ -325,13 +353,13 @@ function renderEpisodePlayer(item, episodeNumber) {
       driveNote.classList.add('error');
       return;
     }
-    try { localStorage.setItem(driveStorageKey(item, episodeNumber), fileId); }
+    try { localStorage.setItem(driveStorageKey(item, seasonNumber, episodeNumber), fileId); }
     catch {
       driveNote.textContent = 'El navegador no ha permitido guardar el enlace. Puedes volver a intentarlo o usar el reproductor local.';
       driveNote.classList.add('error');
       return;
     }
-    renderEpisodePlayer(item, episodeNumber);
+    renderEpisodePlayer(item, seasonNumber, episodeNumber);
   });
   const chooseButton = player.querySelector('#choose-local-video');
   const fileInput = player.querySelector('#local-video-file');
@@ -354,7 +382,6 @@ function renderEpisodePlayer(item, episodeNumber) {
     video.preload = 'metadata';
     video.setAttribute('aria-label', `${episodeLabel}: vídeo local`);
     video.src = localVideoObjectUrl;
-    video.addEventListener('ended', () => markEpisodeWatchedFromPlayback(item, episodeNumber));
     const caption = document.createElement('p');
     caption.className = 'local-video-caption';
     caption.textContent = `Reproduciendo desde este Mac: ${file.name}`;
@@ -367,6 +394,7 @@ function escapeHtml(value) {
 }
 function renderGrid(elementId, items, emptyText) {
   const grid = document.getElementById(elementId);
+  if (!grid) return;
   grid.replaceChildren();
   if (!items.length) {
     const empty = document.createElement('div');
@@ -379,7 +407,6 @@ function renderGrid(elementId, items, emptyText) {
 }
 function renderAll() {
   renderGrid('series-grid', demoItems.filter(item => item.kind === 'series'), 'Tu estantería de series espera su primer título.');
-  renderGrid('movies-grid', demoItems.filter(item => item.kind === 'movie'), 'Tu sala de cine espera su primera película.');
   renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   updateCount();
 }
@@ -393,12 +420,12 @@ document.querySelectorAll('.filter-tab').forEach(button => button.addEventListen
   button.parentElement.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
   button.classList.add('active');
 }));
-['series-search', 'movies-search'].forEach(id => {
-  document.getElementById(id).addEventListener('input', event => {
+const seriesSearch = document.getElementById('series-search');
+if (seriesSearch) {
+  seriesSearch.addEventListener('input', event => {
     const query = event.target.value.toLowerCase();
-    const kind = id.startsWith('series') ? 'series' : 'movie';
-    const filtered = demoItems.filter(item => item.kind === kind && `${item.title} ${item.subtitle || ''} ${(item.genres || []).join(' ')}`.toLowerCase().includes(query));
-    renderGrid(kind === 'series' ? 'series-grid' : 'movies-grid', filtered, 'Todavía no hay títulos que coincidan con esa búsqueda.');
+    const filtered = demoItems.filter(item => item.kind === 'series' && `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')}`.toLowerCase().includes(query));
+    renderGrid('series-grid', filtered, 'Todavía no hay títulos que coincidan con esa búsqueda.');
   });
-});
+}
 renderAll();

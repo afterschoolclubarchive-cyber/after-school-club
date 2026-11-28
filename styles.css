@@ -222,27 +222,61 @@ h1,h2,h3,p { margin-top:0; }
 .title-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 .title-continue-button { padding:10px 15px; border:1px solid var(--navy); background:var(--navy); color:var(--cream); font-size:10px; font-weight:900; letter-spacing:.35px; cursor:pointer; }
 .title-continue-button:hover { background:#555B73; }
-.episode-progress-card { margin:0 0 17px; padding:15px 17px; border:1px solid var(--line); background:rgba(255,255,255,.28); }
-.episode-progress-copy { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:10px; color:var(--navy); }
-.episode-progress-copy strong { font-family:var(--serif); font-size:17px; font-weight:500; }
-.episode-progress-copy span { color:var(--muted); font-size:10px; }
-.episode-progress-track { height:6px; overflow:hidden; background:rgba(65,70,91,.12); }
-.episode-progress-track span { display:block; height:100%; background:#B67E79; transition:width .2s ease; }
 .watch-player-column { min-width:0; }
 .episode-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 13px; border:1px solid var(--line); border-top:0; background:#EAE4DA; }
 .episode-action-meta { display:flex; align-items:baseline; gap:5px; color:var(--navy); white-space:nowrap; }
 .episode-action-meta strong { font-family:var(--serif); font-size:17px; font-weight:500; }
 .episode-action-meta span { color:var(--muted); font-size:10px; }
 .episode-action-buttons { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
-.mark-watched-button,.next-episode-button { padding:9px 11px; border:1px solid var(--navy); background:transparent; color:var(--navy); font-size:9px; font-weight:900; letter-spacing:.2px; cursor:pointer; }
-.mark-watched-button.is-watched { border-color:#81917D; background:#E0E7D9; color:#465644; }
+.next-episode-button { padding:9px 11px; border:1px solid var(--navy); background:transparent; color:var(--navy); font-size:9px; font-weight:900; letter-spacing:.2px; cursor:pointer; }
 .next-episode-button { background:var(--navy); color:var(--cream); }
 .next-episode-button:disabled { border-color:rgba(65,70,91,.2); background:rgba(65,70,91,.08); color:var(--muted); cursor:default; }
-.episode-button.watched .episode-number { color:#81917D; }
-.episode-button.watched .episode-play { opacity:1; color:#81917D; }
-.episode-button.active.watched .episode-number,.episode-button.active.watched .episode-play { color:var(--yellow); }
 @media (max-width:700px) {
-  .episode-progress-copy { align-items:flex-start; flex-direction:column; gap:4px; }
   .episode-actions { align-items:flex-start; flex-direction:column; }
   .episode-action-buttons { width:100%; justify-content:flex-start; }
+}
+
+/* Versión centrada en series: se retira temporalmente la sección de películas */
+.mood-grid-two { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:860px; }
+.home-feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.home-feature-grid .empty-shelf { min-width:0; align-items:flex-start; padding:20px; }
+.home-feature-grid .empty-shelf p { max-width:360px; }
+.loonatics-shelf-icon { background:#E0E2E9; color:#66728E; }
+.library-count-label { color:#9B95A0; font-size:9px; font-weight:900; letter-spacing:1.2px; }
+
+/* Carátula gráfica original para Lunáticos */
+.poster-loonatics {
+  min-height:290px;
+  aspect-ratio:3/4;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(245,240,231,.18) 0 2%, transparent 2.7%),
+    radial-gradient(ellipse at 50% 105%, rgba(13,20,43,.85) 0 30%, transparent 65%),
+    linear-gradient(155deg,#A9AFC5 0%,#647493 42%,#343B59 100%);
+}
+.poster-loonatics::before { width:82%; border-color:rgba(245,240,231,.32); box-shadow:0 0 0 18px rgba(245,240,231,.05),0 0 0 38px rgba(245,240,231,.035); }
+.poster-loonatics::after { width:53%; border-color:rgba(245,240,231,.26); }
+.poster-loonatics .poster-tag { color:#30374F; }
+.loonatics-orbit { position:absolute; z-index:1; display:block; border:1px solid rgba(245,240,231,.35); border-radius:50%; }
+.orbit-a { width:72%; aspect-ratio:1; transform:rotate(-25deg) scaleY(.55); }
+.orbit-b { width:86%; aspect-ratio:1; transform:rotate(38deg) scaleY(.42); }
+.loonatics-poster-title { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; color:#F8F3E9; text-align:center; text-shadow:0 3px 14px rgba(18,24,44,.4); }
+.loonatics-poster-title small { font-size:7px; font-weight:900; letter-spacing:2.4px; }
+.loonatics-poster-title strong { margin-top:5px; font-family:var(--serif); font-size:clamp(28px,3.8vw,42px); font-weight:700; line-height:.95; letter-spacing:1px; }
+.loonatics-poster-title span { margin-top:7px; font-size:11px; font-weight:900; letter-spacing:5px; }
+.loonatics-cityline { position:absolute; z-index:2; bottom:17px; left:0; right:0; color:rgba(248,243,233,.76); text-align:center; font-size:7px; font-weight:900; letter-spacing:2px; }
+
+/* Selector de temporadas */
+.season-controls { display:flex; justify-content:flex-end; align-items:center; margin:-4px 0 16px; }
+.season-select-label { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:10px; font-weight:900; letter-spacing:.5px; }
+.season-select { min-width:145px; padding:9px 30px 9px 11px; border:1px solid var(--line); border-radius:0; background:#F8F4EC; color:var(--navy); font:700 11px Lato,sans-serif; cursor:pointer; }
+.single-season-label { color:var(--muted); font-size:10px; font-weight:900; letter-spacing:.5px; }
+@media (max-width:800px) {
+  .mood-grid-two { grid-template-columns:1fr; }
+  .home-feature-grid { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+  .home-feature-grid .empty-shelf { padding:17px; }
+  .season-controls { justify-content:flex-start; }
+  .season-select-label { flex-wrap:wrap; }
 }
