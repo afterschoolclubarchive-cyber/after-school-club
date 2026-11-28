@@ -6,10 +6,15 @@ const demoItems = [
     subtitle: 'Japón · 2003 · 52 episodios',
     year: '2003',
     episodes: '52 episodios',
+    episodeCount: 52,
     genres: ['Fantasía', 'Música', 'Chicas mágicas', 'Romance'],
     synopsis: 'Lucía, princesa sirena del Pacífico Norte, llega al mundo humano para recuperar la perla mágica que confió años atrás a un chico. Con el poder de la música, tendrá que proteger los reinos submarinos de una amenaza creciente.',
     posterClass: 'poster-mermaid',
-    colour: '#78B9C9'
+    colour: '#78B9C9',
+    // Añadiremos aquí únicamente fuentes de vídeo que tengas autorización para insertar y compartir.
+    // Ejemplo de vídeo directo: episodeSources: { 1: { type: 'video', url: 'https://...' } }
+    // Ejemplo de reproductor insertable autorizado: { type: 'embed', url: 'https://...' }
+    episodeSources: {}
   }
 ];
 
@@ -66,6 +71,12 @@ function makeCard(item) {
 }
 function openDetails(item) {
   const genres = (item.genres || []).map(genre => `<span class="genre-pill">${escapeHtml(genre)}</span>`).join('');
+  const episodeCount = Number(item.episodeCount || 0);
+  const episodeButtons = Array.from({ length: episodeCount }, (_, index) => {
+    const number = index + 1;
+    return `<button class="episode-button${number === 1 ? ' active' : ''}" type="button" data-episode="${number}">Episodio ${String(number).padStart(2, '0')}</button>`;
+  }).join('');
+
   dialogContent.innerHTML = `
     <p class="eyebrow">FICHA DE LA SERIE</p>
     <h2 id="details-title">${escapeHtml(item.title)}</h2>
@@ -73,8 +84,50 @@ function openDetails(item) {
     <div class="genre-list">${genres}</div>
     <h3>De qué va</h3>
     <p class="details-synopsis">${escapeHtml(item.synopsis || 'Próximamente añadiremos más información sobre esta historia.')}</p>
-    <p class="details-note">Ficha informativa. Los episodios no están alojados en esta web.</p>`;
+    ${episodeCount ? `
+      <section class="episode-section" aria-label="Episodios">
+        <div class="episode-section-heading"><div><p class="eyebrow">ELIGE POR DÓNDE EMPEZAR</p><h3>Episodios</h3></div><span>${episodeCount} CAPÍTULOS</span></div>
+        <div class="episode-layout">
+          <div class="episode-player" id="episode-player" aria-live="polite"></div>
+          <div class="episode-list" aria-label="Lista de episodios">${episodeButtons}</div>
+        </div>
+        <p class="details-note">El reproductor está preparado. Para activar la reproducción tendremos que conectar una fuente de vídeo cuya inserción y difusión estén autorizadas. Los archivos de vídeo no se guardan en GitHub.</p>
+      </section>` : ''}`;
+
+  dialogContent.querySelectorAll('.episode-button').forEach(button => {
+    button.addEventListener('click', () => {
+      dialogContent.querySelectorAll('.episode-button').forEach(other => other.classList.remove('active'));
+      button.classList.add('active');
+      renderEpisodePlayer(item, Number(button.dataset.episode));
+    });
+  });
+  if (episodeCount) renderEpisodePlayer(item, 1);
   if (typeof detailsDialog.showModal === 'function') detailsDialog.showModal();
+}
+function renderEpisodePlayer(item, episodeNumber) {
+  const player = document.getElementById('episode-player');
+  if (!player) return;
+  const source = item.episodeSources?.[episodeNumber];
+  const episodeLabel = `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+
+  if (!source || !source.url) {
+    player.innerHTML = `<div class="player-placeholder"><span class="player-play-mark">▶</span><strong>${episodeLabel}</strong><p>Este episodio todavía no tiene un vídeo conectado.</p><small>Cuando añadamos una fuente autorizada, podrás verlo aquí sin salir de After School Club.</small></div>`;
+    return;
+  }
+  let parsedUrl;
+  try { parsedUrl = new URL(source.url); }
+  catch { player.textContent = 'La dirección del vídeo no es válida.'; return; }
+  if (parsedUrl.protocol !== 'https:') {
+    player.textContent = 'Por seguridad, el reproductor solo admite direcciones HTTPS.';
+    return;
+  }
+  if (source.type === 'video') {
+    player.innerHTML = `<video controls playsinline preload="metadata" aria-label="${episodeLabel}"><source src="${escapeHtml(parsedUrl.href)}">Tu navegador no puede reproducir este vídeo.</video>`;
+  } else if (source.type === 'embed') {
+    player.innerHTML = `<iframe src="${escapeHtml(parsedUrl.href)}" title="${episodeLabel}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  } else {
+    player.textContent = 'El tipo de reproductor todavía no está configurado.';
+  }
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
