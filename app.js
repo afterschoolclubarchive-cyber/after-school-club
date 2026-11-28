@@ -20,6 +20,7 @@ const demoItems = [
 ];
 
 const savedKey = 'after-school-club-my-list';
+const driveLocalPrefix = 'after-school-club-drive-local:';
 const palette = ['#9FB6C9', '#D99B91', '#C4B9D5', '#D7C58F', '#8290A4', '#B4B5A0'];
 let savedIds = loadSaved();
 let currentItem = null;
@@ -129,30 +130,154 @@ function renderTitlePage(item) {
   });
   if (episodeCount) renderEpisodePlayer(item, 1);
 }
+function driveStorageKey(item, episodeNumber) {
+  return `${driveLocalPrefix}${item.id}:${episodeNumber}`;
+}
+
+function getDriveFileId(input) {
+  if (!input) return null;
+  let value = String(input).trim();
+  // También admite que se pegue el código iframe que ofrece Google Drive.
+  const srcMatch = value.match(/src=["']([^"']+)["']/i);
+  if (srcMatch) value = srcMatch[1];
+
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:' || !['drive.google.com', 'docs.google.com'].includes(parsed.hostname)) {
+      return null;
+    }
+    const pathMatch = parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const id = pathMatch?.[1] || parsed.searchParams.get('id');
+    return id && /^[a-zA-Z0-9_-]{10,}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderDrivePlayer(player, item, episodeNumber, fileId) {
+  const episodeLabel = `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+  const frame = document.createElement('iframe');
+  frame.src = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
+  frame.title = `${item.title} — ${episodeLabel}`;
+  frame.allow = 'autoplay; fullscreen; picture-in-picture';
+  frame.allowFullscreen = true;
+  frame.loading = 'lazy';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.className = 'drive-video-frame';
+
+  const caption = document.createElement('div');
+  caption.className = 'drive-video-caption';
+  caption.innerHTML = `<span>REPRODUCCIÓN DESDE GOOGLE DRIVE</span><button type="button" class="change-drive-button" id="change-drive-video">Cambiar vídeo</button>`;
+  player.replaceChildren(frame, caption);
+  caption.querySelector('#change-drive-video').addEventListener('click', () => {
+    try { localStorage.removeItem(driveStorageKey(item, episodeNumber)); } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
+    renderEpisodePlayer(item, episodeNumber);
+  });
+}
+
 function renderEpisodePlayer(item, episodeNumber) {
   const player = document.getElementById('episode-player');
   if (!player) return;
+  clearLocalVideoUrl();
   const source = item.episodeSources?.[episodeNumber];
   const episodeLabel = `Episodio ${String(episodeNumber).padStart(2, '0')}`;
-  if (!source || !source.url) {
-    player.innerHTML = `<div class="player-placeholder"><span class="player-play-mark">▶</span><strong>${episodeLabel}</strong><p>Este episodio todavía no tiene un vídeo conectado.</p><small>Cuando añadamos una fuente autorizada, podrás verlo aquí sin salir de After School Club.</small></div>`;
+
+  // Las fuentes fijadas en el catálogo se reservan para vídeos con permiso de inserción.
+  if (source && source.url) {
+    let parsedUrl;
+    try { parsedUrl = new URL(source.url); }
+    catch { player.textContent = 'La dirección del vídeo no es válida.'; return; }
+    if (parsedUrl.protocol !== 'https:') {
+      player.textContent = 'Por seguridad, el reproductor solo admite direcciones HTTPS.';
+      return;
+    }
+    if (source.type === 'video') {
+      player.innerHTML = `<video controls playsinline preload="metadata" aria-label="${episodeLabel}"><source src="${escapeHtml(parsedUrl.href)}">Tu navegador no puede reproducir este vídeo.</video>`;
+    } else if (source.type === 'embed') {
+      player.innerHTML = `<iframe src="${escapeHtml(parsedUrl.href)}" title="${episodeLabel}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    } else {
+      player.textContent = 'El tipo de reproductor todavía no está configurado.';
+    }
     return;
   }
-  let parsedUrl;
-  try { parsedUrl = new URL(source.url); }
-  catch { player.textContent = 'La dirección del vídeo no es válida.'; return; }
-  if (parsedUrl.protocol !== 'https:') {
-    player.textContent = 'Por seguridad, el reproductor solo admite direcciones HTTPS.';
+
+  // Para esta prueba, el ID de Drive se guarda solo en el almacenamiento local de este navegador.
+  let savedDriveId = null;
+  try { savedDriveId = localStorage.getItem(driveStorageKey(item, episodeNumber)); }
+  catch { /* El usuario todavía puede probar el vídeo local. */ }
+  if (savedDriveId) {
+    renderDrivePlayer(player, item, episodeNumber, savedDriveId);
     return;
   }
-  if (source.type === 'video') {
-    player.innerHTML = `<video controls playsinline preload="metadata" aria-label="${episodeLabel}"><source src="${escapeHtml(parsedUrl.href)}">Tu navegador no puede reproducir este vídeo.</video>`;
-  } else if (source.type === 'embed') {
-    player.innerHTML = `<iframe src="${escapeHtml(parsedUrl.href)}" title="${episodeLabel}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  } else {
-    player.textContent = 'El tipo de reproductor todavía no está configurado.';
-  }
+
+  player.innerHTML = `
+    <div class="player-placeholder player-local-placeholder">
+      <span class="player-play-mark">▶</span>
+      <strong>${episodeLabel}</strong>
+      <p>Conecta un vídeo de Google Drive para probar la reproducción integrada.</p>
+      <label class="drive-link-label" for="drive-video-url">Enlace del vídeo de Drive</label>
+      <input class="drive-link-input" id="drive-video-url" type="url" inputmode="url" autocomplete="url" placeholder="https://drive.google.com/file/d/…/view" aria-label="Enlace de Google Drive">
+      <button class="local-file-button" type="button" id="connect-drive-video">Conectar vídeo de Drive</button>
+      <small class="local-file-note" id="drive-link-note">Para esta prueba, utiliza un vídeo propio o autorizado y mantenlo con acceso restringido a tu cuenta. El enlace se guarda solo en este navegador.</small>
+      <div class="player-divider"><span>O BIEN</span></div>
+      <button class="local-file-button local-file-button-secondary" type="button" id="choose-local-video">Elegir vídeo desde este Mac</button>
+      <input class="local-video-input" id="local-video-file" type="file" accept="video/mp4,.mp4,video/*" aria-label="Seleccionar un vídeo guardado en este Mac">
+      <small class="local-file-note">La opción local no sube ni comparte el archivo.</small>
+    </div>`;
+
+  const connectButton = player.querySelector('#connect-drive-video');
+  const driveInput = player.querySelector('#drive-video-url');
+  const driveNote = player.querySelector('#drive-link-note');
+  connectButton.addEventListener('click', () => {
+    const fileId = getDriveFileId(driveInput.value);
+    if (!fileId) {
+      driveNote.textContent = 'No reconozco ese enlace. Pega el enlace de uso compartido o el código de inserción de un archivo de Google Drive.';
+      driveNote.classList.add('error');
+      return;
+    }
+    try {
+      localStorage.setItem(driveStorageKey(item, episodeNumber), fileId);
+    } catch {
+      driveNote.textContent = 'El navegador no ha permitido guardar el enlace. Puedes volver a intentarlo o usar el reproductor local.';
+      driveNote.classList.add('error');
+      return;
+    }
+    renderEpisodePlayer(item, episodeNumber);
+  });
+
+  const chooseButton = player.querySelector('#choose-local-video');
+  const fileInput = player.querySelector('#local-video-file');
+  chooseButton.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const looksLikeVideo = file.type.startsWith('video/') || /\.(mp4|m4v|mov|webm|ogv|avi|mkv)$/i.test(file.name);
+    if (!looksLikeVideo) {
+      const note = player.querySelector('.local-file-note:last-child');
+      if (note) note.textContent = 'Ese archivo no parece ser un vídeo. Selecciona un archivo MP4 u otro formato de vídeo.';
+      return;
+    }
+
+    clearLocalVideoUrl();
+    localVideoObjectUrl = URL.createObjectURL(file);
+    player.replaceChildren();
+
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', `${episodeLabel}: vídeo local`);
+    video.src = localVideoObjectUrl;
+
+    const caption = document.createElement('p');
+    caption.className = 'local-video-caption';
+    caption.textContent = `Reproduciendo desde este Mac: ${file.name}`;
+
+    player.append(video, caption);
+    video.load();
+  });
 }
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
