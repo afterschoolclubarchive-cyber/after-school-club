@@ -67,3 +67,42 @@ h1,h2,h3,p { margin-top:0; }
 .site-footer { min-height:100px; padding:25px clamp(24px,6vw,90px); display:flex; align-items:center; justify-content:space-between; gap:15px; border-top:1px solid var(--line); }.footer-mark { color:var(--navy); font-family:var(--serif); font-size:21px; text-decoration:none; }.site-footer p,.site-footer span { margin:0; color:#9691A0; font-size:8px; font-weight:900; letter-spacing:1.5px; }
 @media (max-width:800px) { .site-header { height:auto; min-height:78px; flex-wrap:wrap; padding-top:15px; padding-bottom:13px; gap:12px; }.wordmark { min-width:0; }.header-note { display:none; }.main-nav { order:3; width:100%; justify-content:space-between; gap:8px; }.hero { grid-template-columns:1fr; padding-top:55px; gap:5px; }.hero-art { height:330px; }.hero h1 { font-size:65px; }.mood-grid { grid-template-columns:1fr; }.mood-card { min-height:155px; }.section-index { display:none; }.catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.welcome-side { display:none; } }
 @media (max-width:480px) { .announcement { font-size:8px; letter-spacing:1.4px; }.hero { padding-left:22px; padding-right:22px; }.hero h1 { font-size:57px; }.hero-art { transform:scale(.88); margin:-10px -20px; }.welcome-strip { padding-left:22px; padding-right:22px; }.collection-section,.shelf-section,.library-view { padding-left:22px; padding-right:22px; }.section-heading h2 { font-size:30px; }.empty-shelf { align-items:flex-start; padding:17px; }.empty-shelf-label { display:none; }.library-toolbar { align-items:flex-start; flex-direction:column; }.search-box input { width:260px; }.catalogue-grid { grid-template-columns:1fr 1fr; gap:12px; }.card-meta h3 { font-size:16px; }.site-footer { flex-wrap:wrap; }.site-footer span { display:none; } }
+
+/* Catálogo inicial: Mermaid Melody */
+.poster { background: var(--poster-colour, #9FB6C9); }
+.poster-mermaid {
+  min-height: 290px;
+  aspect-ratio: 3 / 4;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(233, 246, 238, .62) 0 2%, transparent 2.7%),
+    radial-gradient(ellipse at 82% 18%, rgba(255,255,255,.32) 0 1.5%, transparent 2.5%),
+    linear-gradient(155deg, #B5E2E3 0%, #72B7C7 43%, #526C9A 100%);
+}
+.poster-mermaid::before { width: 82%; border-color: rgba(255,255,255,.42); box-shadow: 0 0 0 18px rgba(255,255,255,.055), 0 0 0 38px rgba(255,255,255,.045); }
+.poster-mermaid::after { width: 53%; border-color: rgba(255,255,255,.3); }
+.poster-mermaid .poster-tag { color: #35556C; }
+.mermaid-pearl { position:absolute; z-index:1; display:block; width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 32% 28%, #fff 0 8%, #F8F3E9 35%, #D7DFF0 72%, #91B8C6 100%); box-shadow:0 3px 12px rgba(40,70,100,.18); }
+.pearl-one { top:22%; left:17%; width:12px; height:12px; }
+.pearl-two { right:15%; top:34%; width:22px; height:22px; }
+.pearl-three { bottom:16%; left:22%; width:14px; height:14px; }
+.mermaid-poster-title { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:0; color:#FFFDF5; text-align:center; text-shadow:0 2px 12px rgba(35,65,95,.22); }
+.mermaid-poster-title span { font-size:clamp(15px,2vw,22px); font-weight:400; letter-spacing:5px; }
+.mermaid-poster-title strong { font-family:var(--serif); font-size:clamp(33px,4vw,47px); font-weight:500; line-height:.98; letter-spacing:1px; }
+.mermaid-poster-title small { margin-top:11px; font-size:8px; font-weight:900; letter-spacing:3px; }
+.mermaid-wave { position:absolute; z-index:2; bottom:13px; right:17px; color:rgba(255,255,255,.78); font-size:15px; letter-spacing:2px; }
+.card-actions { display:flex; align-items:center; justify-content:space-between; margin-top:10px; }
+.details-button { padding:8px 0; border:0; background:transparent; color:var(--navy); font-size:10px; font-weight:900; letter-spacing:.5px; cursor:pointer; }
+.details-button span { margin-left:5px; color:#B67E79; }
+.shelf-link { margin-top:10px; padding:0; border:0; background:transparent; color:#9C6966; font-size:10px; font-weight:900; letter-spacing:.5px; cursor:pointer; }
+.details-dialog { position:relative; width:min(570px, calc(100% - 32px)); max-width:none; max-height:85vh; padding:42px clamp(24px, 5vw, 48px) 36px; border:1px solid rgba(65,70,91,.15); background:var(--cream); color:var(--navy); box-shadow:0 24px 80px rgba(30,40,60,.25); }
+.details-dialog::backdrop { background:rgba(35,42,63,.58); backdrop-filter:blur(3px); }
+.dialog-close { position:absolute; top:12px; right:15px; width:34px; height:34px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--navy); font-size:22px; line-height:1; cursor:pointer; }
+.details-dialog h2 { max-width:440px; margin:9px 0 10px; font-family:var(--serif); font-size:clamp(30px,5vw,43px); font-weight:500; line-height:1.08; }
+.details-subtitle { margin:0 0 20px; color:var(--muted); font-size:11px; letter-spacing:.6px; }
+.genre-list { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 28px; }
+.genre-pill { padding:7px 11px; border:1px solid var(--line); border-radius:30px; color:#777789; font-size:9px; }
+.details-dialog h3 { margin:0 0 8px; font-family:var(--serif); font-size:21px; font-weight:500; }
+.details-synopsis { color:#707184; font-size:13px; line-height:1.85; }
+.details-note { margin:22px 0 0; padding-top:14px; border-top:1px solid var(--line); color:#9691A0; font-size:9px; line-height:1.6; }
+@media (max-width: 800px) { .poster-mermaid { min-height:230px; } }
