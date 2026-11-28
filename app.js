@@ -3,10 +3,13 @@ const demoItems = [
     id: 'mermaid-melody-pichi-pichi-pitch',
     kind: 'series',
     title: 'Mermaid Melody: Pichi Pichi Pitch',
-    subtitle: 'Japón · 2003 · 1 temporada · 52 episodios',
-    year: '2003',
-    episodes: '1 temporada · 52 episodios',
-    seasons: [{ number: 1, episodeCount: 52 }],
+    subtitle: 'Japón · 2003–2004 · 2 temporadas · 91 episodios',
+    year: '2003–2004',
+    episodes: '2 temporadas · 91 episodios',
+    seasons: [
+      { number: 1, episodeCount: 52, label: 'Temporada 1 (Pichi Pichi Pitch)' },
+      { number: 2, episodeCount: 39, label: 'Temporada 2 (Pure)' }
+    ],
     genres: ['Animación', 'Fantasía', 'Romance', 'Musical'],
     subgenres: ['Anime', 'Chicas mágicas', 'Sirenas', 'Aventura submarina', 'Romance juvenil', 'Música y canciones'],
     subgenresByGenre: { 'Animación': ['Anime', 'Chicas mágicas'], 'Fantasía': ['Sirenas', 'Aventura submarina'], 'Romance': ['Romance juvenil'], 'Musical': ['Música y canciones'] },
@@ -108,19 +111,17 @@ function showView(name) {
   if (target) target.classList.add('active');
   if (name === 'home') renderHomeSections();
   if (name === 'series') renderSeriesView();
+  if (name === 'search') { renderSearchResults(); const searchInput = document.getElementById('catalog-search'); if (searchInput) searchInput.focus({ preventScroll: true }); }
   if (name === 'genres') renderGenres();
   if (name === 'my-list') renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function getFilteredSeries() {
-  const search = document.getElementById('series-search');
-  const query = (search?.value || '').trim().toLocaleLowerCase('es');
   return demoItems.filter(item => {
     if (item.kind !== 'series') return false;
     const filterValues = activeGenreType === 'subgenre' ? (item.subgenres || []) : (item.genres || []);
     const matchesGenre = !activeGenre || filterValues.some(value => value.toLocaleLowerCase('es') === activeGenre.toLocaleLowerCase('es'));
-    const searchable = `${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${(item.genres || []).join(' ')} ${(item.subgenres || []).join(' ')}`.toLocaleLowerCase('es');
-    return matchesGenre && searchable.includes(query);
+    return matchesGenre;
   });
 }
 function renderSeriesView() {
@@ -132,9 +133,8 @@ function renderSeriesView() {
     countLabel.textContent = activeGenre ? `${countText} · ${activeGenre.toLocaleUpperCase('es')}` : countText;
   }
   if (clearFilter) clearFilter.hidden = !activeGenre;
-  const query = (document.getElementById('series-search')?.value || '').trim();
   const filterLabel = activeGenreType === 'subgenre' ? 'subgénero' : 'género';
-  const emptyText = query ? 'Todavía no hay títulos que coincidan con esa búsqueda.' : activeGenre ? `Todavía no hay series de ${filterLabel} «${activeGenre}».` : 'Tu estantería de series espera su primer título.';
+  const emptyText = activeGenre ? `Todavía no hay series de ${filterLabel} «${activeGenre}».` : 'Tu estantería de series espera su primer título.';
   renderGrid('series-grid', series, emptyText);
 }
 function renderGenres() {
@@ -192,8 +192,6 @@ function renderGenres() {
 function applyGenreFilter(type, value) {
   activeGenreType = type;
   activeGenre = value;
-  const search = document.getElementById('series-search');
-  if (search) search.value = '';
   showView('series');
 }
 
@@ -209,7 +207,7 @@ function posterMarkup(item, colour) {
     art = `<span class="loonatics-orbit orbit-a"></span><span class="loonatics-orbit orbit-b"></span><div class="loonatics-poster-title"><small>THE NEXT GENERATION</small><strong>LOONATICS</strong><span>UNLEASHED</span></div><span class="loonatics-cityline">ACMETRÓPOLIS · 2772</span>`;
   }
   const imageMarkup = posterImage ? `<img class="poster-image" src="${escapeHtml(posterImage)}" alt="Portada de ${escapeHtml(item.title)}" loading="lazy">` : '';
-  return `<div class="poster ${escapeHtml(item.posterClass || '')} ${posterImage ? 'poster-with-image' : ''}" style="--poster-colour:${escapeHtml(colour)}">${imageMarkup}<span class="poster-tag">${kindLabel}</span>${art}<span class="poster-hover-label">ABRIR SERIE</span></div>`;
+  return `<div class="poster ${escapeHtml(item.posterClass || '')} ${posterImage ? 'poster-with-image' : ''}" style="--poster-colour:${escapeHtml(colour)}">${imageMarkup}<span class="poster-tag">${kindLabel}</span>${art}</div>`;
 }
 function makeCard(item, options = {}) {
   const card = document.createElement('article');
@@ -225,12 +223,29 @@ function makeCard(item, options = {}) {
       ${posterMarkup(item, colour)}
       <span class="card-title-meta">${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}<strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small><span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span></span>
     </button>
-    <div class="card-footer"><span class="card-open-hint">${options.mode === 'continue' ? 'CONTINUAR VIENDO' : 'ENTRAR EN LA SERIE'} <span aria-hidden="true">↗</span></span><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
+    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
   card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
     saveSaved();
-    renderAll();
+    
+// Pantalla de bienvenida independiente: se muestra al entrar por primera vez en cada pestaña.
+const entryScreen = document.getElementById('entry-screen');
+const appShell = document.getElementById('app-shell');
+const enterPlatformButton = document.getElementById('enter-platform');
+const enteredSessionKey = 'after-school-club-entered-session';
+function enterPlatform() {
+  if (entryScreen) entryScreen.hidden = true;
+  if (appShell) appShell.hidden = false;
+  try { sessionStorage.setItem(enteredSessionKey, '1'); } catch { /* La navegación sigue funcionando sin sessionStorage. */ }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+if (enterPlatformButton) enterPlatformButton.addEventListener('click', enterPlatform);
+try {
+  if (sessionStorage.getItem(enteredSessionKey) === '1') enterPlatform();
+} catch { /* Si el almacenamiento está bloqueado, se muestra la bienvenida. */ }
+
+renderAll();
   });
   return card;
 }
@@ -264,7 +279,7 @@ function getRecommendations() {
 function normalizeSearchText(value) {
   return String(value || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-function getHomeSearchMatches(query) {
+function getSearchMatches(query) {
   const normalized = normalizeSearchText(String(query || '').trim());
   if (!normalized) return [];
   return demoItems.filter(item => {
@@ -273,19 +288,21 @@ function getHomeSearchMatches(query) {
     return searchable.includes(normalized);
   });
 }
-function renderHomeSearch() {
-  const input = document.getElementById('home-search');
-  const resultsSection = document.getElementById('home-search-results');
-  const clearButton = document.getElementById('home-search-clear');
-  const label = document.getElementById('home-search-results-label');
+function renderSearchResults() {
+  const input = document.getElementById('catalog-search');
+  const resultsSection = document.getElementById('catalog-search-results');
+  const clearButton = document.getElementById('catalog-search-clear');
+  const hint = document.getElementById('catalog-search-hint');
+  const label = document.getElementById('catalog-search-results-label');
   if (!input || !resultsSection) return;
   const query = input.value.trim();
   if (clearButton) clearButton.hidden = !query;
   resultsSection.hidden = !query;
+  if (hint) hint.hidden = Boolean(query);
   if (!query) return;
-  const matches = getHomeSearchMatches(query);
+  const matches = getSearchMatches(query);
   if (label) label.textContent = matches.length === 1 ? '1 RESULTADO' : `${matches.length} RESULTADOS`;
-  renderGrid('home-search-grid', matches, 'No encontramos ninguna serie con esa búsqueda. Prueba con otro título o género.');
+  renderGrid('catalog-search-grid', matches, 'No encontramos ninguna serie con esa búsqueda. Prueba con otro título o género.');
 }
 function renderHomeSections() {
   const newArrivalsGrid = document.getElementById('home-new-arrivals-grid');
@@ -327,8 +344,8 @@ function renderTitlePage(item) {
   const initialSeasonInfo = getSeason(item, initialSeason);
   const episodeButtons = Array.from({ length: Number(initialSeasonInfo.episodeCount || 0) }, (_, index) => makeEpisodeButton(initialSeason, index + 1, initialEpisode)).join('');
   const seasonSelector = seasons.length > 1
-    ? `<label class="season-select-label" for="season-select">Temporada <select id="season-select" class="season-select">${seasons.map(season => `<option value="${season.number}" ${Number(season.number) === initialSeason ? 'selected' : ''}>Temporada ${season.number}</option>`).join('')}</select></label>`
-    : `<span class="single-season-label">Temporada 1</span>`;
+    ? `<label class="season-select-label" for="season-select">Temporada <select id="season-select" class="season-select">${seasons.map(season => `<option value="${season.number}" ${Number(season.number) === initialSeason ? 'selected' : ''}>${escapeHtml(season.label || `Temporada ${season.number}`)}</option>`).join('')}</select></label>`
+    : `<span class="single-season-label">${escapeHtml(seasons[0].label || 'Temporada 1')}</span>`;
   const continueLabel = progress.hasStarted
     ? `Continuar · T${initialSeason} E${String(initialEpisode).padStart(2, '0')}`
     : `Ver episodio 01`;
@@ -336,7 +353,7 @@ function renderTitlePage(item) {
   titleView.innerHTML = `
     <div class="title-page-top"><button class="back-button" type="button" id="back-to-series"><span aria-hidden="true">←</span> Volver a series</button><span class="title-page-kicker">AFTER SCHOOL CLUB · AHORA EN REPRODUCCIÓN</span></div>
     <section class="title-hero">
-      <div class="title-poster-wrap">${posterMarkup(item, colour).replace('poster-hover-label', 'poster-hover-label poster-hover-label-hidden')}</div>
+      <div class="title-poster-wrap">${posterMarkup(item, colour)}</div>
       <div class="title-copy">
         <p class="eyebrow">SERIE DE LA COLECCIÓN</p>
         <h1>${escapeHtml(item.title)}</h1>
@@ -402,7 +419,7 @@ function renderEpisodeActions(item, seasonNumber, episodeNumber) {
     buttonLabel = 'Siguiente temporada →';
     nextTarget = { season: Number(nextSeason.number), episode: 1 };
   }
-  actions.innerHTML = `<div class="episode-action-meta"><strong>T${currentSeason.number} · Episodio ${String(episodeNumber).padStart(2, '0')}</strong><span>de ${currentSeason.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="next-episode-button" id="next-episode" ${nextTarget ? '' : 'disabled'}>${buttonLabel}</button></div>`;
+  actions.innerHTML = `<div class="episode-action-meta"><strong>${escapeHtml(currentSeason.label || `Temporada ${currentSeason.number}`)} · Episodio ${String(episodeNumber).padStart(2, '0')}</strong><span>de ${currentSeason.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="next-episode-button" id="next-episode" ${nextTarget ? '' : 'disabled'}>${buttonLabel}</button></div>`;
   const nextButton = actions.querySelector('#next-episode');
   if (nextTarget) nextButton.addEventListener('click', () => selectEpisode(item, nextTarget.season, nextTarget.episode));
 }
@@ -441,8 +458,9 @@ function getDriveFileId(input) {
   }
 }
 function episodeLabelText(item, seasonNumber, episodeNumber) {
+  const season = getSeason(item, seasonNumber);
   return getSeasons(item).length > 1
-    ? `Temporada ${seasonNumber} · Episodio ${String(episodeNumber).padStart(2, '0')}`
+    ? `${season.label || `Temporada ${seasonNumber}`} · Episodio ${String(episodeNumber).padStart(2, '0')}`
     : `Episodio ${String(episodeNumber).padStart(2, '0')}`;
 }
 function renderDrivePlayer(player, item, seasonNumber, episodeNumber, fileId) {
@@ -460,7 +478,10 @@ function renderDrivePlayer(player, item, seasonNumber, episodeNumber, fileId) {
   caption.innerHTML = `<span>REPRODUCCIÓN DESDE GOOGLE DRIVE</span><button type="button" class="change-drive-button" id="change-drive-video">Cambiar vídeo</button>`;
   player.replaceChildren(frame, caption);
   caption.querySelector('#change-drive-video').addEventListener('click', () => {
-    try { localStorage.removeItem(driveStorageKey(item, seasonNumber, episodeNumber)); } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
+    try {
+      localStorage.removeItem(driveStorageKey(item, seasonNumber, episodeNumber));
+      if (Number(seasonNumber) === 1) localStorage.removeItem(getLegacyDriveStorageKey(item, episodeNumber));
+    } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
     renderEpisodePlayer(item, seasonNumber, episodeNumber);
   });
 }
@@ -497,8 +518,8 @@ function renderEpisodePlayer(item, seasonNumber, episodeNumber) {
   let savedDriveId = null;
   try {
     savedDriveId = localStorage.getItem(driveStorageKey(item, seasonNumber, episodeNumber));
-    // Conserva los enlaces guardados en versiones anteriores para las series de una sola temporada.
-    if (!savedDriveId && getSeasons(item).length === 1) savedDriveId = localStorage.getItem(getLegacyDriveStorageKey(item, episodeNumber));
+    // Conserva enlaces guardados antes de introducir varias temporadas en Mermaid Melody.
+    if (!savedDriveId && Number(seasonNumber) === 1) savedDriveId = localStorage.getItem(getLegacyDriveStorageKey(item, episodeNumber));
   } catch { /* El usuario todavía puede probar el vídeo local. */ }
   if (savedDriveId) {
     renderDrivePlayer(player, item, seasonNumber, episodeNumber, savedDriveId);
@@ -598,34 +619,22 @@ document.querySelectorAll('.filter-tab').forEach(button => button.addEventListen
   button.parentElement.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
   button.classList.add('active');
 }));
-const homeSearch = document.getElementById('home-search');
-if (homeSearch) {
-  homeSearch.addEventListener('input', renderHomeSearch);
-  homeSearch.addEventListener('keydown', event => {
+const catalogSearch = document.getElementById('catalog-search');
+if (catalogSearch) {
+  catalogSearch.addEventListener('input', renderSearchResults);
+  catalogSearch.addEventListener('keydown', event => {
     if (event.key !== 'Enter') return;
-    const matches = getHomeSearchMatches(homeSearch.value);
-    if (matches.length === 1) {
-      openTitle(matches[0]);
-    } else if (matches.length > 1) {
-      const seriesSearchInput = document.getElementById('series-search');
-      activeGenre = '';
-      activeGenreType = 'genre';
-      if (seriesSearchInput) seriesSearchInput.value = homeSearch.value;
-      showView('series');
-      renderSeriesView();
-    }
+    const matches = getSearchMatches(catalogSearch.value);
+    if (matches.length === 1) openTitle(matches[0]);
   });
 }
-const homeSearchClear = document.getElementById('home-search-clear');
-if (homeSearchClear) homeSearchClear.addEventListener('click', () => {
-  if (homeSearch) {
-    homeSearch.value = '';
-    renderHomeSearch();
-    homeSearch.focus();
-  }
+const catalogSearchClear = document.getElementById('catalog-search-clear');
+if (catalogSearchClear) catalogSearchClear.addEventListener('click', () => {
+  if (!catalogSearch) return;
+  catalogSearch.value = '';
+  renderSearchResults();
+  catalogSearch.focus();
 });
-const seriesSearch = document.getElementById('series-search');
-if (seriesSearch) seriesSearch.addEventListener('input', renderSeriesView);
 const clearGenreFilter = document.getElementById('clear-genre-filter');
 if (clearGenreFilter) clearGenreFilter.addEventListener('click', () => {
   activeGenre = '';

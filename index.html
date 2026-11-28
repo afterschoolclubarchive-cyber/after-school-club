@@ -8,10 +8,43 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13.0">
-  <script defer src="app.js?v=13.0"></script>
+  <link rel="stylesheet" href="styles.css?v=15.0">
+  <script defer src="app.js?v=15.0"></script>
 </head>
 <body>
+  <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
+    <div class="entry-topline">
+      <a class="wordmark entry-wordmark" href="#welcome" aria-label="After School Club">
+        <span class="wordmark-icon">ASC</span>
+        <span class="wordmark-text">after school <b>club</b></span>
+      </a>
+      <span class="entry-top-note">UN ARCHIVO PERSONAL DE SERIES Y RECUERDOS</span>
+    </div>
+    <div class="entry-inner">
+      <div class="entry-copy">
+        <p class="eyebrow"><span></span> UN POCO DE NOSTALGIA NUNCA VIENE MAL</p>
+        <h1>Tus historias<br><em>de siempre.</em></h1>
+        <p class="hero-tagline">Ahora, en un mismo lugar.</p>
+        <p class="hero-description">Series y recuerdos a los que siempre apetece volver. Ponte cómodo y elige qué quieres ver.</p>
+        <button class="primary-button entry-button" id="enter-platform" type="button">Entrar en After School Club <span>↗</span></button>
+        <div class="hero-footnote"><span class="footnote-dot" aria-hidden="true"></span> PARA VOLVER A VERLAS SIEMPRE QUE QUIERAS</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de un televisor retro">
+        <div class="sun-shape"></div>
+        <div class="hero-sticker sticker-top">AQUELLOS<br>BUENOS TIEMPOS</div>
+        <div class="tv-set">
+          <div class="tv-screen"><div class="screen-shine"></div><span class="screen-play" aria-hidden="true"></span><span class="screen-caption">EN EMISIÓN</span></div>
+          <div class="tv-controls"><i></i><i></i><i></i></div>
+          <div class="tv-feet"></div>
+        </div>
+        <div class="hero-sticker sticker-bottom">DE VUELTA<br>DEL COLE</div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </div>
+    </div>
+    <div class="entry-bottomline"><span>AFTER SCHOOL CLUB</span><span>DESPUÉS DE CLASE · SIEMPRE</span><span>BIENVENIDO/A AL CLUB</span></div>
+  </section>
+
+  <div id="app-shell" hidden>
   <div class="announcement">TU PROGRAMACIÓN PARA DESPUÉS DE CLASE YA ESTÁ LISTA</div>
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Inicio de After School Club">
@@ -21,6 +54,7 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <button class="nav-link active" data-view="home">Inicio</button>
       <button class="nav-link" data-view="series">Series</button>
+      <button class="nav-link" data-view="search">Buscar</button>
       <button class="nav-link" data-view="genres">Géneros</button>
       <button class="nav-link" data-view="live-tv">TV en directo</button>
       <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
@@ -30,52 +64,6 @@
 
   <main>
     <section class="view active" id="view-home">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> UN POCO DE NOSTALGIA NUNCA VIENE MAL</p>
-          <h1>Tus historias<br><em>de siempre.</em></h1>
-          <p class="hero-tagline">Ahora, en un mismo lugar.</p>
-          <p class="hero-description">Series y recuerdos a los que siempre apetece volver. Ponte cómodo y elige qué quieres ver.</p>
-          <button class="primary-button" data-view="series">Ver catálogo <span>↗</span></button>
-          <div class="hero-footnote"><span class="footnote-dot" aria-hidden="true"></span> PARA VOLVER A VERLAS SIEMPRE QUE QUIERAS</div>
-        </div>
-        <div class="hero-art" aria-label="Ilustración decorativa de un televisor retro">
-          <div class="sun-shape"></div>
-          <div class="hero-sticker sticker-top">AQUELLOS<br>BUENOS TIEMPOS</div>
-          <div class="tv-set">
-            <div class="tv-screen"><div class="screen-shine"></div><span class="screen-play" aria-hidden="true"></span><span class="screen-caption">EN EMISIÓN</span></div>
-            <div class="tv-controls"><i></i><i></i><i></i></div>
-            <div class="tv-feet"></div>
-          </div>
-          <div class="hero-sticker sticker-bottom">DE VUELTA<br>DEL COLE</div>
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        </div>
-      </section>
-
-      <section class="welcome-strip">
-        <span class="welcome-mark" aria-hidden="true"></span>
-        <p><b>Ponte cómodo.</b> La programación de después de clase empieza ahora.</p>
-        <span class="welcome-side">NO NECESITAS MANDO</span>
-      </section>
-
-      <section class="home-search-section" aria-label="Buscar en After School Club">
-        <div class="home-search-top">
-          <div class="home-search-heading">
-            <p class="eyebrow">BUSCA EN EL CATÁLOGO</p>
-            <h2>¿Qué te apetece ver?</h2>
-          </div>
-          <label class="home-search-control">
-            <span aria-hidden="true">⌕</span>
-            <input id="home-search" type="search" placeholder="Buscar una serie, un género…" autocomplete="off" aria-label="Buscar series desde Inicio">
-            <button id="home-search-clear" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
-          </label>
-        </div>
-        <div class="home-search-results" id="home-search-results" hidden aria-live="polite">
-          <div class="home-search-results-heading"><span id="home-search-results-label">RESULTADOS</span></div>
-          <div class="catalogue-grid home-search-grid" id="home-search-grid"></div>
-        </div>
-      </section>
-
       <section class="shelf-section home-smart-shelf home-new-arrivals" id="home-new-arrivals-section">
         <div class="section-heading compact"><div><p class="eyebrow">LO ÚLTIMO EN LLEGAR</p><h2>Recién añadidas.</h2></div><span class="section-index">NOVEDADES DEL CATÁLOGO</span></div>
         <div class="catalogue-grid home-smart-grid" id="home-new-arrivals-grid"></div>
@@ -98,9 +86,22 @@
       <div class="page-intro"><p class="eyebrow">CAPÍTULO TRAS CAPÍTULO</p><h1>El rincón de las <em>series.</em></h1><p>Para esas series por las que merecía la pena llegar a casa a tiempo.</p></div>
       <div class="library-toolbar">
         <div class="library-toolbar-info"><span class="library-count-label" id="series-count-label">2 SERIES EN EL CLUB</span><button class="clear-filter-button" id="clear-genre-filter" type="button" hidden>Quitar filtro ×</button></div>
-        <label class="search-box"><span>⌕</span><input id="series-search" type="search" placeholder="Busca una favorita…" aria-label="Buscar series"></label>
       </div>
       <div class="catalogue-grid" id="series-grid"></div>
+    </section>
+
+    <section class="view library-view search-page-view" id="view-search">
+      <div class="page-intro"><p class="eyebrow">ENCUENTRA ALGO QUE VER</p><h1>Buscar en el <em>club.</em></h1><p>Busca por título, género o palabras de la sinopsis.</p></div>
+      <label class="dedicated-search-control">
+        <span aria-hidden="true">⌕</span>
+        <input id="catalog-search" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" aria-label="Buscar en el catálogo">
+        <button id="catalog-search-clear" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+      </label>
+      <div class="search-page-results" id="catalog-search-results" hidden aria-live="polite">
+        <div class="search-page-results-heading"><span id="catalog-search-results-label">RESULTADOS</span></div>
+        <div class="catalogue-grid" id="catalog-search-grid"></div>
+      </div>
+      <p class="search-page-hint" id="catalog-search-hint">Escribe el nombre de una serie o alguna palabra para empezar.</p>
     </section>
 
     <section class="view library-view" id="view-genres">
@@ -157,5 +158,6 @@
     </div>
     <div class="footer-bottom"><span>AFTER SCHOOL CLUB</span><span>UN ARCHIVO PERSONAL DE SERIES Y RECUERDOS</span></div>
   </footer>
+  </div><!-- /#app-shell -->
 </body>
 </html>
