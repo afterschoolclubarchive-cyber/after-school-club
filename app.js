@@ -24,6 +24,7 @@ const driveLocalPrefix = 'after-school-club-drive-local:';
 const palette = ['#9FB6C9', '#D99B91', '#C4B9D5', '#D7C58F', '#8290A4', '#B4B5A0'];
 let savedIds = loadSaved();
 let currentItem = null;
+let localVideoObjectUrl = null;
 
 function loadSaved() {
   try {
@@ -173,6 +174,13 @@ function renderDrivePlayer(player, item, episodeNumber, fileId) {
     try { localStorage.removeItem(driveStorageKey(item, episodeNumber)); } catch { /* El reproductor sigue funcionando sin almacenamiento local. */ }
     renderEpisodePlayer(item, episodeNumber);
   });
+}
+
+function clearLocalVideoUrl() {
+  if (localVideoObjectUrl) {
+    URL.revokeObjectURL(localVideoObjectUrl);
+    localVideoObjectUrl = null;
+  }
 }
 
 function renderEpisodePlayer(item, episodeNumber) {
