@@ -407,3 +407,90 @@ h1,h2,h3,p { margin-top:0; }
   .genre-entry .genre-card { min-height:145px; padding:14px; }
   .genre-subgenre-chip { font-size:8px; padding:6px 8px; }
 }
+
+/* Versión 13: portada más cercana a una plataforma de streaming */
+[hidden] { display:none !important; }
+.home-search-section {
+  max-width:1250px;
+  margin:0 auto;
+  padding:34px clamp(24px,8vw,112px) 10px;
+}
+.home-search-top {
+  display:grid;
+  grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr);
+  align-items:end;
+  gap:clamp(24px,5vw,62px);
+}
+.home-search-heading .eyebrow { margin-bottom:8px; }
+.home-search-heading h2 {
+  margin:0;
+  color:var(--navy);
+  font-family:var(--serif);
+  font-size:clamp(26px,3.2vw,36px);
+  font-weight:500;
+  letter-spacing:-.8px;
+}
+.home-search-control {
+  min-width:0;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 17px;
+  border:1px solid rgba(65,70,91,.22);
+  background:rgba(255,255,255,.48);
+  box-shadow:4px 4px 0 rgba(175,198,217,.48);
+  color:#938D9A;
+}
+.home-search-control > span { flex:0 0 auto; color:#A17978; font-size:25px; line-height:1; }
+.home-search-control input {
+  width:100%;
+  min-width:0;
+  padding:16px 0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--navy);
+  font:12px var(--sans);
+}
+.home-search-control input::placeholder { color:#9993A0; }
+.home-search-control button {
+  width:28px;
+  height:28px;
+  flex:0 0 28px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:transparent;
+  color:var(--navy);
+  font-size:19px;
+  line-height:1;
+}
+.home-search-control button:hover { background:#EAE4DA; }
+.home-search-results { margin-top:27px; padding-top:18px; border-top:1px solid var(--line); }
+.home-search-results-heading {
+  margin-bottom:4px;
+  color:#9B95A0;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+.home-search-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.home-new-arrivals { padding-top:30px; padding-bottom:30px; }
+.home-new-arrivals .section-heading { margin-bottom:17px; }
+.home-new-arrivals .section-heading h2 { font-size:32px; }
+.home-smart-shelf + .home-smart-shelf { padding-top:28px; }
+@media (max-width:900px) {
+  .home-search-top { grid-template-columns:1fr; gap:16px; }
+  .home-search-control { max-width:none; }
+  .home-search-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .home-search-section { padding:27px 22px 4px; }
+  .home-search-heading h2 { font-size:29px; }
+  .home-search-control { min-height:53px; padding:0 13px; }
+  .home-search-control input { font-size:11px; }
+  .home-search-results { margin-top:20px; }
+  .home-new-arrivals { padding-top:25px; padding-bottom:22px; }
+  .home-new-arrivals .section-heading h2 { font-size:29px; }
+  .home-search-grid { gap:12px; }
+}

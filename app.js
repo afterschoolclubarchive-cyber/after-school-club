@@ -166,7 +166,7 @@ function renderGenres() {
     button.type = 'button';
     button.className = `genre-card ${styles[index % styles.length]}`;
     button.dataset.genre = genre;
-    button.innerHTML = `<span class="genre-card-index">${String(index + 1).padStart(2, '0')}</span><span class="genre-card-symbol">✳</span><strong>${escapeHtml(genre)}</strong><small>${data.items.length} ${data.items.length === 1 ? 'serie' : 'series'}</small><span class="genre-card-arrow">EXPLORAR GÉNERO ↗</span>`;
+    button.innerHTML = `<span class="genre-card-index">${String(index + 1).padStart(2, '0')}</span><span class="genre-card-symbol">✳</span><strong>${escapeHtml(genre)}</strong><small>${data.items.length} ${data.items.length === 1 ? 'serie' : 'series'}</small><span class="genre-card-arrow">VER SERIES ↗</span>`;
     button.addEventListener('click', () => applyGenreFilter('genre', genre));
     wrapper.appendChild(button);
     if (data.subgenres.size) {
@@ -261,7 +261,40 @@ function getRecommendations() {
     return { item, score: genreScore + subgenreScore * 1.5, index };
   }).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 4).map(entry => entry.item);
 }
+function normalizeSearchText(value) {
+  return String(value || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function getHomeSearchMatches(query) {
+  const normalized = normalizeSearchText(String(query || '').trim());
+  if (!normalized) return [];
+  return demoItems.filter(item => {
+    if (item.kind !== 'series') return false;
+    const searchable = normalizeSearchText(`${item.title} ${item.originalTitle || ''} ${item.subtitle || ''} ${item.synopsis || ''} ${(item.genres || []).join(' ')} ${(item.subgenres || []).join(' ')}`);
+    return searchable.includes(normalized);
+  });
+}
+function renderHomeSearch() {
+  const input = document.getElementById('home-search');
+  const resultsSection = document.getElementById('home-search-results');
+  const clearButton = document.getElementById('home-search-clear');
+  const label = document.getElementById('home-search-results-label');
+  if (!input || !resultsSection) return;
+  const query = input.value.trim();
+  if (clearButton) clearButton.hidden = !query;
+  resultsSection.hidden = !query;
+  if (!query) return;
+  const matches = getHomeSearchMatches(query);
+  if (label) label.textContent = matches.length === 1 ? '1 RESULTADO' : `${matches.length} RESULTADOS`;
+  renderGrid('home-search-grid', matches, 'No encontramos ninguna serie con esa búsqueda. Prueba con otro título o género.');
+}
 function renderHomeSections() {
+  const newArrivalsGrid = document.getElementById('home-new-arrivals-grid');
+  if (newArrivalsGrid) {
+    // Las series se añaden al final de demoItems; la última incorporada aparece primero.
+    const newest = demoItems.filter(item => item.kind === 'series').slice().reverse().slice(0, 8);
+    renderGrid('home-new-arrivals-grid', newest, 'Todavía no hay incorporaciones.');
+  }
+
   const continueSection = document.getElementById('home-continue-section');
   const continueGrid = document.getElementById('home-continue-grid');
   const started = demoItems.filter(item => item.kind === 'series' && getItemProgress(item).hasStarted)
@@ -565,6 +598,32 @@ document.querySelectorAll('.filter-tab').forEach(button => button.addEventListen
   button.parentElement.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
   button.classList.add('active');
 }));
+const homeSearch = document.getElementById('home-search');
+if (homeSearch) {
+  homeSearch.addEventListener('input', renderHomeSearch);
+  homeSearch.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    const matches = getHomeSearchMatches(homeSearch.value);
+    if (matches.length === 1) {
+      openTitle(matches[0]);
+    } else if (matches.length > 1) {
+      const seriesSearchInput = document.getElementById('series-search');
+      activeGenre = '';
+      activeGenreType = 'genre';
+      if (seriesSearchInput) seriesSearchInput.value = homeSearch.value;
+      showView('series');
+      renderSeriesView();
+    }
+  });
+}
+const homeSearchClear = document.getElementById('home-search-clear');
+if (homeSearchClear) homeSearchClear.addEventListener('click', () => {
+  if (homeSearch) {
+    homeSearch.value = '';
+    renderHomeSearch();
+    homeSearch.focus();
+  }
+});
 const seriesSearch = document.getElementById('series-search');
 if (seriesSearch) seriesSearch.addEventListener('input', renderSeriesView);
 const clearGenreFilter = document.getElementById('clear-genre-filter');

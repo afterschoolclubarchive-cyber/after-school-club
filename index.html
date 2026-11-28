@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11.0">
-  <script defer src="app.js?v=11.0"></script>
+  <link rel="stylesheet" href="styles.css?v=13.0">
+  <script defer src="app.js?v=13.0"></script>
 </head>
 <body>
   <div class="announcement">TU PROGRAMACIÓN PARA DESPUÉS DE CLASE YA ESTÁ LISTA</div>
@@ -36,7 +36,7 @@
           <h1>Tus historias<br><em>de siempre.</em></h1>
           <p class="hero-tagline">Ahora, en un mismo lugar.</p>
           <p class="hero-description">Series y recuerdos a los que siempre apetece volver. Ponte cómodo y elige qué quieres ver.</p>
-          <button class="primary-button" data-view="series">Explorar las series <span>↗</span></button>
+          <button class="primary-button" data-view="series">Ver catálogo <span>↗</span></button>
           <div class="hero-footnote"><span class="footnote-dot" aria-hidden="true"></span> PARA VOLVER A VERLAS SIEMPRE QUE QUIERAS</div>
         </div>
         <div class="hero-art" aria-label="Ilustración decorativa de un televisor retro">
@@ -58,17 +58,27 @@
         <span class="welcome-side">NO NECESITAS MANDO</span>
       </section>
 
-      <section class="collection-section">
-        <div class="section-heading">
-          <div><p class="eyebrow">TU PEQUEÑO UNIVERSO</p><h2>Elige tu rincón.</h2></div>
-          <span class="section-index">01 / LA COLECCIÓN</span>
+      <section class="home-search-section" aria-label="Buscar en After School Club">
+        <div class="home-search-top">
+          <div class="home-search-heading">
+            <p class="eyebrow">BUSCA EN EL CATÁLOGO</p>
+            <h2>¿Qué te apetece ver?</h2>
+          </div>
+          <label class="home-search-control">
+            <span aria-hidden="true">⌕</span>
+            <input id="home-search" type="search" placeholder="Buscar una serie, un género…" autocomplete="off" aria-label="Buscar series desde Inicio">
+            <button id="home-search-clear" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+          </label>
         </div>
-        <div class="mood-grid mood-grid-four">
-          <button class="mood-card mood-blue" data-view="series"><span class="mood-number">01</span><span class="mood-icon">▣</span><span class="mood-title">Después<br>de clase</span><span class="mood-link">VER SERIES ↗</span></button>
-          <button class="mood-card mood-lilac" data-view="genres"><span class="mood-number">02</span><span class="mood-icon">✳</span><span class="mood-title">Por<br>géneros</span><span class="mood-link">EXPLORAR GÉNEROS ↗</span></button>
-          <button class="mood-card mood-coral" data-view="live-tv"><span class="mood-number">03</span><span class="mood-icon">▤</span><span class="mood-title">TV en<br>directo</span><span class="mood-link">VER CANALES ↗</span></button>
-          <button class="mood-card mood-yellow" data-view="my-list"><span class="mood-number">04</span><span class="mood-icon">♡</span><span class="mood-title">Para tenerlo<br>a mano</span><span class="mood-link">ABRIR MI LISTA ↗</span></button>
+        <div class="home-search-results" id="home-search-results" hidden aria-live="polite">
+          <div class="home-search-results-heading"><span id="home-search-results-label">RESULTADOS</span></div>
+          <div class="catalogue-grid home-search-grid" id="home-search-grid"></div>
         </div>
+      </section>
+
+      <section class="shelf-section home-smart-shelf home-new-arrivals" id="home-new-arrivals-section">
+        <div class="section-heading compact"><div><p class="eyebrow">LO ÚLTIMO EN LLEGAR</p><h2>Recién añadidas.</h2></div><span class="section-index">NOVEDADES DEL CATÁLOGO</span></div>
+        <div class="catalogue-grid home-smart-grid" id="home-new-arrivals-grid"></div>
       </section>
 
       <section class="shelf-section home-smart-shelf" id="home-continue-section" hidden>
@@ -82,13 +92,6 @@
         <div class="catalogue-grid home-smart-grid" id="home-recommend-grid"></div>
       </section>
 
-      <section class="shelf-section">
-        <div class="section-heading compact"><div><p class="eyebrow">PRIMERAS INCORPORACIONES</p><h2>Ya en el club.</h2></div><span class="section-index">02 / EN LA COLECCIÓN</span></div>
-        <div class="home-feature-grid">
-          <div class="empty-shelf"><div class="empty-shelf-icon"><span aria-hidden="true">♫</span></div><div><h3>Mermaid Melody: Pichi Pichi Pitch</h3><p>La primera serie ya tiene su sitio en After School Club. Entra directamente y descubre su mundo.</p><button class="shelf-link" data-open-item="mermaid-melody-pichi-pichi-pitch">Entrar en la serie ↗</button></div><span class="empty-shelf-label">N.º 001</span></div>
-          <div class="empty-shelf"><div class="empty-shelf-icon loonatics-shelf-icon"><span aria-hidden="true">✦</span></div><div><h3>Lunáticos</h3><p>Un equipo de héroes futuristas protege Acmetrópolis en esta aventura de ciencia ficción y humor.</p><button class="shelf-link" data-open-item="lunaticos-loonatics-unleashed">Entrar en la serie ↗</button></div><span class="empty-shelf-label">N.º 002</span></div>
-        </div>
-      </section>
     </section>
 
     <section class="view library-view" id="view-series">
@@ -121,7 +124,7 @@
           <h2>Tu programación, a tu manera.</h2>
           <p>Estamos reservando este espacio para crear canales temáticos, horarios y una guía con lo que se está emitiendo y lo que viene después.</p>
           <div class="live-tv-status"><span class="status-dot"></span><span>Este canal todavía no está emitiendo.</span></div>
-          <button class="primary-button" type="button" data-view="series">Explorar las series <span>↗</span></button>
+          <button class="primary-button" type="button" data-view="series">Ver catálogo <span>↗</span></button>
         </div>
       </section>
       <section class="live-tv-guide">
