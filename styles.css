@@ -880,61 +880,61 @@ body { font-size: 15px; }
 /* Modo oscuro y variantes cromáticas */
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --cream: #252637;
-  --blue: #5C91B3;
+  --cream: #25272F;
+  --blue: #667984;
   --navy: #E8E3EC;
-  --coral: #E08F9E;
-  --yellow: #DCC06F;
-  --lilac: #907EB9;
+  --coral: #B48D91;
+  --yellow: #B7A879;
+  --lilac: #82778F;
   --ink: #ECE8F0;
   --muted: #BBB3C3;
   --line: rgba(235,228,240,.2);
-  --accent-deep: #EBA3B0;
-  --surface-alt: #252936;
+  --accent-deep: #C6A0A4;
+  --surface-alt: #2D2F38;
   --muted-deep: #C8BFCA;
   --muted-soft: #A69DAD;
   --eyebrow: #C1A9B0;
-  --surface-strong: #3A4157;
-  --surface-raised: #212430;
+  --surface-strong: #3A3C49;
+  --surface-raised: #252730;
   --text-on-strong: #F5F0E7;
 }
 :root[data-theme="sunset"][data-mode="dark"] {
-  --cream: #33262B;
-  --coral: #F09A72; --blue: #A86F62; --lilac: #A56F82; --yellow: #E4BC68; --accent-deep: #F3A17F; --surface-alt: #2D252A; --surface-strong: #604049;
+  --cream: #302A2C;
+  --coral: #B68B7A; --blue: #89716E; --lilac: #85747E; --yellow: #B8A77A; --accent-deep: #C3A091; --surface-alt: #393032; --surface-strong: #4A3C3D;
 }
 :root[data-theme="ocean"][data-mode="dark"] {
-  --cream: #1D303D;
-  --coral: #65C8BE; --blue: #4D91AA; --lilac: #627F9C; --yellow: #DFC36D; --accent-deep: #84DED0; --surface-alt: #202C36; --surface-strong: #254A59;
+  --cream: #252E34;
+  --coral: #7DA8A1; --blue: #688A98; --lilac: #718092; --yellow: #B5A978; --accent-deep: #94B9B0; --surface-alt: #2D3940; --surface-strong: #3A4B52;
 }
 :root[data-theme="lavender"][data-mode="dark"] {
-  --cream: #2D273E;
-  --coral: #D291CC; --blue: #758DB5; --lilac: #9782BC; --yellow: #DFC778; --accent-deep: #D3AAD5; --surface-alt: #292435; --surface-strong: #49405F;
+  --cream: #2D2B36;
+  --coral: #AB8BAA; --blue: #718099; --lilac: #857C9C; --yellow: #B7A979; --accent-deep: #BEA5BD; --surface-alt: #383443; --surface-strong: #4A4354;
 }
 :root[data-theme="forest"][data-mode="dark"] {
-  --cream: #23332B;
-  --coral: #82BC87; --blue: #5D9482; --lilac: #718C72; --yellow: #D9C271; --accent-deep: #9DD39A; --surface-alt: #232E29; --surface-strong: #344D41;
+  --cream: #29302C;
+  --coral: #849F82; --blue: #668A7B; --lilac: #7C8878; --yellow: #B4A879; --accent-deep: #A0B49A; --surface-alt: #333C35; --surface-strong: #455247;
 }
 :root[data-theme="berry"][data-mode="dark"] {
-  --cream: #382432;
-  --coral: #E27EA7; --blue: #8170A5; --lilac: #A16D91; --yellow: #DCC16D; --accent-deep: #E9A0BD; --surface-alt: #302431; --surface-strong: #583B55;
+  --cream: #322A31;
+  --coral: #B78599; --blue: #81748C; --lilac: #987C90; --yellow: #B8A77A; --accent-deep: #C49AAA; --surface-alt: #3D333B; --surface-strong: #51414F;
 }
 :root[data-theme="retro"][data-mode="dark"] {
-  --cream: #243638;
-  --coral: #F28A5E; --blue: #4C9A95; --lilac: #90739A; --yellow: #E8BD58; --accent-deep: #F3A078; --surface-alt: #242F32; --surface-strong: #31565A;
+  --cream: #2C3333;
+  --coral: #BB8C77; --blue: #6E918C; --lilac: #817788; --yellow: #BEA36D; --accent-deep: #C89D88; --surface-alt: #374142; --surface-strong: #475A59;
 }
 /* Fondo tintado: el color de la paleta también define el ambiente general */
 :root[data-mode="dark"] body {
   background:
-    radial-gradient(ellipse at 8% 12%, color-mix(in srgb, var(--blue) 15%, transparent), transparent 48%),
-    radial-gradient(ellipse at 92% 78%, color-mix(in srgb, var(--coral) 11%, transparent), transparent 46%),
+    radial-gradient(ellipse at 8% 12%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 48%),
+    radial-gradient(ellipse at 92% 78%, color-mix(in srgb, var(--coral) 6%, transparent), transparent 46%),
     var(--cream);
   background-attachment: fixed;
 }
 :root[data-mode="dark"] .entry-screen {
   background:
-    radial-gradient(circle at 78% 48%, color-mix(in srgb, var(--lilac) 25%, transparent), transparent 32%),
-    radial-gradient(circle at 13% 88%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 30%),
-    radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--coral) 10%, transparent), transparent 45%),
+    radial-gradient(circle at 78% 48%, color-mix(in srgb, var(--lilac) 15%, transparent), transparent 32%),
+    radial-gradient(circle at 13% 88%, color-mix(in srgb, var(--blue) 13%, transparent), transparent 30%),
+    radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--coral) 5%, transparent), transparent 45%),
     var(--cream);
 }
 :root[data-mode="dark"] .entry-screen::before {
@@ -1125,4 +1125,29 @@ body { font-size: 15px; }
 :root[data-mode="dark"] .theme-mode-choice[aria-pressed="true"],
 :root[data-mode="dark"] .theme-option[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--accent-deep);
+}
+
+
+/* Aviso superior de la última incorporación */
+.announcement { gap:10px; padding:0 14px; text-align:center; }
+.announcement-label,
+.announcement-note {
+  color: color-mix(in srgb, var(--cream) 72%, var(--coral) 28%);
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.55px;
+}
+.announcement-title {
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.25px;
+}
+.announcement-divider { color:var(--coral); font-size:13px; }
+:root[data-mode="dark"] .announcement { background:var(--surface-strong); }
+@media (max-width:560px) {
+  .announcement { min-height:34px; gap:7px; }
+  .announcement-label,.announcement-note { font-size:7px; letter-spacing:.8px; }
+  .announcement-title { font-size:11px; }
 }
