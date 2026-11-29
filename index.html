@@ -7,9 +7,9 @@
   <title>After School Club</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23.0">
-  <script defer src="app.js?v=20.0"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Fredoka:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=24.0">
+  <script defer src="app.js?v=21.0"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -68,7 +68,7 @@
       <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
     </nav>
     <div class="header-tools">
-      <button class="theme-open-button" id="theme-open" type="button" aria-label="Personalizar los colores" aria-haspopup="dialog" aria-expanded="false">
+      <button class="theme-open-button" id="theme-open" type="button" aria-label="Personalizar el aspecto" aria-haspopup="dialog" aria-expanded="false">
         <span class="theme-open-icon" aria-hidden="true">◐</span><span>Tema</span>
       </button>
       
@@ -80,8 +80,8 @@
       <div class="theme-dialog-heading">
         <div>
           <p class="eyebrow">HAZ TUYO EL CLUB</p>
-          <h2 id="theme-dialog-title">Elige tus colores.</h2>
-          <p class="theme-dialog-description" id="theme-dialog-description">Prueba distintas paletas y quédate con la que más te guste.</p>
+          <h2 id="theme-dialog-title">Elige tu estilo.</h2>
+          <p class="theme-dialog-description" id="theme-dialog-description">Cada tema transforma los colores y la personalidad visual del club.</p>
         </div>
         <button class="theme-close-button" id="theme-close" type="button" aria-label="Cerrar selector de apariencia">×</button>
       </div>
@@ -94,27 +94,27 @@
         </div>
         <p class="theme-mode-hint" id="theme-mode-hint">Automático usa la apariencia configurada en tu dispositivo y sigue sus cambios.</p>
       </div>
-      <p class="theme-mode-label theme-palette-label">PALETA DE COLORES</p>
-      <div class="theme-options" role="group" aria-label="Paletas de colores">
-        <button class="theme-option" type="button" data-theme-choice="classic" aria-pressed="true">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F5F0E7"></span><span style="background:#41465B"></span><span style="background:#D99B91"></span><span style="background:#AFC6D9"></span></span>
-          <span class="theme-option-copy"><strong>Clásico</strong><small>La identidad original: crema, azul empolvado y coral.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+      <p class="theme-mode-label theme-palette-label">ESTILO VISUAL</p>
+      <div class="theme-options" role="group" aria-label="Estilos visuales">
+        <button class="theme-option" type="button" data-theme-choice="y2k" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F8E8F4"></span><span style="background:#8ED8E8"></span><span style="background:#F04FA4"></span><span style="background:#B6A1F5"></span></span>
+          <span class="theme-option-copy"><strong>Y2K</strong><small>Brillos, rosa intenso, azul cielo y detalles cromados.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="pop" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#FFF4E8"></span><span style="background:#171B3B"></span><span style="background:#FF3F65"></span><span style="background:#F5D900"></span></span>
-          <span class="theme-option-copy"><strong>Pop</strong><small>Azul eléctrico, rojo sandía y amarillo puro: alto contraste y energía pop.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="nickelodeon" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#FFF4E6"></span><span style="background:#0878E8"></span><span style="background:#FF6A00"></span><span style="background:#B7E600"></span></span>
+          <span class="theme-option-copy"><strong>Nickelodeon</strong><small>Naranja, azul eléctrico y verde lima, con formas juguetonas.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="mediterranean" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F4F0E2"></span><span style="background:#1D5150"></span><span style="background:#D96F55"></span><span style="background:#E8C34F"></span></span>
-          <span class="theme-option-copy"><strong>Mediterráneo</strong><small>Verde mar, terracota y amarillo sol, con una base cálida.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="retro-tv" aria-pressed="true">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F4E8D0"></span><span style="background:#244A52"></span><span style="background:#C94B3C"></span><span style="background:#E0B94F"></span></span>
+          <span class="theme-option-copy"><strong>Retro TV</strong><small>Crema, rojo, mostaza y azul petróleo; como una guía de televisión clásica.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="botanical" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F1F1E7"></span><span style="background:#315340"></span><span style="background:#E2A078"></span><span style="background:#A89ABF"></span></span>
-          <span class="theme-option-copy"><strong>Botánico</strong><small>Verde bosque, melocotón y lila: natural, pero con contraste.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="arcade" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#101322"></span><span style="background:#6B45E8"></span><span style="background:#00E5D1"></span><span style="background:#FF3D81"></span></span>
+          <span class="theme-option-copy"><strong>Arcade</strong><small>Fondo oscuro, violeta, cian y neón, inspirado en los salones recreativos.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="fanzine" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#FFF2C9"></span><span style="background:#171717"></span><span style="background:#F04416"></span><span style="background:#D8F000"></span></span>
-          <span class="theme-option-copy"><strong>Fanzine</strong><small>Amarillo vivo, negro, azul cobalto y naranja: estética de póster y fanzine.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="editorial" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F2EDE4"></span><span style="background:#542A3A"></span><span style="background:#315B49"></span><span style="background:#D69A9A"></span></span>
+          <span class="theme-option-copy"><strong>Editorial</strong><small>Burdeos, verde botella y marfil, con una estética de revista.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
       </div>
       <p class="theme-dialog-footnote">Tu elección se guarda en este navegador. Puedes cambiarla cuando quieras.</p>
