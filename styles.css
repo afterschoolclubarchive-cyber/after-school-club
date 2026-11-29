@@ -727,3 +727,33 @@ body { font-size: 15px; }
 /* Portadas subidas: respetar su formato y mostrar la imagen completa */
 .poster-with-image { aspect-ratio: 3 / 4; }
 .poster-image { object-fit: contain; }
+
+
+/* Botón compacto para guardar series desde las tarjetas */
+.card-footer .save-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(65,70,91,.22);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.card-footer .save-button:hover {
+  transform: scale(1.06);
+  border-color: var(--coral);
+}
+.card-footer .save-button.saved {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+.card-footer .save-button-icon {
+  font-size: 19px;
+  line-height: 1;
+}
