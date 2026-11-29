@@ -741,4 +741,64 @@ try {
   if (sessionStorage.getItem(enteredSessionKey) === '1') enterPlatform();
 } catch { /* Si el almacenamiento está bloqueado, se muestra la bienvenida. */ }
 
+
+
+// Selector de apariencia: la preferencia se mantiene en este navegador.
+const themeStorageKey = 'after-school-club-theme';
+const availableThemes = ['classic', 'sunset', 'ocean', 'lavender'];
+const themeBackdrop = document.getElementById('theme-backdrop');
+const themeOpenButton = document.getElementById('theme-open');
+const themeCloseButton = document.getElementById('theme-close');
+const themeOptionButtons = [...document.querySelectorAll('[data-theme-choice]')];
+
+function applyTheme(themeName, persist = true) {
+  const selectedTheme = availableThemes.includes(themeName) ? themeName : 'classic';
+  document.documentElement.dataset.theme = selectedTheme;
+  themeOptionButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === selectedTheme));
+  });
+  if (persist) {
+    try { localStorage.setItem(themeStorageKey, selectedTheme); }
+    catch { /* La apariencia sigue cambiando aunque el almacenamiento esté bloqueado. */ }
+  }
+}
+
+function closeThemePanel() {
+  if (!themeBackdrop || themeBackdrop.hidden) return;
+  themeBackdrop.hidden = true;
+  if (themeOpenButton) {
+    themeOpenButton.setAttribute('aria-expanded', 'false');
+    themeOpenButton.focus();
+  }
+  document.body.style.overflow = '';
+}
+
+if (themeOpenButton && themeBackdrop) {
+  themeOpenButton.addEventListener('click', () => {
+    themeBackdrop.hidden = false;
+    themeOpenButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (themeCloseButton) themeCloseButton.focus();
+  });
+}
+if (themeCloseButton) themeCloseButton.addEventListener('click', closeThemePanel);
+if (themeBackdrop) {
+  themeBackdrop.addEventListener('click', event => {
+    if (event.target === themeBackdrop) closeThemePanel();
+  });
+}
+themeOptionButtons.forEach(button => {
+  button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeThemePanel();
+});
+
+let storedTheme = 'classic';
+try {
+  const savedTheme = localStorage.getItem(themeStorageKey);
+  if (savedTheme && availableThemes.includes(savedTheme)) storedTheme = savedTheme;
+} catch { /* Se utilizará la paleta clásica si el almacenamiento está bloqueado. */ }
+applyTheme(storedTheme, false);
+
 renderAll();
