@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18.3">
-  <script defer src="app.js?v=18.2"></script>
+  <link rel="stylesheet" href="styles.css?v=18.4">
+  <script defer src="app.js?v=18.3"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -77,6 +77,16 @@
         </div>
         <button class="theme-close-button" id="theme-close" type="button" aria-label="Cerrar selector de apariencia">×</button>
       </div>
+      <div class="theme-mode-section">
+        <p class="theme-mode-label">MODO DE APARIENCIA</p>
+        <div class="theme-mode-options" role="group" aria-label="Modo de apariencia">
+          <button class="theme-mode-choice" type="button" data-mode-choice="system" aria-pressed="true"><span aria-hidden="true">◐</span> Automático</button>
+          <button class="theme-mode-choice" type="button" data-mode-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> Claro</button>
+          <button class="theme-mode-choice" type="button" data-mode-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Oscuro</button>
+        </div>
+        <p class="theme-mode-hint" id="theme-mode-hint">Automático usa la apariencia configurada en tu dispositivo y sigue sus cambios.</p>
+      </div>
+      <p class="theme-mode-label theme-palette-label">PALETA DE COLORES</p>
       <div class="theme-options" role="group" aria-label="Paletas de colores">
         <button class="theme-option" type="button" data-theme-choice="classic" aria-pressed="true">
           <span class="theme-preview" aria-hidden="true"><span style="background:#F5F0E7"></span><span style="background:#41465B"></span><span style="background:#D99B91"></span><span style="background:#AFC6D9"></span></span>
@@ -93,6 +103,18 @@
         <button class="theme-option" type="button" data-theme-choice="lavender" aria-pressed="false">
           <span class="theme-preview" aria-hidden="true"><span style="background:#F2EFF6"></span><span style="background:#4C4563"></span><span style="background:#C494B2"></span><span style="background:#B8C5D9"></span></span>
           <span class="theme-option-copy"><strong>Lavanda</strong><small>Lilas, malvas y azul grisáceo.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="forest" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F1F1E8"></span><span style="background:#3F584B"></span><span style="background:#A3B68F"></span><span style="background:#B8C6B3"></span></span>
+          <span class="theme-option-copy"><strong>Bosque</strong><small>Verde salvia, musgo y crema.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="berry" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F6EEF2"></span><span style="background:#593E54"></span><span style="background:#C17D98"></span><span style="background:#C2B8D5"></span></span>
+          <span class="theme-option-copy"><strong>Cereza</strong><small>Rosa apagado, ciruela y malva.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="retro" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F4EBD5"></span><span style="background:#355458"></span><span style="background:#D47F63"></span><span style="background:#93B8B3"></span></span>
+          <span class="theme-option-copy"><strong>Retro</strong><small>Turquesa, naranja y amarillo vintage.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
       </div>
       <p class="theme-dialog-footnote">Tu elección se guarda en este navegador. Puedes cambiarla cuando quieras.</p>
