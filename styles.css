@@ -1356,7 +1356,7 @@ body { font-size: 15px; }
 }
 .nav-dropdown-menu::before { content:""; position:absolute; left:0; right:0; top:-14px; height:14px; }
 .nav-dropdown-menu a {
-  display:block; padding:9px 11px; border-radius:4px; color:var(--text); font-size:11px;
+  display:block; padding:9px 11px; border-radius:4px; color:var(--ink); font-size:11px;
   text-decoration:none; white-space:nowrap; transition:background .15s,color .15s;
 }
 .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible { background:var(--surface-alt); color:var(--accent-deep); outline:none; }
@@ -1468,7 +1468,7 @@ body { font-size: 15px; }
 }
 
 /* Y2K: cromados, cápsulas y brillos suaves. */
-:root[data-theme="y2k"] .site-header { background:linear-gradient(110deg,#FFF8FD,#E9F7FA 52%,#FBE8F4); border-bottom:2px solid #D7B5D9; }
+:root[data-theme="y2k"] .site-header { background:linear-gradient(110deg,color-mix(in srgb,var(--cream) 88%,white 12%),color-mix(in srgb,var(--cream) 68%,var(--blue) 32%) 52%,color-mix(in srgb,var(--cream) 82%,var(--coral) 18%)); border-bottom:2px solid var(--line); }
 :root[data-theme="y2k"] .wordmark-icon { border-radius:12px; transform:rotate(-8deg); background:linear-gradient(135deg,#F7A8D4,#8ED8E8); color:#38254D; box-shadow:inset 0 1px 3px #fff,0 3px 9px #B98FB8; }
 :root[data-theme="y2k"] .nav-link { border-radius:30px; padding:9px 13px; }
 :root[data-theme="y2k"] .nav-link.active { background:#EBDDF0; border-bottom-color:transparent; }
@@ -1478,7 +1478,7 @@ body { font-size: 15px; }
 :root[data-theme="y2k"] .section-heading h2,:root[data-theme="y2k"] .page-intro h1 { letter-spacing:-1.5px; }
 
 /* Nickelodeon: tipografía redondeada, bloques vivos y contornos gruesos. */
-:root[data-theme="nickelodeon"] .site-header { background:#FFF4E6; border-bottom:4px solid #152C55; }
+:root[data-theme="nickelodeon"] .site-header { background:var(--cream); border-bottom:4px solid var(--navy); }
 :root[data-theme="nickelodeon"] .wordmark-icon { border-radius:9px 16px 8px 17px; transform:rotate(-7deg); background:#FF6A00; color:#152C55; box-shadow:3px 3px 0 #B7E600; }
 :root[data-theme="nickelodeon"] .nav-link { padding:9px 11px; border:2px solid transparent; border-radius:12px 5px 12px 5px; }
 :root[data-theme="nickelodeon"] .nav-link:hover,:root[data-theme="nickelodeon"] .nav-link.active { border:2px solid #152C55; background:#B7E600; color:#152C55; }
@@ -1487,7 +1487,7 @@ body { font-size: 15px; }
 :root[data-theme="nickelodeon"] .primary-button { border:2px solid #152C55; border-radius:12px 5px 12px 5px; box-shadow:5px 5px 0 #B7E600; }
 
 /* Retro TV: marcos de televisor y estética de guía de programación. */
-:root[data-theme="retro-tv"] .site-header { background:#F4E8D0; border-bottom:3px double #244A52; }
+:root[data-theme="retro-tv"] .site-header { background:var(--cream); border-bottom:3px double var(--navy); }
 :root[data-theme="retro-tv"] .wordmark-icon { border:2px solid #244A52; border-radius:7px; transform:none; background:#E0B94F; color:#244A52; }
 :root[data-theme="retro-tv"] .nav-link { font-family:'Lato',sans-serif; text-transform:uppercase; font-size:10px; letter-spacing:1px; }
 :root[data-theme="retro-tv"] .announcement { border-bottom:2px solid #C94B3C; }
@@ -1506,10 +1506,327 @@ body { font-size: 15px; }
 :root[data-theme="arcade"] .primary-button { border:1px solid #00E5D1; box-shadow:4px 4px 0 #FF3D81; text-transform:uppercase; }
 
 /* Editorial: retícula limpia, filetes y tipografía de revista. */
-:root[data-theme="editorial"] .site-header { background:#F2EDE4; border-bottom:1px solid #542A3A; }
+:root[data-theme="editorial"] .site-header { background:var(--cream); border-bottom:1px solid var(--navy); }
 :root[data-theme="editorial"] .wordmark-icon { border-radius:2px; transform:none; background:#542A3A; color:#F2EDE4; }
 :root[data-theme="editorial"] .nav-link { text-transform:uppercase; font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:1.3px; }
 :root[data-theme="editorial"] .catalogue-card .card-open { border:1px solid #542A3A; border-radius:0; box-shadow:5px 5px 0 #D6C9BC; }
 :root[data-theme="editorial"] .catalogue-card .poster { border-radius:0; }
 :root[data-theme="editorial"] .section-heading h2,:root[data-theme="editorial"] .genre-section-heading h2 { font-style:italic; }
 :root[data-theme="editorial"] .primary-button { border-radius:0; border-top:1px solid #542A3A; border-bottom:1px solid #542A3A; box-shadow:4px 4px 0 #D69A9A; }
+
+
+/* Reproductor: episodios como una fila de tarjetas de plataforma */
+.watch-layout {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:20px;
+}
+.watch-player-column {
+  width:100%;
+  max-width:1050px;
+  margin:0 auto;
+}
+.watch-layout .episode-player {
+  width:100%;
+  min-height:0;
+  max-height:590px;
+  aspect-ratio:16 / 9;
+}
+.watch-layout .episode-player video,
+.watch-layout .episode-player iframe {
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.watch-layout .episode-list {
+  display:flex;
+  align-items:stretch;
+  gap:15px;
+  max-height:none;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:6px 4px 17px;
+  border:0;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:4px;
+  overscroll-behavior-inline:contain;
+  scrollbar-color:var(--accent-deep) var(--surface-alt);
+  scrollbar-width:thin;
+}
+.watch-layout .episode-button {
+  display:flex;
+  flex:0 0 clamp(225px, 26vw, 290px);
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--surface-raised);
+  color:var(--ink);
+  text-align:left;
+  scroll-snap-align:start;
+  box-shadow:0 4px 14px rgba(20,24,36,.07);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.watch-layout .episode-button:hover,
+.watch-layout .episode-button.active {
+  border-color:var(--accent-deep);
+  background:var(--surface-raised);
+  color:var(--ink);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(20,24,36,.14);
+}
+.episode-thumb {
+  position:relative;
+  display:flex;
+  width:100%;
+  aspect-ratio:16 / 9;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 78% 24%,rgba(255,255,255,.25),transparent 25%),
+    linear-gradient(135deg,var(--blue),var(--surface-strong));
+  color:#fff;
+}
+.episode-thumb::before {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  content:"";
+  background:linear-gradient(120deg,rgba(13,17,30,.08),rgba(13,17,30,.62));
+}
+.episode-thumb[data-tone="0"] { background:linear-gradient(135deg,var(--blue),var(--navy)); }
+.episode-thumb[data-tone="1"] { background:linear-gradient(135deg,var(--coral),var(--navy)); }
+.episode-thumb[data-tone="2"] { background:linear-gradient(135deg,var(--lilac),var(--surface-strong)); }
+.episode-thumb[data-tone="3"] { background:linear-gradient(135deg,var(--yellow),var(--accent-deep)); }
+.episode-thumb[data-tone="4"] { background:linear-gradient(135deg,var(--blue),var(--lilac)); }
+.episode-thumb-image {
+  position:absolute;
+  z-index:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:saturate(.88);
+}
+.episode-thumb-brand {
+  position:absolute;
+  z-index:2;
+  top:12px;
+  left:13px;
+  color:rgba(255,255,255,.78);
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:1.6px;
+}
+.episode-thumb strong {
+  position:relative;
+  z-index:2;
+  color:rgba(255,255,255,.93);
+  font-family:var(--serif);
+  font-size:clamp(38px,5vw,58px);
+  font-weight:600;
+  line-height:1;
+  text-shadow:0 2px 12px rgba(0,0,0,.24);
+}
+.episode-thumb-play {
+  position:absolute;
+  z-index:2;
+  right:13px;
+  bottom:12px;
+  display:grid;
+  width:30px;
+  height:30px;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:50%;
+  background:rgba(16,19,34,.3);
+  color:white;
+  font-size:10px;
+  opacity:0;
+  transform:scale(.9);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.watch-layout .episode-button:hover .episode-thumb-play,
+.watch-layout .episode-button.active .episode-thumb-play { opacity:1; transform:scale(1); }
+.episode-copy {
+  display:flex;
+  min-height:76px;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  padding:13px 15px 14px;
+}
+.watch-layout .episode-name {
+  display:-webkit-box;
+  overflow:hidden;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  line-height:1.4;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+.episode-meta {
+  color:var(--muted-soft);
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.15px;
+}
+.watch-layout .episode-button.active .episode-meta { color:var(--accent-deep); }
+.watch-layout .episode-actions {
+  max-width:1050px;
+  margin:0 auto 13px;
+}
+@media (max-width:700px) {
+  .watch-layout .episode-player { min-height:210px; aspect-ratio:16 / 9; }
+  .watch-layout .episode-player video,
+  .watch-layout .episode-player iframe { min-height:210px; }
+  .watch-layout .episode-button { flex-basis:220px; }
+  .watch-section-heading > span { max-width:130px; text-align:right; line-height:1.5; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .watch-layout .episode-button,.episode-thumb-play { transition:none; }
+}
+
+/* Géneros: menos columnas y más presencia para cada carátula */
+#view-genres.library-view {
+  max-width:1450px;
+  padding-left:clamp(24px,5vw,78px);
+  padding-right:clamp(24px,5vw,78px);
+}
+#view-genres .page-intro h1 {
+  font-size:clamp(54px,7vw,82px);
+}
+#view-genres .genre-row {
+  padding-bottom:12px;
+}
+#view-genres .genre-row .genre-section-heading {
+  margin-bottom:22px;
+}
+#view-genres .genre-section-heading h2 {
+  font-size:clamp(34px,4vw,46px);
+}
+#view-genres .genre-section-count {
+  font-size:10px;
+}
+#view-genres .genre-series-grid {
+  grid-template-columns:repeat(2,minmax(0,420px));
+  justify-content:start;
+  gap:clamp(22px,3vw,40px);
+}
+#view-genres .genre-section-subgenres {
+  gap:9px;
+  margin-bottom:24px;
+}
+#view-genres .genre-subgenre-chip {
+  padding:9px 14px;
+  font-size:10px;
+}
+@media (max-width:850px) {
+  #view-genres .genre-series-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+}
+@media (max-width:560px) {
+  #view-genres .genre-series-grid {
+    grid-template-columns:1fr;
+    max-width:430px;
+  }
+}
+
+/* Los encabezados de todos los temas usan la paleta activa también en oscuro. */
+:root[data-theme="y2k"] .site-header,
+:root[data-theme="nickelodeon"] .site-header,
+:root[data-theme="retro-tv"] .site-header,
+:root[data-theme="editorial"] .site-header {
+  background-color:var(--cream);
+}
+:root[data-mode="dark"] .nav-dropdown-menu {
+  background:var(--surface-raised);
+  border-color:var(--line);
+  box-shadow:0 18px 42px rgba(0,0,0,.42);
+}
+:root[data-mode="dark"] .nav-dropdown-menu a { color:var(--ink); }
+:root[data-mode="dark"] .theme-dialog {
+  border-color:var(--line);
+  background:var(--cream);
+  color:var(--ink);
+}
+:root[data-mode="dark"][data-theme="y2k"] .nav-link.active {
+  background:var(--surface-alt);
+}
+:root[data-mode="dark"][data-theme="nickelodeon"] .catalogue-card .card-open {
+  border-color:var(--line);
+}
+:root[data-mode="dark"][data-theme="retro-tv"] .catalogue-card .card-open {
+  border-color:var(--line);
+  background:var(--surface-alt);
+  box-shadow:0 5px 0 rgba(0,0,0,.24);
+}
+:root[data-mode="dark"][data-theme="editorial"] .catalogue-card .card-open {
+  border-color:var(--line);
+  box-shadow:5px 5px 0 rgba(0,0,0,.24);
+}
+:root[data-mode="dark"] .episode-thumb::before {
+  background:linear-gradient(120deg,rgba(7,9,17,.16),rgba(7,9,17,.72));
+}
+
+/* Rasgos gráficos adicionales para distinguir mejor cada tema. */
+:root[data-theme="y2k"] .mood-card {
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 9px 24px rgba(105,67,122,.12);
+}
+:root[data-theme="y2k"] .collection-section,
+:root[data-theme="y2k"] .shelf-section {
+  background-image:radial-gradient(circle at 96% 12%,rgba(240,79,164,.08),transparent 22%);
+}
+:root[data-theme="nickelodeon"] .mood-card {
+  border:3px solid var(--navy);
+  border-radius:18px 5px 18px 5px;
+  box-shadow:7px 7px 0 var(--coral);
+}
+:root[data-theme="nickelodeon"] .section-heading h2,
+:root[data-theme="nickelodeon"] .genre-section-heading h2 {
+  font-family:'Fredoka',sans-serif;
+  letter-spacing:-.5px;
+}
+:root[data-theme="retro-tv"] .genre-row .genre-section-heading {
+  padding-bottom:12px;
+  border-bottom:3px double var(--coral);
+}
+:root[data-theme="retro-tv"] .genre-tab,
+:root[data-theme="retro-tv"] .filter-tab {
+  border-radius:2px;
+  border-bottom-width:3px;
+}
+:root[data-theme="arcade"] .page-intro h1,
+:root[data-theme="arcade"] .section-heading h2,
+:root[data-theme="arcade"] .genre-section-heading h2 {
+  font-family:'Orbitron',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:-1.5px;
+}
+:root[data-theme="arcade"] .catalogue-card .card-open {
+  box-shadow:0 0 0 1px rgba(0,229,209,.22),0 0 20px rgba(0,229,209,.12);
+}
+:root[data-theme="editorial"] .page-intro {
+  padding-bottom:26px;
+  border-bottom:1px solid var(--navy);
+}
+:root[data-theme="editorial"] .page-intro h1 {
+  max-width:900px;
+  font-size:clamp(58px,7vw,90px);
+  line-height:.98;
+}
+:root[data-theme="editorial"] .genre-row .genre-section-heading {
+  padding-bottom:13px;
+  border-bottom:1px solid var(--line);
+}
