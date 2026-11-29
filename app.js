@@ -71,6 +71,65 @@ const demoItems = [
     posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Linterna%20verde.jpg',
     colour: '#39885E',
     episodeSources: {}
+  },
+
+  {
+    id: 'fanboy-y-chum-chum',
+    kind: 'series',
+    title: 'Fanboy y Chum Chum',
+    originalTitle: 'Fanboy & Chum Chum',
+    subtitle: 'EE. UU. · 2009–2014 · 2 temporadas · 100 episodios',
+    year: '2009–2014',
+    episodes: '2 temporadas · 100 episodios',
+    seasons: [
+      { number: 1, episodeCount: 52, label: 'Temporada 1' },
+      { number: 2, episodeCount: 48, label: 'Temporada 2' }
+    ],
+    episodeTitles: {
+      1: [
+        "Kyle, el Conjurador", "Escoge Una Nariz", "El Conserje Contraataca", "El Día del Dólar Final",
+        "Te lo Cambio por un Día", "Una Venta Difícil", "El Cementerio de Mascotas Digitales", "Fanboy Apesta",
+        "Yo, Fanbot", "La Enfermedad de Berry", "Chimpancé Chiflado", "Mi Tesoro", "Fancolmillo",
+        "Monstruo en la Niebla", "¿Dónde Está mi Cerebro?", "Novios y Superhéroes", "Gripe Aviar",
+        "Amada Moppy", "Haciendo el Vikingo", "Aprendices de Conserje", "Disculpe", "Mañana Nocturna",
+        "Marsha, Marsha, Marsha", "El Cliente Secreto", "El Rey de las Inocentadas", "La Bazofia Mutante",
+        "Retirada Total", "Recargas Gratis", "El Frostibús", "El Juguete Delator", "Guerra Fría",
+        "Fanboy en la Burbuja de Plástico", "Sigmund, el Brujo", "En Busca del Tesoro Perdido",
+        "Fanboy Contra la Montaña", "El Increíble Fanboy Menguante", "Angustia por la Separación",
+        "Pendiente de un Hilo", "Comentario del Libro de los Muertos", "Stan Árctica",
+        "La Montaña Rusa Man Arctica", "Fan Bidiestrus", "Salvar al Soldado Chum Chum",
+        "Locura de Sintonía", "El Premio Oculto", "La Guerra de los Quioscos", "El Señor de los Anillos",
+        "El Increíble Chulk", "El Código Vikingo", "El Gran Misterio de la Bicicleta", "Reeducando a Boog",
+        "Tú la Llevas"
+      ],
+      2: [
+        "¡Yo Soy Man-Árctica!", "Una Historia sin Juguetes", "Chum Coin", "Chuletas",
+        "Atrapados en el Colegio", "Regreso al Futuro", "Diente por Diente", "El Gran Vapuleador",
+        "Regalo No Solicitado", "La Espada del Trono", "Cerebro Congelado", "Día Pringoso",
+        "Echando Chispas", "Negocios de Familia", "Alumnos en los Pasillos",
+        "Vacaciones de Ensueño en la Frigotienda", "Excursión a las Minas de Bazofia", "¡Gritos de Terror!",
+        "El Iglú de la Irritación", "Hipnotozado", "Robo-Mance", "Cascamoferizo", "Estruja la Burbuja",
+        "La Forma Misteriosa", "La Última Chuche de Fresa", "Apagón", "Dolor de Dientes",
+        "Campeón Chiflado", "Piojos y Más Piojos", "Cuentas Pendientes", "Fe-Fe-liz Nievidad",
+        "Cara Graciosa", "¡Suelta esa Galleta!", "Dos Billetes a Amigloria", "Los Ganadores",
+        "Juego de Brujos", "El Borrador Ultrarápido", "Héroes Contra Villanos",
+        "Las Alienígenas Come Caras del Planeta X", "La Fiebre del Oro Rosa", "Campamento Man Árctica",
+        "Operación Colegas", "Un Día Normal", "Microfoneando", "Frigo Frikis", "Súper Compinches",
+        "El Ataque de los Clones", "El Club Secreto"
+      ]
+    },
+    genres: ['Animación', 'Comedia', 'Ciencia ficción'],
+    subgenres: ['Animación 3D', 'Humor absurdo', 'Superhéroes', 'Amistad', 'Aventuras disparatadas'],
+    subgenresByGenre: {
+      'Animación': ['Animación 3D'],
+      'Comedia': ['Humor absurdo', 'Aventuras disparatadas'],
+      'Ciencia ficción': ['Superhéroes', 'Amistad']
+    },
+    synopsis: 'Fanboy y Chum Chum son dos amigos inseparables, fanáticos de los superhéroes y la ciencia ficción. Con sus disfraces, una imaginación desbordante y una energía inagotable, convierten cualquier día normal en una aventura disparatada.',
+    posterClass: 'poster-fanboy',
+    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Fanboy%20y%20chumchum.jpg',
+    colour: '#B6A9D2',
+    episodeSources: {}
   }
 ];
 
@@ -254,7 +313,7 @@ function makeCard(item, options = {}) {
       ${posterMarkup(item, colour)}
       <span class="card-title-meta">${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}<strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small><span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span></span>
     </button>
-    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista">${isSaved ? '♥' : '♡'}</button></div>`;
+    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista"><span class="save-button-icon" aria-hidden="true">${isSaved ? '✓' : '+'}</span><span>${isSaved ? 'En mi lista' : 'Guardar'}</span></button></div>`;
   card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
@@ -381,7 +440,7 @@ function renderTitlePage(item) {
         <p class="title-metadata">${escapeHtml(item.year || '')}${item.episodes ? ` <span>·</span> ${escapeHtml(item.episodes)}` : ''}</p>
         <div class="genre-list">${genres}</div>
         <p class="title-synopsis">${escapeHtml(item.synopsis || 'Próximamente añadiremos más información sobre esta historia.')}</p>
-        <div class="title-actions"><button class="title-save-button ${savedIds.includes(item.id) ? 'saved' : ''}" type="button" id="title-save">${savedIds.includes(item.id) ? '♥ En Mi lista' : '♡ Añadir a Mi lista'}</button><button class="title-continue-button" type="button" id="title-continue">▶ ${continueLabel}</button></div>
+        <div class="title-actions"><button class="title-save-button ${savedIds.includes(item.id) ? 'saved' : ''}" type="button" id="title-save">${savedIds.includes(item.id) ? '✓ En mi lista' : '+ Guardar en mi lista'}</button><button class="title-continue-button" type="button" id="title-continue">▶ ${continueLabel}</button></div>
       </div>
     </section>
     ${totalEpisodeCount ? `
