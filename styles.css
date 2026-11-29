@@ -1413,11 +1413,11 @@ body { font-size: 15px; }
   --serif:'DM Serif Display', Georgia, serif; --sans:'Space Grotesk', Arial, sans-serif;
 }
 :root[data-theme="nickelodeon"] {
-  --cream:#FFF4E6; --blue:#0878E8; --navy:#152C55; --coral:#FF6A00;
-  --yellow:#B7E600; --lilac:#8B5CE6; --ink:#202D43; --muted:#5C6B7E;
-  --line:rgba(21,44,85,.2); --accent-deep:#D84B00; --surface-alt:#F8E4C8;
-  --muted-deep:#4C5B70; --muted-soft:#8792A0; --eyebrow:#A94D18;
-  --surface-strong:#152C55; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
+  --cream:#FFF4E6; --blue:#0878E8; --navy:#843900; --coral:#FF6A00;
+  --yellow:#B7E600; --lilac:#FFD19A; --ink:#713500; --muted:#87512F;
+  --line:rgba(132,57,0,.22); --accent-deep:#C84C00; --surface-alt:#FFE5C2;
+  --muted-deep:#74401E; --muted-soft:#A0714F; --eyebrow:#A94D18;
+  --surface-strong:#0878E8; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
   --serif:'Fredoka', Arial, sans-serif; --sans:'DM Sans', Arial, sans-serif;
 }
 :root[data-theme="retro-tv"] {
@@ -1451,8 +1451,8 @@ body { font-size: 15px; }
   --ink:#F4EAF6; --muted:#C6B4CB; --line:rgba(255,255,255,.17); --accent-deep:#FF80C6; --surface-alt:#30203B; --surface-raised:#35243F; --surface-strong:#130D1D; --text-on-strong:#FFF8FD;
 }
 :root[data-theme="nickelodeon"][data-mode="dark"] {
-  --cream:#17233B; --blue:#399AFF; --navy:#FFF7EA; --coral:#FF7A1A; --yellow:#C8F12C; --lilac:#A98AFF;
-  --ink:#F5F1E8; --muted:#C2C8D1; --line:rgba(255,255,255,.17); --accent-deep:#FF9A4A; --surface-alt:#243653; --surface-raised:#293D5D; --surface-strong:#101A2D; --text-on-strong:#FFFFFF;
+  --cream:#24180F; --blue:#399AFF; --navy:#FFF4E6; --coral:#FF7A1A; --yellow:#C8F12C; --lilac:#FFC17D;
+  --ink:#FFF1E2; --muted:#D9BFA5; --line:rgba(255,244,230,.18); --accent-deep:#FF9A4A; --surface-alt:#382414; --surface-raised:#402B1B; --surface-strong:#0757A8; --text-on-strong:#FFFFFF;
 }
 :root[data-theme="retro-tv"][data-mode="dark"] {
   --cream:#202A2B; --blue:#73999B; --navy:#F3E9D7; --coral:#D97868; --yellow:#DAB95D; --lilac:#A28B9C;
@@ -1479,12 +1479,12 @@ body { font-size: 15px; }
 
 /* Nickelodeon: tipografía redondeada, bloques vivos y contornos gruesos. */
 :root[data-theme="nickelodeon"] .site-header { background:var(--cream); border-bottom:4px solid var(--navy); }
-:root[data-theme="nickelodeon"] .wordmark-icon { border-radius:9px 16px 8px 17px; transform:rotate(-7deg); background:#FF6A00; color:#152C55; box-shadow:3px 3px 0 #B7E600; }
+:root[data-theme="nickelodeon"] .wordmark-icon { border-radius:9px 16px 8px 17px; transform:rotate(-7deg); background:#FF6A00; color:var(--navy); box-shadow:3px 3px 0 #B7E600; }
 :root[data-theme="nickelodeon"] .nav-link { padding:9px 11px; border:2px solid transparent; border-radius:12px 5px 12px 5px; }
-:root[data-theme="nickelodeon"] .nav-link:hover,:root[data-theme="nickelodeon"] .nav-link.active { border:2px solid #152C55; background:#B7E600; color:#152C55; }
-:root[data-theme="nickelodeon"] .catalogue-card .card-open { border:3px solid #152C55; border-radius:13px; box-shadow:5px 5px 0 #FF6A00; }
+:root[data-theme="nickelodeon"] .nav-link:hover,:root[data-theme="nickelodeon"] .nav-link.active { border:2px solid var(--navy); background:#B7E600; color:var(--navy); }
+:root[data-theme="nickelodeon"] .catalogue-card .card-open { border:3px solid var(--navy); border-radius:13px; box-shadow:5px 5px 0 #FF6A00; }
 :root[data-theme="nickelodeon"] .catalogue-card .poster { border-radius:9px; }
-:root[data-theme="nickelodeon"] .primary-button { border:2px solid #152C55; border-radius:12px 5px 12px 5px; box-shadow:5px 5px 0 #B7E600; }
+:root[data-theme="nickelodeon"] .primary-button { border:2px solid var(--navy); border-radius:12px 5px 12px 5px; box-shadow:5px 5px 0 #B7E600; }
 
 /* Retro TV: marcos de televisor y estética de guía de programación. */
 :root[data-theme="retro-tv"] .site-header { background:var(--cream); border-bottom:3px double var(--navy); }
@@ -1931,3 +1931,182 @@ body { font-size: 15px; }
 :root[data-mode="dark"][data-theme="editorial"] .footer-contact {
   background:#18382B;
 }
+
+
+/* Géneros: portada de estanterías desplazables y páginas de género completas. */
+#view-genres .genre-catalogue-grid {
+  display:flex;
+  flex-direction:column;
+  gap:38px;
+}
+#view-genres .genre-row {
+  min-width:0;
+  padding:0 0 8px;
+  margin:0;
+  border-bottom:1px solid var(--line);
+}
+#view-genres .genre-section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 10px;
+}
+#view-genres .genre-heading-copy {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:12px;
+}
+#view-genres .genre-section-heading h2 {
+  margin:0;
+  font-size:clamp(27px,3vw,34px);
+}
+#view-genres .genre-section-count {
+  padding:0;
+  font-size:9px;
+}
+.view-all-genre {
+  flex:0 0 auto;
+  padding:7px 0 7px 12px;
+  border:0;
+  background:transparent;
+  color:var(--accent-deep);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.25px;
+  cursor:pointer;
+}
+.view-all-genre:hover { color:var(--navy); }
+.genre-rail {
+  display:flex;
+  align-items:stretch;
+  gap:clamp(13px,1.8vw,22px);
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:15px 5px 18px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:5px;
+  overscroll-behavior-inline:contain;
+  scrollbar-color:var(--accent-deep) var(--surface-alt);
+  scrollbar-width:thin;
+}
+.genre-rail .catalogue-card {
+  flex:0 0 clamp(175px,20vw,245px);
+  min-width:0;
+  scroll-snap-align:start;
+}
+.genre-rail .catalogue-card:hover,
+.genre-rail .catalogue-card:focus-within,
+.genre-rail .catalogue-card.show-card-details {
+  transform:translateY(-3px) scale(1.035);
+}
+.genre-rail .card-hover-overlay { padding-bottom:45px; }
+.genre-detail-subgenres { margin:0 0 24px; }
+#view-genres .genre-detail-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,320px));
+  justify-content:start;
+  gap:clamp(20px,2.4vw,30px);
+  padding-top:0;
+}
+.genre-back-button {
+  margin:0 0 17px;
+  padding:8px 0;
+  border:0;
+  background:transparent;
+  color:var(--accent-deep);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.35px;
+  cursor:pointer;
+}
+.genre-back-button:hover { color:var(--navy); }
+#view-genres .genre-back-button + .eyebrow { margin-top:0; }
+@media (max-width:900px) {
+  #view-genres .genre-detail-grid { grid-template-columns:repeat(2,minmax(0,320px)); }
+}
+@media (max-width:620px) {
+  .genre-rail .catalogue-card { flex-basis:185px; }
+  #view-genres .genre-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  #view-genres .genre-section-heading h2 { font-size:25px; }
+}
+
+/* Buzón del club: peticiones por correo, sin crear otro sistema de cuentas. */
+.request-banner-section {
+  max-width:1250px;
+  margin:0 auto;
+  padding:10px clamp(24px,8vw,112px) 86px;
+}
+.request-banner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:30px;
+  padding:30px 34px;
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+}
+.request-banner .eyebrow { margin-bottom:9px; }
+.request-banner h2 {
+  margin:0 0 9px;
+  color:var(--navy);
+  font-family:var(--serif);
+  font-size:clamp(25px,3vw,35px);
+  font-weight:500;
+  line-height:1.13;
+}
+.request-banner-copy > p:last-child {
+  max-width:620px;
+  margin:0;
+  color:var(--muted-deep);
+  font-size:12px;
+  line-height:1.7;
+}
+.request-banner-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  min-height:46px;
+  padding:12px 17px;
+  border:1px solid var(--navy);
+  background:var(--surface-strong);
+  color:var(--text-on-strong);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.35px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.request-banner-link span { color:var(--yellow); font-size:15px; }
+.request-banner-link:hover { filter:brightness(1.08); transform:translateY(-1px); }
+:root[data-theme="y2k"] .request-banner { border-radius:20px; box-shadow:0 10px 24px rgba(105,67,122,.10); }
+:root[data-theme="nickelodeon"] .request-banner { border:3px solid var(--navy); border-radius:17px 5px 17px 5px; box-shadow:6px 6px 0 var(--yellow); }
+:root[data-theme="arcade"] .request-banner { border-color:var(--blue); box-shadow:0 0 22px rgba(0,229,209,.10); }
+:root[data-theme="editorial"] .request-banner { border-left:4px solid var(--navy); }
+:root[data-mode="dark"] .request-banner { background:var(--surface-alt); }
+@media (max-width:700px) {
+  .request-banner-section { padding-left:22px; padding-right:22px; padding-bottom:55px; }
+  .request-banner { grid-template-columns:1fr; gap:20px; padding:24px; }
+  .request-banner-link { justify-self:start; }
+}
+
+/* La flecha de Géneros queda centrada y sin giro exagerado. */
+.nav-dropdown-trigger { gap:4px; }
+.nav-caret {
+  display:inline-flex;
+  width:10px;
+  height:13px;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  top:-1px;
+  font-size:12px;
+  line-height:1;
+  transform:none !important;
+  transition:none !important;
+}
+.nav-dropdown:hover .nav-caret,
+.nav-dropdown:focus-within .nav-caret,
+.nav-dropdown.is-open .nav-caret { transform:none !important; }
