@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19.2">
-  <script defer src="app.js?v=18.8"></script>
+  <link rel="stylesheet" href="styles.css?v=19.3">
+  <script defer src="app.js?v=18.9"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -95,51 +95,23 @@
       <div class="theme-options" role="group" aria-label="Paletas de colores">
         <button class="theme-option" type="button" data-theme-choice="classic" aria-pressed="true">
           <span class="theme-preview" aria-hidden="true"><span style="background:#F5F0E7"></span><span style="background:#41465B"></span><span style="background:#D99B91"></span><span style="background:#AFC6D9"></span></span>
-          <span class="theme-option-copy"><strong>Clásico</strong><small>Pasteles suaves con azul y coral.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+          <span class="theme-option-copy"><strong>Clásico</strong><small>La identidad original: crema, azul empolvado y coral.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="sunset" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#FFF1E4"></span><span style="background:#59414E"></span><span style="background:#E58A68"></span><span style="background:#8FB5C5"></span></span>
-          <span class="theme-option-copy"><strong>Atardecer</strong><small>Terracota, azul petróleo y violeta suave.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="pop" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F7F1F7"></span><span style="background:#2A2854"></span><span style="background:#E85D93"></span><span style="background:#F1D24E"></span></span>
+          <span class="theme-option-copy"><strong>Pop</strong><small>Azul eléctrico, rosa intenso y amarillo: más gráfico y divertido.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="ocean" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#EDF5F3"></span><span style="background:#24485F"></span><span style="background:#E18B79"></span><span style="background:#78AFC4"></span></span>
-          <span class="theme-option-copy"><strong>Océano</strong><small>Azul marino, coral y verde agua.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="mediterranean" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F4F0E2"></span><span style="background:#1D5150"></span><span style="background:#D96F55"></span><span style="background:#E8C34F"></span></span>
+          <span class="theme-option-copy"><strong>Mediterráneo</strong><small>Verde mar, terracota y amarillo sol, con una base cálida.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="lavender" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F4F0FA"></span><span style="background:#4B456B"></span><span style="background:#D88EAF"></span><span style="background:#94B2D3"></span></span>
-          <span class="theme-option-copy"><strong>Lavanda</strong><small>Lila, rosa y azul cielo.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="botanical" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F1F1E7"></span><span style="background:#315340"></span><span style="background:#E2A078"></span><span style="background:#A89ABF"></span></span>
+          <span class="theme-option-copy"><strong>Botánico</strong><small>Verde bosque, melocotón y lila: natural, pero con contraste.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
-        <button class="theme-option" type="button" data-theme-choice="forest" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F1F1E5"></span><span style="background:#315349"></span><span style="background:#D58D6F"></span><span style="background:#83AEB0"></span></span>
-          <span class="theme-option-copy"><strong>Bosque</strong><small>Verde profundo, salvia y melocotón.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="berry" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F8EEF2"></span><span style="background:#593A58"></span><span style="background:#D97899"></span><span style="background:#87A8C7"></span></span>
-          <span class="theme-option-copy"><strong>Cereza</strong><small>Ciruela, rosa intenso y azul frío.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="retro" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F6EBD4"></span><span style="background:#2E515A"></span><span style="background:#E57B57"></span><span style="background:#4D9C98"></span></span>
-          <span class="theme-option-copy"><strong>Retro</strong><small>Turquesa, naranja y amarillo vintage.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="mint" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#EEF4E9"></span><span style="background:#315A52"></span><span style="background:#E5A07B"></span><span style="background:#6C9FAF"></span></span>
-          <span class="theme-option-copy"><strong>Menta</strong><small>Salvia, azul mineral y melocotón.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="rose" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F7ECEC"></span><span style="background:#644451"></span><span style="background:#D58694"></span><span style="background:#88AFC4"></span></span>
-          <span class="theme-option-copy"><strong>Rosa</strong><small>Rosa empolvado, azul gris y ciruela.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="cafe" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#F2EADD"></span><span style="background:#594538"></span><span style="background:#C98565"></span><span style="background:#789FA2"></span></span>
-          <span class="theme-option-copy"><strong>Café</strong><small>Cacao, azul mineral y caramelo.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#EEF4FB"></span><span style="background:#3C5276"></span><span style="background:#E38B70"></span><span style="background:#83B3DC"></span></span>
-          <span class="theme-option-copy"><strong>Cielo</strong><small>Azul cielo, naranja coral y amarillo.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-choice="midnight" aria-pressed="false">
-          <span class="theme-preview" aria-hidden="true"><span style="background:#EDEEF4"></span><span style="background:#343B58"></span><span style="background:#C77F95"></span><span style="background:#5E7EAF"></span></span>
-          <span class="theme-option-copy"><strong>Medianoche</strong><small>Azul pizarra, rosa frambuesa y lila.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        <button class="theme-option" type="button" data-theme-choice="fanzine" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F3EAF0"></span><span style="background:#3C2347"></span><span style="background:#EF7C54"></span><span style="background:#D6E34F"></span></span>
+          <span class="theme-option-copy"><strong>Fanzine</strong><small>Ciruela, naranja y verde ácido: la combinación más atrevida.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
         </button>
       </div>
       <p class="theme-dialog-footnote">Tu elección se guarda en este navegador. Puedes cambiarla cuando quieras.</p>
