@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22.0">
-  <script defer src="app.js?v=19.0"></script>
+  <link rel="stylesheet" href="styles.css?v=23.0">
+  <script defer src="app.js?v=20.0"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -60,7 +60,10 @@
       <button class="nav-link active" data-view="home">Inicio</button>
       <button class="nav-link" data-view="series">Series</button>
       <button class="nav-link" data-view="search">Buscar</button>
-      <button class="nav-link" data-view="genres">Géneros</button>
+      <div class="nav-dropdown" id="genres-nav-dropdown">
+        <button class="nav-link nav-dropdown-trigger" data-view="genres" aria-haspopup="true" aria-expanded="false">Géneros <span class="nav-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="genres-nav-menu" aria-label="Géneros disponibles"></div>
+      </div>
       <button class="nav-link" data-view="live-tv">TV en directo</button>
       <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
     </nav>
@@ -161,7 +164,7 @@
     </section>
 
     <section class="view library-view" id="view-genres">
-      <div class="page-intro"><p class="eyebrow">ENCUENTRA TU PRÓXIMA HISTORIA</p><h1>Un mundo de <em>géneros.</em></h1><p>Explora el catálogo por categorías o salta directamente al género que te apetezca.</p></div>
+      <div class="page-intro"><p class="eyebrow">ENCUENTRA TU PRÓXIMA HISTORIA</p><h1>Un mundo de <em>géneros.</em></h1><p>Explora todas las series organizadas por género.</p></div>
       <div class="genre-catalogue-grid" id="genres-grid"></div>
       <p class="genre-footnote">Los géneros principales reúnen categorías amplias; debajo encontrarás subgéneros más específicos.</p>
     </section>
