@@ -880,7 +880,7 @@ body { font-size: 15px; }
 /* Modo oscuro y variantes cromáticas */
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --cream: #171923;
+  --cream: #252637;
   --blue: #5C91B3;
   --navy: #E8E3EC;
   --coral: #E08F9E;
@@ -899,22 +899,46 @@ body { font-size: 15px; }
   --text-on-strong: #F5F0E7;
 }
 :root[data-theme="sunset"][data-mode="dark"] {
+  --cream: #33262B;
   --coral: #F09A72; --blue: #A86F62; --lilac: #A56F82; --yellow: #E4BC68; --accent-deep: #F3A17F; --surface-alt: #2D252A; --surface-strong: #604049;
 }
 :root[data-theme="ocean"][data-mode="dark"] {
+  --cream: #1D303D;
   --coral: #65C8BE; --blue: #4D91AA; --lilac: #627F9C; --yellow: #DFC36D; --accent-deep: #84DED0; --surface-alt: #202C36; --surface-strong: #254A59;
 }
 :root[data-theme="lavender"][data-mode="dark"] {
+  --cream: #2D273E;
   --coral: #D291CC; --blue: #758DB5; --lilac: #9782BC; --yellow: #DFC778; --accent-deep: #D3AAD5; --surface-alt: #292435; --surface-strong: #49405F;
 }
 :root[data-theme="forest"][data-mode="dark"] {
+  --cream: #23332B;
   --coral: #82BC87; --blue: #5D9482; --lilac: #718C72; --yellow: #D9C271; --accent-deep: #9DD39A; --surface-alt: #232E29; --surface-strong: #344D41;
 }
 :root[data-theme="berry"][data-mode="dark"] {
+  --cream: #382432;
   --coral: #E27EA7; --blue: #8170A5; --lilac: #A16D91; --yellow: #DCC16D; --accent-deep: #E9A0BD; --surface-alt: #302431; --surface-strong: #583B55;
 }
 :root[data-theme="retro"][data-mode="dark"] {
+  --cream: #243638;
   --coral: #F28A5E; --blue: #4C9A95; --lilac: #90739A; --yellow: #E8BD58; --accent-deep: #F3A078; --surface-alt: #242F32; --surface-strong: #31565A;
+}
+/* Fondo tintado: el color de la paleta también define el ambiente general */
+:root[data-mode="dark"] body {
+  background:
+    radial-gradient(ellipse at 8% 12%, color-mix(in srgb, var(--blue) 15%, transparent), transparent 48%),
+    radial-gradient(ellipse at 92% 78%, color-mix(in srgb, var(--coral) 11%, transparent), transparent 46%),
+    var(--cream);
+  background-attachment: fixed;
+}
+:root[data-mode="dark"] .entry-screen {
+  background:
+    radial-gradient(circle at 78% 48%, color-mix(in srgb, var(--lilac) 25%, transparent), transparent 32%),
+    radial-gradient(circle at 13% 88%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 30%),
+    radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--coral) 10%, transparent), transparent 45%),
+    var(--cream);
+}
+:root[data-mode="dark"] .entry-screen::before {
+  border-color: color-mix(in srgb, var(--navy) 20%, transparent);
 }
 :root[data-mode="dark"] .announcement {
   background: var(--surface-strong);
