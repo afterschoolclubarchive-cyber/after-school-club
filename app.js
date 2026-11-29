@@ -309,12 +309,35 @@ function makeCard(item, options = {}) {
     ? `CONTINUAR · ${getSeasons(item).length > 1 ? `T${progress.lastSeason} ` : ''}E${String(progress.lastEpisode).padStart(2, '0')}`
     : options.mode === 'recommend' ? 'RECOMENDADA PARA TI' : '';
   card.innerHTML = `
-    <button class="card-open" type="button" aria-label="Abrir ${escapeHtml(item.title)}">
+    <button class="card-open" type="button" aria-label="Abrir ${escapeHtml(item.title)}" aria-expanded="false">
       ${posterMarkup(item, colour)}
-      <span class="card-title-meta">${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}<strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small><span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span></span>
+      <span class="card-hover-overlay">
+        <span class="card-title-meta">
+          ${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}
+          <strong>${escapeHtml(item.title)}</strong>
+          <small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small>
+          ${item.synopsis ? `<span class="card-synopsis">${escapeHtml(item.synopsis)}</span>` : ''}
+          <span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span>
+        </span>
+        <span class="card-open-hint">VER SERIE ↗</span>
+      </span>
     </button>
-    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}" title="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}"><span class="save-button-icon" aria-hidden="true">${isSaved ? '✓' : '+'}</span></button></div>`;
-  card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
+    <div class="card-footer">
+      <button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}" title="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}">
+        <span class="save-button-icon" aria-hidden="true">${isSaved ? '✓' : '+'}</span>
+      </button>
+    </div>`;
+  const openButton = card.querySelector('.card-open');
+  openButton.addEventListener('click', event => {
+    // En pantallas táctiles, el primer toque descubre los detalles; el siguiente abre la ficha.
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches && !card.classList.contains('show-card-details')) {
+      event.preventDefault();
+      card.classList.add('show-card-details');
+      openButton.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    openTitle(item);
+  });
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
     saveSaved();
