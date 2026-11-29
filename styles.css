@@ -604,3 +604,53 @@ body { font-size: 15px; }
   .entry-bottomline span { font-size: 8px; }
   .footer-legal-copy p:not(.footer-eyebrow) { font-size: 11px; }
 }
+
+
+/* After School Club: restaurar identidad tipográfica y cromática de la bienvenida */
+.entry-screen {
+  background:
+    radial-gradient(circle at 78% 48%, rgba(196,185,213,.34), transparent 31%),
+    radial-gradient(circle at 13% 88%, rgba(175,198,217,.30), transparent 30%),
+    var(--cream);
+}
+.entry-copy h1 {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(58px, 7.1vw, 94px);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -3px;
+}
+.entry-copy h1 em {
+  color: #B67E79;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+.entry-copy .hero-tagline {
+  margin: 13px 0 0;
+  color: #B67E79;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-style: italic;
+  line-height: 1.4;
+}
+.entry-copy .hero-description {
+  color: #707184;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.entry-copy .eyebrow {
+  color: #8B7F84;
+}
+@media (max-width: 800px) {
+  .entry-copy h1 { font-size: clamp(54px, 9vw, 76px); }
+  .entry-copy .hero-description { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .entry-copy h1 { font-size: 61px; }
+  .entry-copy .hero-tagline { font-size: 22px; }
+  .entry-copy .hero-description { font-size: 14px; }
+}
