@@ -2194,3 +2194,101 @@ body { font-size: 15px; }
 :root[data-theme="nickelodeon"] .catalogue-card:focus-within .card-open {
   box-shadow:0 8px 20px rgba(8,78,145,.13);
 }
+
+
+/* After School Club: cuatro identidades inspiradas en canales infantiles. */
+:root[data-theme="nickelodeon"] {
+  --cream:#FFF4E6; --blue:#0878E8; --navy:#164B83; --coral:#FF6A00; --yellow:#B7E600; --lilac:#B8DFFF;
+  --ink:#253444; --muted:#586A7A; --line:rgba(37,52,68,.18); --accent-deep:#D94F00; --surface-alt:#FFE8D2;
+  --muted-deep:#405568; --muted-soft:#82919D; --eyebrow:#D94F00; --surface-strong:#0878E8; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
+  --serif:'Fredoka',Arial,sans-serif; --sans:'DM Sans',Arial,sans-serif;
+}
+:root[data-theme="nickelodeon"][data-mode="dark"] {
+  --cream:#142235; --blue:#399AFF; --navy:#D6EAFF; --coral:#FF8737; --yellow:#C8F12C; --lilac:#5CAEFF;
+  --ink:#F4F7FA; --muted:#C0CBD6; --line:rgba(235,244,255,.18); --accent-deep:#FF9A4A; --surface-alt:#20364D;
+  --muted-deep:#D5DFE8; --muted-soft:#A8B6C5; --eyebrow:#FFAC69; --surface-strong:#0757A8; --surface-raised:#293F56; --text-on-strong:#FFFFFF;
+}
+:root[data-theme="clan"] {
+  --cream:#F8F3FF; --blue:#B9A0E4; --navy:#56347F; --coral:#C58AE0; --yellow:#F1D9F5; --lilac:#A987D8;
+  --ink:#392B4B; --muted:#756582; --line:rgba(86,52,127,.2); --accent-deep:#7546A8; --surface-alt:#EEE4FA;
+  --muted-deep:#5E4B70; --muted-soft:#9587A2; --eyebrow:#7546A8; --surface-strong:#7046A8; --surface-raised:#FFFCFF; --text-on-strong:#FFFFFF;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif;
+}
+:root[data-theme="clan"][data-mode="dark"] {
+  --cream:#21182D; --blue:#B69BE6; --navy:#F2E9FF; --coral:#D39BE8; --yellow:#E6C6EF; --lilac:#A987D8;
+  --ink:#F7F0FF; --muted:#C8BBD7; --line:rgba(245,233,255,.18); --accent-deep:#D0A1F0; --surface-alt:#30233F;
+  --muted-deep:#E1D5EE; --muted-soft:#B1A2C0; --eyebrow:#D0A1F0; --surface-strong:#59377F; --surface-raised:#382947; --text-on-strong:#FFFFFF;
+}
+:root[data-theme="boing"] {
+  --cream:#EFF7FF; --blue:#0876D9; --navy:#164A9B; --coral:#3D9CF0; --yellow:#FFD900; --lilac:#B8D9FF;
+  --ink:#18375E; --muted:#54708F; --line:rgba(22,74,155,.2); --accent-deep:#075EB5; --surface-alt:#DDEEFF;
+  --muted-deep:#355779; --muted-soft:#8198B3; --eyebrow:#075EB5; --surface-strong:#0876D9; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
+  --serif:'Fredoka',Arial,sans-serif; --sans:'DM Sans',Arial,sans-serif;
+}
+:root[data-theme="boing"][data-mode="dark"] {
+  --cream:#101F35; --blue:#3799F4; --navy:#E5F2FF; --coral:#63B2F5; --yellow:#FFE43B; --lilac:#79B7F0;
+  --ink:#F0F7FF; --muted:#B7CDE4; --line:rgba(225,240,255,.18); --accent-deep:#75B9F5; --surface-alt:#1B3555;
+  --muted-deep:#D5E7F8; --muted-soft:#9EB9D5; --eyebrow:#FFE43B; --surface-strong:#0757A8; --surface-raised:#203D60; --text-on-strong:#FFFFFF;
+}
+:root[data-theme="disney-channel"] {
+  --cream:#F0F5FF; --blue:#2865C7; --navy:#273B78; --coral:#E68BC4; --yellow:#EBDDFB; --lilac:#7546B8;
+  --ink:#26345B; --muted:#68749B; --line:rgba(39,59,120,.2); --accent-deep:#6540A3; --surface-alt:#E1E9FA;
+  --muted-deep:#4C5A83; --muted-soft:#8B96B5; --eyebrow:#6540A3; --surface-strong:#354F9B; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif;
+}
+:root[data-theme="disney-channel"][data-mode="dark"] {
+  --cream:#171C35; --blue:#6495F0; --navy:#F0F2FF; --coral:#EAA5D1; --yellow:#C6B3F0; --lilac:#A88AE0;
+  --ink:#F2F1FF; --muted:#C0C2DE; --line:rgba(238,239,255,.18); --accent-deep:#C1A1F2; --surface-alt:#252D50;
+  --muted-deep:#DADBF0; --muted-soft:#A3A8C9; --eyebrow:#D0B9FF; --surface-strong:#273F83; --surface-raised:#303A62; --text-on-strong:#FFFFFF;
+}
+
+/* Rasgos visuales propios de cada canal. */
+:root[data-theme="nickelodeon"] .mood-card,
+:root[data-theme="nickelodeon"] .request-banner { border:3px solid #0878E8; border-radius:18px 5px 18px 5px; box-shadow:6px 6px 0 #B7E600; }
+:root[data-theme="nickelodeon"] .section-heading h2,
+:root[data-theme="nickelodeon"] .genre-section-heading h2 { font-family:'Fredoka',sans-serif; }
+:root[data-theme="clan"] .mood-card,
+:root[data-theme="clan"] .request-banner { border:1px solid #CBB7E8; border-radius:22px; box-shadow:0 10px 26px rgba(112,70,168,.10); }
+:root[data-theme="clan"] .section-heading h2,
+:root[data-theme="clan"] .genre-section-heading h2 { color:#7046A8; }
+:root[data-theme="boing"] .mood-card,
+:root[data-theme="boing"] .request-banner { border:3px solid #0876D9; border-radius:5px 18px 5px 18px; box-shadow:6px 6px 0 #FFD900; }
+:root[data-theme="boing"] .section-heading h2,
+:root[data-theme="boing"] .genre-section-heading h2 { font-family:'Fredoka',sans-serif; }
+:root[data-theme="disney-channel"] .mood-card,
+:root[data-theme="disney-channel"] .request-banner { border:1px solid #B7C9F0; border-radius:18px; box-shadow:0 10px 26px rgba(40,76,151,.12); }
+:root[data-theme="disney-channel"] .section-heading h2,
+:root[data-theme="disney-channel"] .genre-section-heading h2 { color:var(--accent-deep); }
+
+/* Los posters se muestran sin adornos laterales ni marcos superpuestos. */
+.catalogue-card .card-open,
+.catalogue-card .poster,
+.catalogue-card .poster-image {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+.catalogue-card .poster {
+  position:relative;
+  isolation:isolate;
+  background:transparent;
+}
+.catalogue-card .poster::before,
+.catalogue-card .poster::after,
+.catalogue-card .poster-image::before,
+.catalogue-card .poster-image::after {
+  content:none !important;
+  display:none !important;
+}
+.catalogue-card .poster-image {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.catalogue-card:hover .card-open,
+.catalogue-card:focus-within .card-open {
+  box-shadow:none !important;
+}
+:root[data-mode="dark"] .theme-dialog { background:var(--surface-raised); color:var(--ink); }
+:root[data-mode="dark"] .theme-option { color:var(--ink); }
