@@ -467,7 +467,15 @@ function makeEpisodeButton(item, seasonNumber, episodeNumber, activeEpisode) {
   const number = String(episodeNumber).padStart(2, '0');
   const title = episodeTitleText(item, seasonNumber, episodeNumber);
   const label = title || `Episodio ${number}`;
-  return `<button class="episode-button${episodeNumber === activeEpisode ? ' active' : ''}" type="button" data-season="${seasonNumber}" data-episode="${number}" aria-label="Temporada ${seasonNumber}, episodio ${number}: ${escapeHtml(label)}"><span class="episode-number">${number}</span><span class="episode-name">${escapeHtml(label)}</span><span class="episode-play">▶</span></button>`;
+  const rawImage = String(item.posterImage || '').trim();
+  const posterImage = rawImage.startsWith('images/') || rawImage.startsWith('https://') ? rawImage : '';
+  const thumbnail = posterImage
+    ? `<img class="episode-thumb-image" src="${escapeHtml(posterImage)}" alt="" loading="lazy">`
+    : '';
+  return `<button class="episode-button${episodeNumber === activeEpisode ? ' active' : ''}" type="button" data-season="${seasonNumber}" data-episode="${number}" aria-label="Temporada ${seasonNumber}, episodio ${number}: ${escapeHtml(label)}">
+    <span class="episode-thumb" data-tone="${Number(episodeNumber) % 5}" aria-hidden="true">${thumbnail}<span class="episode-thumb-brand">AFTER SCHOOL CLUB</span><strong>${number}</strong><span class="episode-thumb-play">▶</span></span>
+    <span class="episode-copy"><span class="episode-name">${escapeHtml(label)}</span><span class="episode-meta">EPISODIO ${number}</span></span>
+  </button>`;
 }
 function renderTitlePage(item) {
   const titleView = document.getElementById('view-title');
@@ -502,7 +510,7 @@ function renderTitlePage(item) {
     </section>
     ${totalEpisodeCount ? `
       <section class="watch-section" aria-label="Episodios">
-        <div class="watch-section-heading"><div><p class="eyebrow">ELIGE POR DÓNDE SEGUIR</p><h2>Episodios</h2></div><span>${totalEpisodeCount} CAPÍTULOS</span></div>
+        <div class="watch-section-heading"><div><p class="eyebrow">ELIGE POR DÓNDE SEGUIR</p><h2>Episodios</h2></div><span>${totalEpisodeCount} CAPÍTULOS · DESLIZA PARA EXPLORAR</span></div>
         <div class="season-controls">${seasonSelector}</div>
         <div class="watch-layout">
           <div class="watch-player-column"><div class="episode-player" id="episode-player" aria-live="polite"></div><div class="episode-actions" id="episode-actions"></div></div>
