@@ -349,7 +349,17 @@ function renderGenres() {
     const headingRow = document.createElement('div');
     headingRow.className = 'genre-section-heading';
     const title = document.createElement('h2');
-    title.textContent = genre;
+    const titleLink = document.createElement('button');
+    titleLink.type = 'button';
+    titleLink.className = 'genre-title-link';
+    titleLink.textContent = genre;
+    const openGenrePage = () => {
+      selectedGenrePage = genre;
+      renderGenres();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    titleLink.addEventListener('click', openGenrePage);
+    title.appendChild(titleLink);
     const count = document.createElement('span');
     count.className = 'genre-section-count';
     count.textContent = `${data.items.length} ${data.items.length === 1 ? 'SERIE' : 'SERIES'}`;
@@ -362,11 +372,7 @@ function renderGenres() {
     viewAll.type = 'button';
     viewAll.className = 'view-all-genre';
     viewAll.textContent = 'Ver todo →';
-    viewAll.addEventListener('click', () => {
-      selectedGenrePage = genre;
-      renderGenres();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    viewAll.addEventListener('click', openGenrePage);
     headingRow.append(headingCopy, viewAll);
     section.appendChild(headingRow);
 
