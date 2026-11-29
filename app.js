@@ -15,7 +15,7 @@ const demoItems = [
     subgenresByGenre: { 'Animación': ['Anime', 'Chicas mágicas'], 'Fantasía': ['Sirenas', 'Aventura submarina'], 'Romance': ['Romance juvenil'], 'Musical': ['Música y canciones'] },
     synopsis: 'Lucía, princesa sirena del Pacífico Norte, llega al mundo humano para recuperar la perla mágica que confió años atrás a un chico. Con el poder de la música, tendrá que proteger los reinos submarinos de una amenaza creciente.',
     posterClass: 'poster-mermaid',
-    posterImage: '', // Añade aquí una ruta como 'images/mermaid-melody.jpg' para usar una portada fotográfica.
+    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/7529b8283fe0283f6a9dfdc7783fe5d2.jpg', // Portada subida al repositorio.
     colour: '#78B9C9',
     // Solo se añadirán fuentes de vídeo cuya inserción y difusión estén autorizadas.
     episodeSources: {}
