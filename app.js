@@ -194,7 +194,7 @@ function updateCount() {
 }
 
 function slugify(value) {
-  return String(value).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 function renderGenreNavMenu() {
   const menu = document.getElementById('genres-nav-menu');
