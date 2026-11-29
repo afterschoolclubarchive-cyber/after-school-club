@@ -920,7 +920,7 @@ const systemAppearance = window.matchMedia ? window.matchMedia('(prefers-color-s
 let selectedDisplayMode = 'system';
 
 function applyTheme(themeName, persist = true) {
-  const selectedTheme = availableThemes.includes(themeName) ? themeName : 'classic';
+  const selectedTheme = availableThemes.includes(themeName) ? themeName : 'nickelodeon';
   document.documentElement.dataset.theme = selectedTheme;
   themeOptionButtons.forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.themeChoice === selectedTheme));
