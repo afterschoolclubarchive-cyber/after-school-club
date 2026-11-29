@@ -821,7 +821,7 @@ if (latestAddedTitle && latestAddedSeries) {
 // Selector de apariencia: paleta y modo se guardan por separado.
 const themeStorageKey = 'after-school-club-theme';
 const themeModeStorageKey = 'after-school-club-theme-mode';
-const availableThemes = ['classic', 'pop', 'mediterranean', 'botanical', 'fanzine'];
+const availableThemes = ['y2k', 'nickelodeon', 'retro-tv', 'arcade', 'editorial'];
 const availableModes = ['system', 'light', 'dark'];
 const themeBackdrop = document.getElementById('theme-backdrop');
 const themeOpenButton = document.getElementById('theme-open');
@@ -916,12 +916,13 @@ if (systemAppearance) {
   }
 }
 
-let storedTheme = 'classic';
+let storedTheme = 'retro-tv';
 let storedMode = 'system';
 try {
   const savedTheme = localStorage.getItem(themeStorageKey);
   const savedMode = localStorage.getItem(themeModeStorageKey);
   if (savedTheme && availableThemes.includes(savedTheme)) storedTheme = savedTheme;
+  else if (savedTheme) storedTheme = ({ classic:'retro-tv', pop:'nickelodeon', mediterranean:'editorial', botanical:'y2k', fanzine:'arcade' })[savedTheme] || 'retro-tv';
   if (savedMode && availableModes.includes(savedMode)) storedMode = savedMode;
 } catch { /* Se utilizarán la paleta clásica y el modo automático. */ }
 applyTheme(storedTheme, false);
