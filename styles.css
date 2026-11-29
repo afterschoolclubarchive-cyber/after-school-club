@@ -328,21 +328,29 @@ h1,h2,h3,p { margin-top:0; }
 .poster-image { position:absolute; z-index:0; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
 .poster-with-image .poster-tag { padding:5px 7px; background:rgba(245,240,231,.84); color:var(--navy); }
 
-/* Catálogo de géneros */
-.genre-catalogue-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-.genre-card { position:relative; min-height:190px; padding:22px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; overflow:hidden; border:0; color:var(--navy); text-align:left; transition:transform .2s, box-shadow .2s; }
-.genre-card:hover { transform:translateY(-4px); box-shadow:0 12px 25px rgba(65,70,91,.12); }
-.genre-card-blue { background:linear-gradient(145deg,#C5D8E5,#91B1C9); }
-.genre-card-coral { background:linear-gradient(145deg,#E8B9AC,#D58F89); }
-.genre-card-lilac { background:linear-gradient(145deg,#DDD3E8,#B5A7CC); }
-.genre-card-yellow { background:linear-gradient(145deg,#F0E3B8,#D7C58F); }
-.genre-card-index { position:absolute; top:17px; left:19px; color:rgba(65,70,91,.55); font-size:9px; font-weight:900; letter-spacing:1px; }
-.genre-card-symbol { position:absolute; top:12px; right:19px; color:rgba(65,70,91,.27); font-family:var(--serif); font-size:65px; line-height:1; }
-.genre-card strong { position:relative; z-index:1; font-family:var(--serif); font-size:clamp(20px,2.4vw,27px); font-weight:500; line-height:1.08; }
-.genre-card small { margin-top:8px; color:rgba(48,51,71,.72); font-size:9px; font-weight:700; }
-.genre-card-arrow { margin-top:16px; font-size:8px; font-weight:900; letter-spacing:1px; }
-.genre-footnote { margin:25px 0 0; color:var(--muted-soft); font-size:10px; line-height:1.6; }
-
+/* Catálogo de géneros: índice superior y estanterías por categoría */
+.genre-catalogue-grid { display:block; }
+.genre-index { position:sticky; top:12px; z-index:5; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 42px; padding:13px 15px; border:1px solid var(--line); background:var(--surface); box-shadow:0 8px 24px rgba(35,39,55,.06); }
+.genre-index-link { padding:8px 13px; border-radius:30px; color:var(--muted-deep); background:var(--surface-soft); font-size:10px; font-weight:800; text-decoration:none; transition:background .18s,color .18s; }
+.genre-index-link:hover, .genre-index-link:focus-visible { color:var(--surface); background:var(--accent); outline:none; }
+.genre-sections { display:grid; gap:48px; }
+.genre-section { scroll-margin-top:90px; padding-bottom:34px; border-bottom:1px solid var(--line); }
+.genre-section:last-child { padding-bottom:0; border-bottom:0; }
+.genre-section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:13px; }
+.genre-section-heading .eyebrow { margin:0 0 6px; }
+.genre-section-heading h2 { margin:0; font-family:var(--serif); font-size:clamp(27px,3vw,36px); font-weight:500; line-height:1.1; }
+.genre-section-count { padding-bottom:4px; color:var(--muted-soft); font-size:9px; font-weight:900; letter-spacing:1px; white-space:nowrap; }
+.genre-section-subgenres { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 22px; }
+.genre-subgenre-chip { padding:7px 11px; border:1px solid var(--line); border-radius:30px; color:var(--muted-deep); background:transparent; font-size:9px; cursor:pointer; transition:background .18s,border-color .18s; }
+.genre-subgenre-chip:hover { border-color:var(--accent); background:var(--surface-soft); }
+.genre-series-grid { margin-top:0; }
+@media (max-width:800px) {
+  .genre-index { top:6px; gap:6px; margin-bottom:30px; padding:10px; }
+  .genre-index-link { padding:7px 10px; font-size:9px; }
+  .genre-sections { gap:35px; }
+  .genre-section { scroll-margin-top:115px; }
+  .genre-section-heading h2 { font-size:27px; }
+}
 /* Espacio reservado para el futuro canal en directo */
 .live-tv-view { max-width:1250px; min-height:70vh; margin:auto; padding:75px clamp(24px,8vw,112px) 100px; }
 .live-tv-panel { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr); gap:clamp(28px,5vw,65px); align-items:center; padding:clamp(22px,4vw,42px); background:var(--surface-alt); border:1px solid var(--line); }
