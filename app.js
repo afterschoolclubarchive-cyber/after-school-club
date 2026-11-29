@@ -239,7 +239,6 @@ function renderGenres() {
       (item.subgenresByGenre?.[genre] || []).forEach(subgenre => entry.subgenres.add(subgenre));
     });
   });
-  const styles = ['genre-card-blue', 'genre-card-coral', 'genre-card-lilac', 'genre-card-yellow'];
   const entries = [...byGenre.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
   grid.replaceChildren();
   if (!entries.length) {
@@ -249,23 +248,39 @@ function renderGenres() {
     grid.appendChild(empty);
     return;
   }
-  entries.forEach(([genre, data], index) => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'genre-entry';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `genre-card ${styles[index % styles.length]}`;
-    button.dataset.genre = genre;
-    button.innerHTML = `<span class="genre-card-index">${String(index + 1).padStart(2, '0')}</span><span class="genre-card-symbol">✳</span><strong>${escapeHtml(genre)}</strong><small>${data.items.length} ${data.items.length === 1 ? 'serie' : 'series'}</small><span class="genre-card-arrow">VER SERIES ↗</span>`;
-    button.addEventListener('click', () => applyGenreFilter('genre', genre));
-    wrapper.appendChild(button);
+
+  const index = document.createElement('nav');
+  index.className = 'genre-index';
+  index.setAttribute('aria-label', 'Índice de géneros');
+  entries.forEach(([genre], position) => {
+    const link = document.createElement('a');
+    link.className = 'genre-index-link';
+    link.href = `#genre-section-${position}`;
+    link.textContent = genre;
+    index.appendChild(link);
+  });
+  grid.appendChild(index);
+
+  const sections = document.createElement('div');
+  sections.className = 'genre-sections';
+  entries.forEach(([genre, data], position) => {
+    const section = document.createElement('section');
+    section.className = 'genre-section';
+    section.id = `genre-section-${position}`;
+
+    const heading = document.createElement('div');
+    heading.className = 'genre-section-heading';
+    const titleWrap = document.createElement('div');
+    titleWrap.innerHTML = `<p class="eyebrow">GÉNERO ${String(position + 1).padStart(2, '0')}</p><h2>${escapeHtml(genre)}</h2>`;
+    const count = document.createElement('span');
+    count.className = 'genre-section-count';
+    count.textContent = `${data.items.length} ${data.items.length === 1 ? 'SERIE' : 'SERIES'}`;
+    heading.append(titleWrap, count);
+    section.appendChild(heading);
+
     if (data.subgenres.size) {
       const subgenreWrap = document.createElement('div');
-      subgenreWrap.className = 'genre-subgenre-wrap';
-      const label = document.createElement('span');
-      label.className = 'genre-subgenre-label';
-      label.textContent = 'SUBGÉNEROS';
-      subgenreWrap.appendChild(label);
+      subgenreWrap.className = 'genre-section-subgenres';
       [...data.subgenres].sort((a, b) => a.localeCompare(b, 'es')).forEach(subgenre => {
         const chip = document.createElement('button');
         chip.type = 'button';
@@ -274,10 +289,16 @@ function renderGenres() {
         chip.addEventListener('click', () => applyGenreFilter('subgenre', subgenre));
         subgenreWrap.appendChild(chip);
       });
-      wrapper.appendChild(subgenreWrap);
+      section.appendChild(subgenreWrap);
     }
-    grid.appendChild(wrapper);
+
+    const cards = document.createElement('div');
+    cards.className = 'catalogue-grid genre-series-grid';
+    data.items.forEach(item => cards.appendChild(makeCard(item)));
+    section.appendChild(cards);
+    sections.appendChild(section);
   });
+  grid.appendChild(sections);
 }
 function applyGenreFilter(type, value) {
   activeGenreType = type;
