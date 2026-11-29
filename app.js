@@ -908,7 +908,7 @@ if (latestAddedTitle && latestAddedSeries) {
 // Selector de apariencia: paleta y modo se guardan por separado.
 const themeStorageKey = 'after-school-club-theme';
 const themeModeStorageKey = 'after-school-club-theme-mode';
-const availableThemes = ['y2k', 'nickelodeon', 'retro-tv', 'arcade', 'editorial'];
+const availableThemes = ['nickelodeon', 'clan', 'boing', 'disney-channel'];
 const availableModes = ['system', 'light', 'dark'];
 const themeBackdrop = document.getElementById('theme-backdrop');
 const themeOpenButton = document.getElementById('theme-open');
@@ -1003,13 +1003,13 @@ if (systemAppearance) {
   }
 }
 
-let storedTheme = 'retro-tv';
+let storedTheme = 'nickelodeon';
 let storedMode = 'system';
 try {
   const savedTheme = localStorage.getItem(themeStorageKey);
   const savedMode = localStorage.getItem(themeModeStorageKey);
   if (savedTheme && availableThemes.includes(savedTheme)) storedTheme = savedTheme;
-  else if (savedTheme) storedTheme = ({ classic:'retro-tv', pop:'nickelodeon', mediterranean:'editorial', botanical:'y2k', fanzine:'arcade' })[savedTheme] || 'retro-tv';
+  else if (savedTheme) storedTheme = ({ classic:'boing', pop:'nickelodeon', mediterranean:'clan', botanical:'disney-channel', fanzine:'disney-channel', y2k:'disney-channel', 'retro-tv':'boing', arcade:'disney-channel', editorial:'clan' })[savedTheme] || 'nickelodeon';
   if (savedMode && availableModes.includes(savedMode)) storedMode = savedMode;
 } catch { /* Se utilizarán la paleta clásica y el modo automático. */ }
 applyTheme(storedTheme, false);
