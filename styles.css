@@ -722,3 +722,8 @@ body { font-size: 15px; }
   .save-button { min-width:94px; height:32px; padding:0 10px; font-size:9px; }
   .title-save-button { min-height:40px; padding:0 14px; font-size:10px; }
 }
+
+
+/* Portadas subidas: respetar su formato y mostrar la imagen completa */
+.poster-with-image { aspect-ratio: 3 / 4; }
+.poster-image { object-fit: contain; }
