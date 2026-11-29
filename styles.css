@@ -1830,3 +1830,104 @@ body { font-size: 15px; }
   padding-bottom:13px;
   border-bottom:1px solid var(--line);
 }
+
+
+/* Ajuste intermedio de las carátulas en Géneros: tres columnas contenidas. */
+#view-genres .genre-series-grid {
+  grid-template-columns:repeat(3,minmax(0,340px));
+  justify-content:start;
+  gap:clamp(20px,2.4vw,30px);
+}
+@media (max-width:1000px) {
+  #view-genres .genre-series-grid {
+    grid-template-columns:repeat(2,minmax(0,340px));
+    gap:22px;
+  }
+}
+@media (max-width:620px) {
+  #view-genres .genre-series-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+}
+
+/* El mensaje de cierre mantiene una tipografía fija y legible en todos los temas. */
+.site-footer {
+  background:var(--surface-alt);
+}
+.site-footer .footer-signoff,
+.site-footer .footer-made,
+.site-footer .footer-bottom,
+.site-footer .footer-legal-copy p:not(.footer-eyebrow),
+.site-footer .footer-contact-label,
+.site-footer .footer-contact a {
+  font-family:'Lato',Arial,sans-serif;
+}
+
+/* Nickelodeon: el azul eléctrico debe tener presencia real, no quedarse solo en la paleta. */
+:root[data-theme="nickelodeon"] .announcement {
+  background:#0878E8;
+  color:#FFFFFF;
+}
+:root[data-theme="nickelodeon"] .announcement-label,
+:root[data-theme="nickelodeon"] .announcement-note,
+:root[data-theme="nickelodeon"] .announcement-title {
+  color:#FFFFFF;
+}
+:root[data-theme="nickelodeon"] .announcement-divider {
+  color:#B7E600;
+}
+:root[data-theme="nickelodeon"] .footer-contact {
+  background:#0878E8;
+  color:#FFFFFF;
+}
+:root[data-theme="nickelodeon"] .footer-contact h3,
+:root[data-theme="nickelodeon"] .footer-contact a,
+:root[data-theme="nickelodeon"] .footer-contact-label {
+  color:#FFFFFF;
+}
+:root[data-theme="nickelodeon"] .mood-blue {
+  background:#0878E8;
+  color:#FFFFFF;
+}
+
+/* Editorial: el verde botella descrito aparece como color de apoyo visible. */
+:root[data-theme="editorial"] .announcement {
+  background:#315B49;
+}
+:root[data-theme="editorial"] .footer-contact {
+  background:#315B49;
+  color:#F2EDE4;
+}
+:root[data-theme="editorial"] .footer-contact h3,
+:root[data-theme="editorial"] .footer-contact a,
+:root[data-theme="editorial"] .footer-contact-label {
+  color:#F2EDE4;
+}
+
+/* El aviso de última incorporación necesita texto claro sobre el fondo oscuro. */
+:root[data-mode="dark"] .announcement {
+  background:var(--surface-strong);
+  color:var(--text-on-strong);
+}
+:root[data-mode="dark"] .announcement-label,
+:root[data-mode="dark"] .announcement-note,
+:root[data-mode="dark"] .announcement-title {
+  color:var(--text-on-strong);
+  text-shadow:0 1px 2px rgba(0,0,0,.24);
+}
+:root[data-mode="dark"] .announcement-divider {
+  color:var(--coral);
+}
+:root[data-mode="dark"][data-theme="nickelodeon"] .announcement {
+  background:#0757A8;
+}
+:root[data-mode="dark"][data-theme="nickelodeon"] .footer-contact {
+  background:#123D6B;
+}
+:root[data-mode="dark"][data-theme="editorial"] .announcement {
+  background:#18382B;
+}
+:root[data-mode="dark"][data-theme="editorial"] .footer-contact {
+  background:#18382B;
+}
