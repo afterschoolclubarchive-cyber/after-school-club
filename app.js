@@ -15,7 +15,7 @@ const demoItems = [
     subgenresByGenre: { 'Animación': ['Anime', 'Chicas mágicas'], 'Fantasía': ['Sirenas', 'Aventura submarina'], 'Romance': ['Romance juvenil'], 'Musical': ['Música y canciones'] },
     synopsis: 'Lucía, princesa sirena del Pacífico Norte, llega al mundo humano para recuperar la perla mágica que confió años atrás a un chico. Con el poder de la música, tendrá que proteger los reinos submarinos de una amenaza creciente.',
     posterClass: 'poster-mermaid',
-    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/7529b8283fe0283f6a9dfdc7783fe5d2.jpg', // Portada subida al repositorio.
+    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Mermaid%20melody.jpg', // Portada subida al repositorio.
     colour: '#78B9C9',
     // Solo se añadirán fuentes de vídeo cuya inserción y difusión estén autorizadas.
     episodeSources: {}
@@ -37,7 +37,7 @@ const demoItems = [
     subgenresByGenre: { 'Animación': ['Animación de superhéroes'], 'Acción y aventura': ['Superhéroes'], 'Ciencia ficción': ['Futuro distópico'], 'Comedia': ['Humor de aventuras'] },
     synopsis: 'En el año 2772, un meteorito transforma a varios habitantes de Acmetrópolis. Seis descendientes futuristas de los Looney Tunes desarrollan poderes especiales y forman un equipo de superhéroes para proteger la ciudad.',
     posterClass: 'poster-loonatics',
-    posterImage: '', // Añade aquí una ruta como 'images/loonatics.jpg' para usar una portada fotográfica.
+    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Loonatics%20unleashed.jpg', // Portada subida al repositorio.
     colour: '#7785A2',
     episodeSources: {}
   }
@@ -200,7 +200,7 @@ function posterMarkup(item, colour) {
   const rawImage = String(item.posterImage || '').trim();
   // Las portadas pueden vivir en images/ dentro del repositorio o en una URL HTTPS.
   const posterImage = rawImage.startsWith('images/') || rawImage.startsWith('https://') ? rawImage : '';
-  let art = '<span class="poster-symbol">▶</span>';
+  let art = posterImage ? '' : '<span class="poster-symbol">▶</span>';
   if (!posterImage && item.posterClass === 'poster-mermaid') {
     art = `<span class="mermaid-pearl pearl-one"></span><span class="mermaid-pearl pearl-two"></span><span class="mermaid-pearl pearl-three"></span><div class="mermaid-poster-title"><span>MERMAID</span><strong>MELODY</strong><small>PICHI PICHI PITCH</small></div><span class="mermaid-wave">✧　~　✧</span>`;
   } else if (!posterImage && item.posterClass === 'poster-loonatics') {
