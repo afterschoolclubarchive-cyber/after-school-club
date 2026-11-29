@@ -313,7 +313,7 @@ function makeCard(item, options = {}) {
       ${posterMarkup(item, colour)}
       <span class="card-title-meta">${contextLabel ? `<span class="card-context-label">${escapeHtml(contextLabel)}</span>` : ''}<strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.subtitle || 'Una favorita que está esperando su momento')}</small><span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span></span>
     </button>
-    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista" title="${isSaved ? 'Quitar de' : 'Añadir a'} Mi lista"><span class="save-button-icon" aria-hidden="true">${isSaved ? '✓' : '+'}</span><span>${isSaved ? 'En mi lista' : 'Guardar'}</span></button></div>`;
+    <div class="card-footer"><button class="save-button ${isSaved ? 'saved' : ''}" type="button" aria-label="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}" title="${isSaved ? 'Quitar de Mi lista' : 'Añadir a Mi lista'}"><span class="save-button-icon" aria-hidden="true">${isSaved ? '✓' : '+'}</span></button></div>`;
   card.querySelector('.card-open').addEventListener('click', () => openTitle(item));
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
