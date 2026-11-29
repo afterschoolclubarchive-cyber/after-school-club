@@ -1372,3 +1372,144 @@ body { font-size: 15px; }
 @media (prefers-reduced-motion:reduce) {
   .nav-dropdown-menu,.nav-caret { transition:none; }
 }
+
+
+/* Géneros: más espacio para las carátulas y filas de catálogo */
+#view-genres.library-view {
+  max-width: 1600px;
+  padding-left: clamp(28px, 4vw, 72px);
+  padding-right: clamp(28px, 4vw, 72px);
+}
+#view-genres .genre-series-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 34px);
+  padding-top: 0;
+}
+#view-genres .genre-row { margin-bottom: 4px; }
+@media (max-width: 760px) {
+  #view-genres .genre-series-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+}
+
+/* El desplegable de géneros tiene una superficie opaca y legible. */
+.nav-dropdown-menu {
+  background: var(--surface-raised, #fff);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px rgba(20,24,36,.24), 0 3px 9px rgba(20,24,36,.10);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav-dropdown-menu a { background: transparent; }
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible {
+  background: var(--surface-alt);
+}
+
+/* Cinco identidades visuales: no solo cambian los colores, también el lenguaje gráfico. */
+:root[data-theme="y2k"] {
+  --cream:#F8EAF5; --blue:#8ED8E8; --navy:#38254D; --coral:#F04FA4;
+  --yellow:#F7D85C; --lilac:#B6A1F5; --ink:#30233D; --muted:#75647D;
+  --line:rgba(56,37,77,.2); --accent-deep:#C52C83; --surface-alt:#EBDDF0;
+  --muted-deep:#5E4B68; --muted-soft:#95849B; --eyebrow:#8D5C85;
+  --surface-strong:#38254D; --surface-raised:#FFF9FE; --text-on-strong:#FFF8FD;
+  --serif:'DM Serif Display', Georgia, serif; --sans:'Space Grotesk', Arial, sans-serif;
+}
+:root[data-theme="nickelodeon"] {
+  --cream:#FFF4E6; --blue:#0878E8; --navy:#152C55; --coral:#FF6A00;
+  --yellow:#B7E600; --lilac:#8B5CE6; --ink:#202D43; --muted:#5C6B7E;
+  --line:rgba(21,44,85,.2); --accent-deep:#D84B00; --surface-alt:#F8E4C8;
+  --muted-deep:#4C5B70; --muted-soft:#8792A0; --eyebrow:#A94D18;
+  --surface-strong:#152C55; --surface-raised:#FFFFFF; --text-on-strong:#FFFFFF;
+  --serif:'Fredoka', Arial, sans-serif; --sans:'DM Sans', Arial, sans-serif;
+}
+:root[data-theme="retro-tv"] {
+  --cream:#F4E8D0; --blue:#78969A; --navy:#244A52; --coral:#C94B3C;
+  --yellow:#E0B94F; --lilac:#9C8292; --ink:#2D3432; --muted:#6D716A;
+  --line:rgba(36,74,82,.2); --accent-deep:#A83B31; --surface-alt:#E9DCC1;
+  --muted-deep:#555F5B; --muted-soft:#8B8A7E; --eyebrow:#806A50;
+  --surface-strong:#244A52; --surface-raised:#FFF9ED; --text-on-strong:#FDF5E7;
+  --serif:'DM Serif Display', Georgia, serif; --sans:'Lato', Arial, sans-serif;
+}
+:root[data-theme="arcade"] {
+  --cream:#101322; --blue:#6B45E8; --navy:#F2F0FF; --coral:#FF3D81;
+  --yellow:#F5F05A; --lilac:#8A65FF; --ink:#E8E7FF; --muted:#B0B1D0;
+  --line:rgba(0,229,209,.28); --accent-deep:#00E5D1; --surface-alt:#1A1D34;
+  --muted-deep:#C2C1E2; --muted-soft:#9294B8; --eyebrow:#AFA0FF;
+  --surface-strong:#090B17; --surface-raised:#1B1F38; --text-on-strong:#FFFFFF;
+  --serif:'Orbitron', Arial, sans-serif; --sans:'Space Grotesk', Arial, sans-serif;
+}
+:root[data-theme="editorial"] {
+  --cream:#F2EDE4; --blue:#A9B9A8; --navy:#542A3A; --coral:#D69A9A;
+  --yellow:#D5B66B; --lilac:#A99AAA; --ink:#352D2D; --muted:#766B68;
+  --line:rgba(84,42,58,.2); --accent-deep:#8A485B; --surface-alt:#E8DFD5;
+  --muted-deep:#5E5050; --muted-soft:#938782; --eyebrow:#896C6B;
+  --surface-strong:#542A3A; --surface-raised:#FFFCF7; --text-on-strong:#F9F1E8;
+  --serif:'DM Serif Display', Georgia, serif; --sans:'DM Sans', Arial, sans-serif;
+}
+
+/* Oscuros coordinados con cada identidad. */
+:root[data-theme="y2k"][data-mode="dark"] {
+  --cream:#211629; --blue:#6CC7DB; --navy:#FFF0FA; --coral:#FF64B7; --yellow:#F4D65B; --lilac:#A88CF0;
+  --ink:#F4EAF6; --muted:#C6B4CB; --line:rgba(255,255,255,.17); --accent-deep:#FF80C6; --surface-alt:#30203B; --surface-raised:#35243F; --surface-strong:#130D1D; --text-on-strong:#FFF8FD;
+}
+:root[data-theme="nickelodeon"][data-mode="dark"] {
+  --cream:#17233B; --blue:#399AFF; --navy:#FFF7EA; --coral:#FF7A1A; --yellow:#C8F12C; --lilac:#A98AFF;
+  --ink:#F5F1E8; --muted:#C2C8D1; --line:rgba(255,255,255,.17); --accent-deep:#FF9A4A; --surface-alt:#243653; --surface-raised:#293D5D; --surface-strong:#101A2D; --text-on-strong:#FFFFFF;
+}
+:root[data-theme="retro-tv"][data-mode="dark"] {
+  --cream:#202A2B; --blue:#73999B; --navy:#F3E9D7; --coral:#D97868; --yellow:#DAB95D; --lilac:#A28B9C;
+  --ink:#EFE9DD; --muted:#C2BDB1; --line:rgba(255,255,255,.16); --accent-deep:#E39A83; --surface-alt:#2C3938; --surface-raised:#344240; --surface-strong:#172021; --text-on-strong:#FFF8EC;
+}
+:root[data-theme="arcade"][data-mode="dark"] {
+  --cream:#101322; --blue:#6B45E8; --navy:#F2F0FF; --coral:#FF3D81; --yellow:#F5F05A; --lilac:#8A65FF;
+  --ink:#E8E7FF; --muted:#B0B1D0; --line:rgba(0,229,209,.28); --accent-deep:#00E5D1; --surface-alt:#1A1D34; --surface-raised:#1B1F38; --surface-strong:#090B17; --text-on-strong:#FFFFFF;
+}
+:root[data-theme="editorial"][data-mode="dark"] {
+  --cream:#211D21; --blue:#829C8C; --navy:#F5EDE5; --coral:#D99A9A; --yellow:#D4B86F; --lilac:#A99AAA;
+  --ink:#F0E9E1; --muted:#C7BAB4; --line:rgba(255,255,255,.16); --accent-deep:#E0A7A8; --surface-alt:#30272D; --surface-raised:#3A3036; --surface-strong:#171317; --text-on-strong:#FFF8F0;
+}
+
+/* Y2K: cromados, cápsulas y brillos suaves. */
+:root[data-theme="y2k"] .site-header { background:linear-gradient(110deg,#FFF8FD,#E9F7FA 52%,#FBE8F4); border-bottom:2px solid #D7B5D9; }
+:root[data-theme="y2k"] .wordmark-icon { border-radius:12px; transform:rotate(-8deg); background:linear-gradient(135deg,#F7A8D4,#8ED8E8); color:#38254D; box-shadow:inset 0 1px 3px #fff,0 3px 9px #B98FB8; }
+:root[data-theme="y2k"] .nav-link { border-radius:30px; padding:9px 13px; }
+:root[data-theme="y2k"] .nav-link.active { background:#EBDDF0; border-bottom-color:transparent; }
+:root[data-theme="y2k"] .catalogue-card .card-open { border-radius:15px; box-shadow:0 7px 20px rgba(79,45,91,.16); }
+:root[data-theme="y2k"] .catalogue-card .poster { border-radius:15px; }
+:root[data-theme="y2k"] .primary-button,.:root[data-theme="y2k"] .theme-open-button { border-radius:30px; box-shadow:0 5px 0 #C47AA8,0 9px 18px rgba(91,52,98,.18); }
+:root[data-theme="y2k"] .section-heading h2,:root[data-theme="y2k"] .page-intro h1 { letter-spacing:-1.5px; }
+
+/* Nickelodeon: tipografía redondeada, bloques vivos y contornos gruesos. */
+:root[data-theme="nickelodeon"] .site-header { background:#FFF4E6; border-bottom:4px solid #152C55; }
+:root[data-theme="nickelodeon"] .wordmark-icon { border-radius:9px 16px 8px 17px; transform:rotate(-7deg); background:#FF6A00; color:#152C55; box-shadow:3px 3px 0 #B7E600; }
+:root[data-theme="nickelodeon"] .nav-link { padding:9px 11px; border:2px solid transparent; border-radius:12px 5px 12px 5px; }
+:root[data-theme="nickelodeon"] .nav-link:hover,:root[data-theme="nickelodeon"] .nav-link.active { border:2px solid #152C55; background:#B7E600; color:#152C55; }
+:root[data-theme="nickelodeon"] .catalogue-card .card-open { border:3px solid #152C55; border-radius:13px; box-shadow:5px 5px 0 #FF6A00; }
+:root[data-theme="nickelodeon"] .catalogue-card .poster { border-radius:9px; }
+:root[data-theme="nickelodeon"] .primary-button { border:2px solid #152C55; border-radius:12px 5px 12px 5px; box-shadow:5px 5px 0 #B7E600; }
+
+/* Retro TV: marcos de televisor y estética de guía de programación. */
+:root[data-theme="retro-tv"] .site-header { background:#F4E8D0; border-bottom:3px double #244A52; }
+:root[data-theme="retro-tv"] .wordmark-icon { border:2px solid #244A52; border-radius:7px; transform:none; background:#E0B94F; color:#244A52; }
+:root[data-theme="retro-tv"] .nav-link { font-family:'Lato',sans-serif; text-transform:uppercase; font-size:10px; letter-spacing:1px; }
+:root[data-theme="retro-tv"] .announcement { border-bottom:2px solid #C94B3C; }
+:root[data-theme="retro-tv"] .catalogue-card .card-open { border:5px solid #244A52; border-radius:8px; background:#244A52; box-shadow:0 5px 0 rgba(36,74,82,.2); }
+:root[data-theme="retro-tv"] .catalogue-card .poster { border:2px solid #F4E8D0; }
+:root[data-theme="retro-tv"] .primary-button { border:2px solid #244A52; box-shadow:5px 5px 0 #C94B3C; }
+
+/* Arcade: neón, marcos luminosos y tipografía tecnológica. */
+:root[data-theme="arcade"] body { background-image:linear-gradient(rgba(107,69,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(107,69,232,.07) 1px,transparent 1px); background-size:32px 32px; }
+:root[data-theme="arcade"] .site-header { background:#101322; border-bottom:1px solid #00E5D1; box-shadow:0 4px 24px rgba(0,229,209,.1); }
+:root[data-theme="arcade"] .wordmark-icon { border:1px solid #00E5D1; border-radius:5px; transform:none; background:#6B45E8; color:white; box-shadow:0 0 12px rgba(0,229,209,.4); }
+:root[data-theme="arcade"] .nav-link { text-transform:uppercase; font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:.5px; }
+:root[data-theme="arcade"] .nav-link:hover,:root[data-theme="arcade"] .nav-link.active { color:#00E5D1; border-bottom:2px solid #00E5D1; text-shadow:0 0 9px rgba(0,229,209,.55); }
+:root[data-theme="arcade"] .catalogue-card .card-open { border:1px solid #00E5D1; border-radius:4px; box-shadow:0 0 15px rgba(0,229,209,.13); }
+:root[data-theme="arcade"] .catalogue-card .poster { border-radius:3px; }
+:root[data-theme="arcade"] .primary-button { border:1px solid #00E5D1; box-shadow:4px 4px 0 #FF3D81; text-transform:uppercase; }
+
+/* Editorial: retícula limpia, filetes y tipografía de revista. */
+:root[data-theme="editorial"] .site-header { background:#F2EDE4; border-bottom:1px solid #542A3A; }
+:root[data-theme="editorial"] .wordmark-icon { border-radius:2px; transform:none; background:#542A3A; color:#F2EDE4; }
+:root[data-theme="editorial"] .nav-link { text-transform:uppercase; font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:1.3px; }
+:root[data-theme="editorial"] .catalogue-card .card-open { border:1px solid #542A3A; border-radius:0; box-shadow:5px 5px 0 #D6C9BC; }
+:root[data-theme="editorial"] .catalogue-card .poster { border-radius:0; }
+:root[data-theme="editorial"] .section-heading h2,:root[data-theme="editorial"] .genre-section-heading h2 { font-style:italic; }
+:root[data-theme="editorial"] .primary-button { border-radius:0; border-top:1px solid #542A3A; border-bottom:1px solid #542A3A; box-shadow:4px 4px 0 #D69A9A; }
