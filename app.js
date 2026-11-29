@@ -192,6 +192,36 @@ function updateCount() {
   const count = document.getElementById('list-count');
   if (count) count.textContent = savedIds.length;
 }
+
+function slugify(value) {
+  return String(value).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function renderGenreNavMenu() {
+  const menu = document.getElementById('genres-nav-menu');
+  if (!menu) return;
+  const genres = [...new Set(demoItems.filter(item => item.kind === 'series').flatMap(item => item.genres || []))]
+    .sort((a, b) => a.localeCompare(b, 'es'));
+  menu.replaceChildren();
+  genres.forEach(genre => {
+    const link = document.createElement('a');
+    link.href = `#genre-${slugify(genre)}`;
+    link.textContent = genre;
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      showView('genres');
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`genre-${slugify(genre)}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      const dropdown = document.getElementById('genres-nav-dropdown');
+      const trigger = dropdown?.querySelector('.nav-dropdown-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      dropdown?.classList.remove('is-open');
+    });
+    menu.appendChild(link);
+  });
+}
+
 function showView(name) {
   document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -249,18 +279,10 @@ function renderGenres() {
     return;
   }
 
-  const tabs = document.createElement('div');
-  tabs.className = 'genre-tabs';
-  tabs.setAttribute('role', 'tablist');
-  tabs.setAttribute('aria-label', 'Seleccionar género');
-
-  const panel = document.createElement('section');
-  panel.className = 'genre-tab-panel';
-  panel.setAttribute('role', 'tabpanel');
-  panel.id = 'genre-tab-panel';
-
-  const renderPanel = (genre, data, position) => {
-    panel.replaceChildren();
+  entries.forEach(([genre, data], position) => {
+    const section = document.createElement('section');
+    section.className = 'genre-row';
+    section.id = `genre-${slugify(genre)}`;
     const heading = document.createElement('div');
     heading.className = 'genre-section-heading';
     const title = document.createElement('h2');
@@ -269,7 +291,7 @@ function renderGenres() {
     count.className = 'genre-section-count';
     count.textContent = `${data.items.length} ${data.items.length === 1 ? 'SERIE' : 'SERIES'}`;
     heading.append(title, count);
-    panel.appendChild(heading);
+    section.appendChild(heading);
 
     if (data.subgenres.size) {
       const subgenreWrap = document.createElement('div');
@@ -282,49 +304,15 @@ function renderGenres() {
         chip.addEventListener('click', () => applyGenreFilter('subgenre', subgenre));
         subgenreWrap.appendChild(chip);
       });
-      panel.appendChild(subgenreWrap);
+      section.appendChild(subgenreWrap);
     }
 
     const cards = document.createElement('div');
     cards.className = 'catalogue-grid genre-series-grid';
     data.items.forEach(item => cards.appendChild(makeCard(item)));
-    panel.appendChild(cards);
-    panel.setAttribute('aria-labelledby', `genre-tab-${position}`);
-  };
-
-  entries.forEach(([genre, data], position) => {
-    const tab = document.createElement('button');
-    tab.type = 'button';
-    tab.className = 'genre-tab';
-    tab.id = `genre-tab-${position}`;
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', 'genre-tab-panel');
-    tab.setAttribute('aria-selected', position === 0 ? 'true' : 'false');
-    tab.tabIndex = position === 0 ? 0 : -1;
-    tab.textContent = genre;
-    tab.addEventListener('click', () => {
-      tabs.querySelectorAll('.genre-tab').forEach(button => {
-        const active = button === tab;
-        button.setAttribute('aria-selected', active ? 'true' : 'false');
-        button.tabIndex = active ? 0 : -1;
-      });
-      renderPanel(genre, data, position);
-    });
-    tab.addEventListener('keydown', event => {
-      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const buttons = [...tabs.querySelectorAll('.genre-tab')];
-      const current = buttons.indexOf(tab);
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
-        : (current + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
-      buttons[next].click();
-      buttons[next].focus();
-    });
-    tabs.appendChild(tab);
+    section.appendChild(cards);
+    grid.appendChild(section);
   });
-
-  grid.append(tabs, panel);
-  renderPanel(entries[0][0], entries[0][1], 0);
 }
 function applyGenreFilter(type, value) {
   activeGenreType = type;
@@ -758,11 +746,22 @@ function renderAll() {
   renderHomeSections();
   renderSeriesView();
   renderGenres();
+  renderGenreNavMenu();
   renderGrid('my-list-grid', demoItems.filter(item => savedIds.includes(item.id)), 'Tu lista espera su primer favorito.');
   updateCount();
 }
 
-document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', event => {
+  if (button.classList.contains('nav-dropdown-trigger') && window.matchMedia('(hover: none)').matches) {
+    const dropdown = document.getElementById('genres-nav-dropdown');
+    const opening = !dropdown.classList.contains('is-open');
+    dropdown.classList.toggle('is-open', opening);
+    button.setAttribute('aria-expanded', String(opening));
+    if (opening) { event.preventDefault(); return; }
+  }
+  showView(button.dataset.view);
+}));
+
 document.querySelectorAll('[data-open-item]').forEach(button => button.addEventListener('click', () => {
   const item = demoItems.find(entry => entry.id === button.dataset.openItem);
   if (item) openTitle(item);
