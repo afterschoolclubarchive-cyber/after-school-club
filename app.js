@@ -319,7 +319,6 @@ function makeCard(item, options = {}) {
           ${item.synopsis ? `<span class="card-synopsis">${escapeHtml(item.synopsis)}</span>` : ''}
           <span class="card-genre-line">${(item.genres || []).slice(0, 3).map(genre => escapeHtml(genre)).join(' · ')}</span>
         </span>
-        <span class="card-open-hint">VER SERIE ↗</span>
       </span>
     </button>
     <div class="card-footer">
