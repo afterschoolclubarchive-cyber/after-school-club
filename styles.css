@@ -60,6 +60,42 @@
   --muted-deep: #5D7070; --muted-soft: #899391; --eyebrow: #788A83;
   --surface-strong: #355458; --surface-raised: #FFFFFF; --text-on-strong: #F4EBD5;
 }
+
+:root[data-theme="mint"] {
+  --cream: #EEF3EF; --blue: #A9C6BD; --navy: #3D5A54; --coral: #8FB8A6;
+  --yellow: #D9C995; --lilac: #B9C9C5; --ink: #30413D; --muted: #687C75;
+  --line: rgba(61,90,84,.2); --accent-deep: #648E7F; --surface-alt: #E0EAE5;
+  --muted-deep: #586F66; --muted-soft: #879990; --eyebrow: #71877E;
+  --surface-strong: #3D5A54; --surface-raised: #FFFFFF; --text-on-strong: #EEF3EF;
+}
+:root[data-theme="rose"] {
+  --cream: #F5ECEC; --blue: #B8C6D4; --navy: #654A57; --coral: #D19AA0;
+  --yellow: #E2C99A; --lilac: #D0B7C7; --ink: #43363E; --muted: #806D78;
+  --line: rgba(101,74,87,.2); --accent-deep: #A66F7C; --surface-alt: #EBDDE0;
+  --muted-deep: #75616C; --muted-soft: #9C8991; --eyebrow: #927A84;
+  --surface-strong: #654A57; --surface-raised: #FFFFFF; --text-on-strong: #F5ECEC;
+}
+:root[data-theme="cafe"] {
+  --cream: #F1E9DD; --blue: #B5AAA0; --navy: #59483F; --coral: #B9876E;
+  --yellow: #D9BD83; --lilac: #B9A9A2; --ink: #3D332E; --muted: #76675D;
+  --line: rgba(89,72,63,.2); --accent-deep: #936B58; --surface-alt: #E6DACE;
+  --muted-deep: #6D5D53; --muted-soft: #928177; --eyebrow: #86746A;
+  --surface-strong: #59483F; --surface-raised: #FFFFFF; --text-on-strong: #F1E9DD;
+}
+:root[data-theme="sky"] {
+  --cream: #EEF3F8; --blue: #A9C4DF; --navy: #3F5874; --coral: #C18FA0;
+  --yellow: #E6D19A; --lilac: #B8BED8; --ink: #303F52; --muted: #687A90;
+  --line: rgba(63,88,116,.2); --accent-deep: #8C718B; --surface-alt: #DFE8F1;
+  --muted-deep: #5D7087; --muted-soft: #8795A7; --eyebrow: #788BA0;
+  --surface-strong: #3F5874; --surface-raised: #FFFFFF; --text-on-strong: #EEF3F8;
+}
+:root[data-theme="midnight"] {
+  --cream: #EAEAF0; --blue: #A8B5C9; --navy: #3D425B; --coral: #B68D9C;
+  --yellow: #D6C08C; --lilac: #B3AFC9; --ink: #303344; --muted: #6F7285;
+  --line: rgba(61,66,91,.2); --accent-deep: #887A9D; --surface-alt: #DCDDE8;
+  --muted-deep: #60657B; --muted-soft: #898B9D; --eyebrow: #777C94;
+  --surface-strong: #3D425B; --surface-raised: #FFFFFF; --text-on-strong: #EAEAF0;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
@@ -922,6 +958,27 @@ body { font-size: 15px; }
   --cream: #2C3333;
   --coral: #BB8C77; --blue: #6E918C; --lilac: #817788; --yellow: #BEA36D; --accent-deep: #C89D88; --surface-alt: #374142; --surface-strong: #475A59;
 }
+
+:root[data-theme="mint"][data-mode="dark"] {
+  --cream: #293330; --coral: #8EAFA0; --blue: #708D85; --lilac: #778C86; --yellow: #B5A77D;
+  --accent-deep: #A1BCAF; --surface-alt: #343F3B; --surface-strong: #46564F;
+}
+:root[data-theme="rose"][data-mode="dark"] {
+  --cream: #352C32; --coral: #B88D98; --blue: #778292; --lilac: #8E788B; --yellow: #B9A77D;
+  --accent-deep: #C4A0A9; --surface-alt: #40353D; --surface-strong: #584650;
+}
+:root[data-theme="cafe"][data-mode="dark"] {
+  --cream: #332E2A; --coral: #B78F79; --blue: #857A70; --lilac: #8A7B75; --yellow: #BCA777;
+  --accent-deep: #C0A18D; --surface-alt: #403933; --surface-strong: #594A3E;
+}
+:root[data-theme="sky"][data-mode="dark"] {
+  --cream: #29323B; --coral: #BA929E; --blue: #738CA9; --lilac: #8586A6; --yellow: #BDAE7D;
+  --accent-deep: #A8B8D0; --surface-alt: #35404D; --surface-strong: #48596D;
+}
+:root[data-theme="midnight"][data-mode="dark"] {
+  --cream: #292C38; --coral: #A98C9D; --blue: #71829D; --lilac: #817B9D; --yellow: #B5A578;
+  --accent-deep: #AAA2C0; --surface-alt: #373947; --surface-strong: #4B4D63;
+}
 /* Fondo tintado: el color de la paleta también define el ambiente general */
 :root[data-mode="dark"] body {
   background:
@@ -1326,8 +1383,8 @@ body { font-size: 15px; }
 .catalogue-card:focus-within,
 .catalogue-card.show-card-details {
   z-index: 12;
-  transform: translateY(-4px) scale(1.065);
-  box-shadow: 0 16px 34px rgba(20,24,36,.2);
+  transform: translateY(-6px) scale(1.14);
+  box-shadow: 0 22px 42px rgba(20,24,36,.24);
 }
 .catalogue-card:hover .card-open,
 .catalogue-card:focus-within .card-open,
@@ -1338,7 +1395,7 @@ body { font-size: 15px; }
   .catalogue-card:hover,
   .catalogue-card:focus-within,
   .catalogue-card.show-card-details {
-    transform: translateY(-2px) scale(1.025);
+    transform: translateY(-3px) scale(1.055);
   }
 }
 @media (prefers-reduced-motion: reduce) {
