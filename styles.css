@@ -1923,7 +1923,7 @@ body { font-size: 15px; }
   background:#0757A8;
 }
 :root[data-mode="dark"][data-theme="nickelodeon"] .footer-contact {
-  background:#123D6B;
+  background:var(--surface-strong);
 }
 :root[data-mode="dark"][data-theme="editorial"] .announcement {
   background:#18382B;
@@ -2110,3 +2110,17 @@ body { font-size: 15px; }
 .nav-dropdown:hover .nav-caret,
 .nav-dropdown:focus-within .nav-caret,
 .nav-dropdown.is-open .nav-caret { transform:none !important; }
+
+.request-banner-copy a {
+  color:var(--accent-deep);
+  font-weight:900;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+:root[data-theme="nickelodeon"] .request-banner-copy a {
+  color:var(--navy);
+}
+:root[data-mode="dark"] .request-banner-copy a {
+  color:var(--accent-deep);
+}
