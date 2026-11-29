@@ -1316,3 +1316,31 @@ body { font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   .card-hover-overlay,.catalogue-card .poster,.catalogue-card .card-footer { transition: none; }
 }
+
+
+/* Ampliación suave de las carátulas al interactuar */
+.catalogue-card {
+  transform-origin: center center;
+}
+.catalogue-card:hover,
+.catalogue-card:focus-within,
+.catalogue-card.show-card-details {
+  z-index: 12;
+  transform: translateY(-4px) scale(1.065);
+  box-shadow: 0 16px 34px rgba(20,24,36,.2);
+}
+.catalogue-card:hover .card-open,
+.catalogue-card:focus-within .card-open,
+.catalogue-card.show-card-details .card-open {
+  border-radius: 3px;
+}
+@media (max-width: 800px) {
+  .catalogue-card:hover,
+  .catalogue-card:focus-within,
+  .catalogue-card.show-card-details {
+    transform: translateY(-2px) scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-card { transition: none; }
+}
