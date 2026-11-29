@@ -1452,7 +1452,7 @@ body { font-size: 15px; }
 }
 :root[data-theme="nickelodeon"][data-mode="dark"] {
   --cream:#24180F; --blue:#399AFF; --navy:#FFF4E6; --coral:#FF7A1A; --yellow:#C8F12C; --lilac:#FFC17D;
-  --ink:#FFF1E2; --muted:#D9BFA5; --line:rgba(255,244,230,.18); --accent-deep:#FF9A4A; --surface-alt:#382414; --surface-raised:#402B1B; --surface-strong:#0757A8; --text-on-strong:#FFFFFF;
+  --ink:#FFF1E2; --muted:#D9BFA5; --line:rgba(255,244,230,.18); --accent-deep:#FF9A4A; --surface-alt:#382414; --surface-raised:#402B1B; --surface-strong:#0878E8; --text-on-strong:#FFFFFF;
 }
 :root[data-theme="retro-tv"][data-mode="dark"] {
   --cream:#202A2B; --blue:#73999B; --navy:#F3E9D7; --coral:#D97868; --yellow:#DAB95D; --lilac:#A28B9C;
@@ -1855,12 +1855,7 @@ body { font-size: 15px; }
 .site-footer {
   background:var(--surface-alt);
 }
-.site-footer .footer-signoff,
-.site-footer .footer-made,
-.site-footer .footer-bottom,
-.site-footer .footer-legal-copy p:not(.footer-eyebrow),
-.site-footer .footer-contact-label,
-.site-footer .footer-contact a {
+.site-footer .footer-signoff {
   font-family:'Lato',Arial,sans-serif;
 }
 
@@ -2124,3 +2119,14 @@ body { font-size: 15px; }
 :root[data-mode="dark"] .request-banner-copy a {
   color:var(--accent-deep);
 }
+
+#view-genres .genre-title-link {
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+#view-genres .genre-title-link:hover { color:var(--accent-deep); }
