@@ -2130,3 +2130,67 @@ body { font-size: 15px; }
   cursor:pointer;
 }
 #view-genres .genre-title-link:hover { color:var(--accent-deep); }
+
+
+/* Nickelodeon: paleta limpia de crema, azul eléctrico, naranja y verde lima. */
+:root[data-theme="nickelodeon"] {
+  --cream:#FFF6E9;
+  --blue:#0878E8;
+  --navy:#075FB8;
+  --coral:#FF6A00;
+  --yellow:#B7E600;
+  --lilac:#CBE8FF;
+  --ink:#253444;
+  --muted:#586A7A;
+  --line:rgba(37,52,68,.18);
+  --accent-deep:#D94F00;
+  --surface-alt:#FFE8D2;
+  --muted-deep:#405568;
+  --muted-soft:#82919D;
+  --eyebrow:#D94F00;
+  --surface-strong:#0878E8;
+  --surface-raised:#FFFFFF;
+  --text-on-strong:#FFFFFF;
+  --serif:'Fredoka',Arial,sans-serif;
+  --sans:'DM Sans',Arial,sans-serif;
+}
+:root[data-theme="nickelodeon"][data-mode="dark"] {
+  --cream:#151F2D;
+  --blue:#399AFF;
+  --navy:#8BC6FF;
+  --coral:#FF8737;
+  --yellow:#C8F12C;
+  --lilac:#5CAEFF;
+  --ink:#F4F7FA;
+  --muted:#C0CBD6;
+  --line:rgba(235,244,255,.18);
+  --accent-deep:#FF9A4A;
+  --surface-alt:#202F40;
+  --muted-deep:#D5DFE8;
+  --muted-soft:#A8B6C5;
+  --eyebrow:#FFAC69;
+  --surface-strong:#0867C7;
+  --surface-raised:#293B4E;
+  --text-on-strong:#FFFFFF;
+}
+
+/* Carátulas más limpias: sin marco grueso ni sombra desplazada. */
+:root[data-theme="nickelodeon"] .catalogue-card .card-open {
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  box-shadow:none;
+}
+:root[data-theme="nickelodeon"] .catalogue-card .poster,
+:root[data-theme="nickelodeon"] .catalogue-card .poster-image {
+  border:0;
+  border-radius:11px;
+}
+:root[data-theme="nickelodeon"] .catalogue-card .poster::before,
+:root[data-theme="nickelodeon"] .catalogue-card .poster::after {
+  display:none;
+}
+:root[data-theme="nickelodeon"] .catalogue-card:hover .card-open,
+:root[data-theme="nickelodeon"] .catalogue-card:focus-within .card-open {
+  box-shadow:0 8px 20px rgba(8,78,145,.13);
+}
