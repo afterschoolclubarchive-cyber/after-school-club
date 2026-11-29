@@ -654,3 +654,17 @@ body { font-size: 15px; }
   .entry-copy .hero-tagline { font-size: 22px; }
   .entry-copy .hero-description { font-size: 14px; }
 }
+
+
+/* Títulos de episodios: mostrar el nombre completo sin romper la lista */
+.watch-layout .episode-name {
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .watch-layout .episode-name { font-size: 11px; }
+}
