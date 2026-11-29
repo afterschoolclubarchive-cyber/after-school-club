@@ -1245,15 +1245,6 @@ body { font-size: 15px; }
   line-height: 1.4;
   letter-spacing: .45px;
 }
-.card-open-hint {
-  position: absolute;
-  right: 15px;
-  bottom: 13px;
-  color: rgba(255,249,241,.78);
-  font-size: 7px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
 .catalogue-card .card-footer {
   position: absolute;
   z-index: 4;
