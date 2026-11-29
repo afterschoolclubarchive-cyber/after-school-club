@@ -775,7 +775,7 @@ if (latestAddedTitle && latestAddedSeries) {
 // Selector de apariencia: paleta y modo se guardan por separado.
 const themeStorageKey = 'after-school-club-theme';
 const themeModeStorageKey = 'after-school-club-theme-mode';
-const availableThemes = ['classic', 'sunset', 'ocean', 'lavender', 'forest', 'berry', 'retro', 'mint', 'rose', 'cafe', 'sky', 'midnight'];
+const availableThemes = ['classic', 'pop', 'mediterranean', 'botanical', 'fanzine'];
 const availableModes = ['system', 'light', 'dark'];
 const themeBackdrop = document.getElementById('theme-backdrop');
 const themeOpenButton = document.getElementById('theme-open');
