@@ -743,13 +743,19 @@ try {
 
 
 
-// Selector de apariencia: la preferencia se mantiene en este navegador.
+// Selector de apariencia: paleta y modo se guardan por separado.
 const themeStorageKey = 'after-school-club-theme';
-const availableThemes = ['classic', 'sunset', 'ocean', 'lavender'];
+const themeModeStorageKey = 'after-school-club-theme-mode';
+const availableThemes = ['classic', 'sunset', 'ocean', 'lavender', 'forest', 'berry', 'retro'];
+const availableModes = ['system', 'light', 'dark'];
 const themeBackdrop = document.getElementById('theme-backdrop');
 const themeOpenButton = document.getElementById('theme-open');
 const themeCloseButton = document.getElementById('theme-close');
 const themeOptionButtons = [...document.querySelectorAll('[data-theme-choice]')];
+const modeOptionButtons = [...document.querySelectorAll('[data-mode-choice]')];
+const themeModeHint = document.getElementById('theme-mode-hint');
+const systemAppearance = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+let selectedDisplayMode = 'system';
 
 function applyTheme(themeName, persist = true) {
   const selectedTheme = availableThemes.includes(themeName) ? themeName : 'classic';
@@ -759,6 +765,33 @@ function applyTheme(themeName, persist = true) {
   });
   if (persist) {
     try { localStorage.setItem(themeStorageKey, selectedTheme); }
+    catch { /* La paleta cambia aunque el almacenamiento esté bloqueado. */ }
+  }
+}
+
+function applyResolvedDisplayMode() {
+  const resolvedMode = selectedDisplayMode === 'system'
+    ? (systemAppearance && systemAppearance.matches ? 'dark' : 'light')
+    : selectedDisplayMode;
+  document.documentElement.dataset.mode = resolvedMode;
+  document.documentElement.style.colorScheme = resolvedMode;
+  modeOptionButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.modeChoice === selectedDisplayMode));
+  });
+  if (themeModeHint) {
+    themeModeHint.textContent = selectedDisplayMode === 'system'
+      ? 'Automático usa la apariencia configurada en tu dispositivo y sigue sus cambios.'
+      : selectedDisplayMode === 'dark'
+        ? 'La web mantendrá el modo oscuro, aunque cambies el ajuste de tu dispositivo.'
+        : 'La web mantendrá el modo claro, aunque cambies el ajuste de tu dispositivo.';
+  }
+}
+
+function applyDisplayMode(modeName, persist = true) {
+  selectedDisplayMode = availableModes.includes(modeName) ? modeName : 'system';
+  applyResolvedDisplayMode();
+  if (persist) {
+    try { localStorage.setItem(themeModeStorageKey, selectedDisplayMode); }
     catch { /* La apariencia sigue cambiando aunque el almacenamiento esté bloqueado. */ }
   }
 }
@@ -790,15 +823,33 @@ if (themeBackdrop) {
 themeOptionButtons.forEach(button => {
   button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
 });
+modeOptionButtons.forEach(button => {
+  button.addEventListener('click', () => applyDisplayMode(button.dataset.modeChoice));
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeThemePanel();
 });
 
+if (systemAppearance) {
+  const handleSystemAppearanceChange = () => {
+    if (selectedDisplayMode === 'system') applyResolvedDisplayMode();
+  };
+  if (typeof systemAppearance.addEventListener === 'function') {
+    systemAppearance.addEventListener('change', handleSystemAppearanceChange);
+  } else if (typeof systemAppearance.addListener === 'function') {
+    systemAppearance.addListener(handleSystemAppearanceChange);
+  }
+}
+
 let storedTheme = 'classic';
+let storedMode = 'system';
 try {
   const savedTheme = localStorage.getItem(themeStorageKey);
+  const savedMode = localStorage.getItem(themeModeStorageKey);
   if (savedTheme && availableThemes.includes(savedTheme)) storedTheme = savedTheme;
-} catch { /* Se utilizará la paleta clásica si el almacenamiento está bloqueado. */ }
+  if (savedMode && availableModes.includes(savedMode)) storedMode = savedMode;
+} catch { /* Se utilizarán la paleta clásica y el modo automático. */ }
 applyTheme(storedTheme, false);
+applyDisplayMode(storedMode, false);
 
 renderAll();
