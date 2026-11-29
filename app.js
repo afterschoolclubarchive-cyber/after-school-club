@@ -10,6 +10,10 @@ const demoItems = [
       { number: 1, episodeCount: 52, label: 'Temporada 1 (Pichi Pichi Pitch)' },
       { number: 2, episodeCount: 39, label: 'Temporada 2 (Pure)' }
     ],
+    episodeTitles: {
+      1: ["Las lágrimas de la perla","Sentimientos inconfesables","Sentimientos contradictorios","Princesa solitaria","Un beso gélido","Amor a la luz de las velas","Celos de sirena","Sentimientos congelados","Una melodía robada","Huellas del pasado","El anillo de los deseos","Corazones desencontrados","El ritual de la sirena","Recuerdos bajo el cielo estrellado","Una promesa en la playa","Sentimientos ocultos","Un beso fugaz","Una joven visitante","Tentaciones de verano","Una carta de amor del mar","Un pequeño primer amor","Una chica deslumbrante","Fiebre de amor","Soñando con ser la novia","El chico a la luz de la luna","La canción de Karen","Corazón ingenuo","Lazos","Una confesión enmascarada","La mirada gélida","Una trampa peligrosa","Los sueños son del color del amor","Incidente en el parque de atracciones","La sirena perdida","La canción de la tristeza","Bebé querido","La pareja rumoreada","Un regalo de Navidad","P en P (Pánico en Pearl Piari)","Una épica batalla del primer sueño de Año Nuevo","Amor entre adultos","El lugar de una lágrima","Canción de sospecha","Un milagro en una noche nevada","Sentimientos de pareja","Adiós","Una invitación oscura","La pesadilla de Kaito","Latido del corazón","La oscuridad del corazón","La verdad resucitada","El último beso"],
+      2: ["Mañana de separación","Aquel horizonte","Melodía aguamarina","Una premonición de felicidad","Maestro","El joven","Corazón robado","El fin de los recuerdos","Estudio de amor","Sentimientos restantes","Los sentimientos de su hermano","La luz de la sirena marina","Su secreto","Voz desde la oscuridad","Oración de los siete mares","¡Vacaciones de verano! ¡Reunámonos todos!","Celebración de una noche de verano","Laberinto de estrellas","Canción de curación","Detectives del amor","Intrusión del amor","Ladrón de recuerdos","Sentimientos ocultos","¡Ojalá...!","Fortuna del amor","Debut de idol","Hermanas separadas","El jardín de flores de Seira","La melancolía de los ángeles","Abrázame...","La última carta de amor","Recuerdos desaparecidos en el mar","Corazón inquieto","Tentaciones de una pluma blanca","En lugar de una despedida...","El fin de la desesperación","Hacia el castillo en el cielo...","Batalla en Nochebuena","Hacia ese sueño"]
+    },
     genres: ['Animación', 'Fantasía', 'Romance', 'Musical'],
     subgenres: ['Anime', 'Chicas mágicas', 'Sirenas', 'Aventura submarina', 'Romance juvenil', 'Música y canciones'],
     subgenresByGenre: { 'Animación': ['Anime', 'Chicas mágicas'], 'Fantasía': ['Sirenas', 'Aventura submarina'], 'Romance': ['Romance juvenil'], 'Musical': ['Música y canciones'] },
@@ -32,6 +36,10 @@ const demoItems = [
       { number: 1, episodeCount: 13 },
       { number: 2, episodeCount: 13 }
     ],
+    episodeTitles: {
+      1: ["Lunáticos sobre hielo","El ataque de los Fuz-Z","La capa de Black Velvet","Problemas climáticos","Yendo bajo tierra","El cometa viene","El mundo es mi circo","Detengan el mundo, que me quiero bajar","Sypher","Tiempo después del tiempo","La amenaza de Neurona","Acmegeddon — Parte 1","Acmegeddon — Parte 2"],
+      2: ["Los secretos de la super espada del guardián","El maléfico delfín","Yo soy eslamático","El heredero del trono","Negocios de la familia","Héroe por accidente","El cazador","Vinieron del espacio","Apocalypso","Mentiras rosas","El músico villano","La caída de Blanc — Parte 1","La caída de Blanc — Parte 2"]
+    },
     genres: ['Animación', 'Acción y aventura', 'Ciencia ficción', 'Comedia'],
     subgenres: ['Animación de superhéroes', 'Superhéroes', 'Futuro distópico', 'Humor de aventuras'],
     subgenresByGenre: { 'Animación': ['Animación de superhéroes'], 'Acción y aventura': ['Superhéroes'], 'Ciencia ficción': ['Futuro distópico'], 'Comedia': ['Humor de aventuras'] },
@@ -39,6 +47,29 @@ const demoItems = [
     posterClass: 'poster-loonatics',
     posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Loonatics%20unleashed.jpg', // Portada subida al repositorio.
     colour: '#7785A2',
+    episodeSources: {}
+  },
+  {
+    id: 'linterna-verde-serie-animada',
+    kind: 'series',
+    title: 'Linterna Verde: La serie animada',
+    originalTitle: 'Green Lantern: The Animated Series',
+    subtitle: 'EE. UU. · 2011–2013 · 1 temporada · 26 episodios',
+    year: '2011–2013',
+    episodes: '1 temporada · 26 episodios',
+    seasons: [
+      { number: 1, episodeCount: 26, label: 'Temporada 1' }
+    ],
+    episodeTitles: {
+      1: ["Este es mi poder — Parte 1","Este es mi poder — Parte 2","Presos","En el abismo","Heredera al trono","Planeta perdido","Juicio","El miedo mismo","En el amor y en la guerra","Cambio de régimen","Club de vuelo","Invasión","Regreso","El nuevo chico","Reinicio","Linterna a vapor","Esperanza azul","Prisionero de Sinestro","Pérdida","Furia fría","Babel","El amor es un campo de batalla","Larfleeze","Marcada","Ranx","Materia oscura"]
+    },
+    genres: ['Animación', 'Acción y aventura', 'Ciencia ficción', 'Drama'],
+    subgenres: ['Superhéroes', 'Aventura espacial', 'Cómic superheroico'],
+    subgenresByGenre: { 'Animación': ['Animación de superhéroes'], 'Acción y aventura': ['Superhéroes'], 'Ciencia ficción': ['Aventura espacial'], 'Drama': ['Cómic superheroico'] },
+    synopsis: 'Hal Jordan y Kilowog recorren los confines del espacio de los Guardianes a bordo de una nave experimental. Junto a Razer y Aya, tendrán que enfrentarse al Cuerpo de los Linternas Rojos y a nuevas amenazas que ponen en peligro el equilibrio de la galaxia.',
+    posterClass: 'poster-greenlantern',
+    posterImage: 'https://raw.githubusercontent.com/afterschoolclubarchive-cyber/after-school-club/main/Linterna%20verde.jpg',
+    colour: '#39885E',
     episodeSources: {}
   }
 ];
@@ -311,9 +342,16 @@ function renderHomeSections() {
     getRecommendations().forEach(item => recommendedGrid.appendChild(makeCard(item, { mode: 'recommend' })));
   }
 }
-function makeEpisodeButton(seasonNumber, episodeNumber, activeEpisode) {
+function episodeTitleText(item, seasonNumber, episodeNumber) {
+  const titles = item.episodeTitles?.[Number(seasonNumber)];
+  const title = Array.isArray(titles) ? titles[Number(episodeNumber) - 1] : '';
+  return typeof title === 'string' ? title : '';
+}
+function makeEpisodeButton(item, seasonNumber, episodeNumber, activeEpisode) {
   const number = String(episodeNumber).padStart(2, '0');
-  return `<button class="episode-button${episodeNumber === activeEpisode ? ' active' : ''}" type="button" data-season="${seasonNumber}" data-episode="${episodeNumber}" aria-label="Temporada ${seasonNumber}, episodio ${number}"><span class="episode-number">${number}</span><span>Episodio ${number}</span><span class="episode-play">▶</span></button>`;
+  const title = episodeTitleText(item, seasonNumber, episodeNumber);
+  const label = title || `Episodio ${number}`;
+  return `<button class="episode-button${episodeNumber === activeEpisode ? ' active' : ''}" type="button" data-season="${seasonNumber}" data-episode="${number}" aria-label="Temporada ${seasonNumber}, episodio ${number}: ${escapeHtml(label)}"><span class="episode-number">${number}</span><span class="episode-name">${escapeHtml(label)}</span><span class="episode-play">▶</span></button>`;
 }
 function renderTitlePage(item) {
   const titleView = document.getElementById('view-title');
@@ -325,7 +363,7 @@ function renderTitlePage(item) {
   const initialSeason = progress.lastSeason;
   const initialEpisode = progress.lastEpisode;
   const initialSeasonInfo = getSeason(item, initialSeason);
-  const episodeButtons = Array.from({ length: Number(initialSeasonInfo.episodeCount || 0) }, (_, index) => makeEpisodeButton(initialSeason, index + 1, initialEpisode)).join('');
+  const episodeButtons = Array.from({ length: Number(initialSeasonInfo.episodeCount || 0) }, (_, index) => makeEpisodeButton(item, initialSeason, index + 1, initialEpisode)).join('');
   const seasonSelector = seasons.length > 1
     ? `<label class="season-select-label" for="season-select">Temporada <select id="season-select" class="season-select">${seasons.map(season => `<option value="${season.number}" ${Number(season.number) === initialSeason ? 'selected' : ''}>${escapeHtml(season.label || `Temporada ${season.number}`)}</option>`).join('')}</select></label>`
     : `<span class="single-season-label">${escapeHtml(seasons[0].label || 'Temporada 1')}</span>`;
@@ -382,7 +420,7 @@ function renderEpisodeList(item, seasonNumber, activeEpisode) {
   const list = document.getElementById('episode-list');
   if (!list) return;
   const season = getSeason(item, seasonNumber);
-  list.innerHTML = Array.from({ length: Number(season.episodeCount || 0) }, (_, index) => makeEpisodeButton(Number(season.number), index + 1, activeEpisode)).join('');
+  list.innerHTML = Array.from({ length: Number(season.episodeCount || 0) }, (_, index) => makeEpisodeButton(item, Number(season.number), index + 1, activeEpisode)).join('');
   list.querySelectorAll('.episode-button').forEach(button => {
     button.addEventListener('click', () => selectEpisode(item, Number(button.dataset.season), Number(button.dataset.episode)));
   });
@@ -402,7 +440,7 @@ function renderEpisodeActions(item, seasonNumber, episodeNumber) {
     buttonLabel = 'Siguiente temporada →';
     nextTarget = { season: Number(nextSeason.number), episode: 1 };
   }
-  actions.innerHTML = `<div class="episode-action-meta"><strong>${escapeHtml(currentSeason.label || `Temporada ${currentSeason.number}`)} · Episodio ${String(episodeNumber).padStart(2, '0')}</strong><span>de ${currentSeason.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="next-episode-button" id="next-episode" ${nextTarget ? '' : 'disabled'}>${buttonLabel}</button></div>`;
+  actions.innerHTML = `<div class="episode-action-meta"><strong>${escapeHtml(episodeLabelText(item, seasonNumber, episodeNumber))}</strong><span>de ${currentSeason.episodeCount}</span></div><div class="episode-action-buttons"><button type="button" class="next-episode-button" id="next-episode" ${nextTarget ? '' : 'disabled'}>${buttonLabel}</button></div>`;
   const nextButton = actions.querySelector('#next-episode');
   if (nextTarget) nextButton.addEventListener('click', () => selectEpisode(item, nextTarget.season, nextTarget.episode));
 }
@@ -442,9 +480,12 @@ function getDriveFileId(input) {
 }
 function episodeLabelText(item, seasonNumber, episodeNumber) {
   const season = getSeason(item, seasonNumber);
+  const number = String(episodeNumber).padStart(2, '0');
+  const title = episodeTitleText(item, seasonNumber, episodeNumber);
+  const episodeLabel = title ? `Episodio ${number} — ${title}` : `Episodio ${number}`;
   return getSeasons(item).length > 1
-    ? `${season.label || `Temporada ${seasonNumber}`} · Episodio ${String(episodeNumber).padStart(2, '0')}`
-    : `Episodio ${String(episodeNumber).padStart(2, '0')}`;
+    ? `${season.label || `Temporada ${seasonNumber}`} · ${episodeLabel}`
+    : episodeLabel;
 }
 function renderDrivePlayer(player, item, seasonNumber, episodeNumber, fileId) {
   const episodeLabel = episodeLabelText(item, seasonNumber, episodeNumber);
