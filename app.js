@@ -228,24 +228,7 @@ function makeCard(item, options = {}) {
   card.querySelector('.save-button').addEventListener('click', () => {
     savedIds = savedIds.includes(item.id) ? savedIds.filter(id => id !== item.id) : [...savedIds, item.id];
     saveSaved();
-    
-// Pantalla de bienvenida independiente: se muestra al entrar por primera vez en cada pestaña.
-const entryScreen = document.getElementById('entry-screen');
-const appShell = document.getElementById('app-shell');
-const enterPlatformButton = document.getElementById('enter-platform');
-const enteredSessionKey = 'after-school-club-entered-session';
-function enterPlatform() {
-  if (entryScreen) entryScreen.hidden = true;
-  if (appShell) appShell.hidden = false;
-  try { sessionStorage.setItem(enteredSessionKey, '1'); } catch { /* La navegación sigue funcionando sin sessionStorage. */ }
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-if (enterPlatformButton) enterPlatformButton.addEventListener('click', enterPlatform);
-try {
-  if (sessionStorage.getItem(enteredSessionKey) === '1') enterPlatform();
-} catch { /* Si el almacenamiento está bloqueado, se muestra la bienvenida. */ }
-
-renderAll();
+    renderAll();
   });
   return card;
 }
@@ -641,4 +624,21 @@ if (clearGenreFilter) clearGenreFilter.addEventListener('click', () => {
   activeGenreType = 'genre';
   renderSeriesView();
 });
+
+// Pantalla de bienvenida: el botón abre la plataforma y recuerda la entrada en esta pestaña.
+const entryScreen = document.getElementById('entry-screen');
+const appShell = document.getElementById('app-shell');
+const enterPlatformButton = document.getElementById('enter-platform');
+const enteredSessionKey = 'after-school-club-entered-session';
+function enterPlatform() {
+  if (entryScreen) entryScreen.hidden = true;
+  if (appShell) appShell.hidden = false;
+  try { sessionStorage.setItem(enteredSessionKey, '1'); } catch { /* La entrada sigue funcionando aunque el almacenamiento esté bloqueado. */ }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+if (enterPlatformButton) enterPlatformButton.addEventListener('click', enterPlatform);
+try {
+  if (sessionStorage.getItem(enteredSessionKey) === '1') enterPlatform();
+} catch { /* Si el almacenamiento está bloqueado, se muestra la bienvenida. */ }
+
 renderAll();

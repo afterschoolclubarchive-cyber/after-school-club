@@ -521,3 +521,86 @@ h1,h2,h3,p { margin-top:0; }
   .entry-bottomline { justify-content: center; }
   .entry-bottomline span:first-child, .entry-bottomline span:last-child { display: none; }
 }
+
+
+/* Version 15.1: tamaños de lectura y controles ligeramente ampliados */
+body { font-size: 15px; }
+.announcement { min-height: 34px; font-size: 10px; letter-spacing: 1.7px; }
+.site-header { min-height: 88px; }
+.wordmark { gap: 12px; }
+.wordmark-icon { width: 42px; height: 42px; font-size: 11px; }
+.wordmark-text { font-size: 21px; }
+.main-nav { gap: clamp(16px, 2.6vw, 36px); }
+.nav-link { padding: 11px 0; font-size: 13px; letter-spacing: .45px; }
+.list-count { width: 20px; height: 20px; font-size: 11px; }
+.header-note { font-size: 9px; letter-spacing: 1.3px; }
+.eyebrow { font-size: 10px; letter-spacing: 1.7px; }
+.section-heading h2 { font-size: 39px; }
+.section-index { font-size: 9px; }
+.page-intro h1 { font-size: clamp(50px, 6.4vw, 76px); }
+.page-intro > p:last-child { font-size: 15px; }
+.catalogue-grid { gap: 22px; }
+.card-title-meta strong, .card-meta h3 { font-size: 21px; }
+.card-title-meta small, .card-meta p { font-size: 11px; line-height: 1.5; }
+.card-genre-line { font-size: 10px; }
+.save-button { width: 36px; height: 36px; flex-basis: 36px; font-size: 20px; }
+.card-footer { min-height: 42px; }
+.details-button, .shelf-link { font-size: 12px; }
+.recommendation-note { font-size: 13px; line-height: 1.75; }
+.dedicated-search-control { min-height: 66px; }
+.dedicated-search-control input { font-size: 16px; }
+.search-page-hint { font-size: 13px; }
+.genre-card strong { font-size: clamp(23px, 2.6vw, 30px); }
+.genre-card small, .genre-subgenre-chip { font-size: 11px; }
+.genre-footnote { font-size: 12px; }
+.primary-button { padding: 16px 22px; font-size: 12px; }
+.episode-button { padding: 12px 9px; font-size: 12px; }
+.watch-layout .episode-button { font-size: 13px; }
+.player-placeholder p { font-size: 14px; }
+.player-placeholder small, .local-file-note { font-size: 11px; }
+.drive-link-label { font-size: 11px; }
+.drive-link-input { min-height: 42px; font-size: 13px; }
+.live-tv-copy > p:not(.eyebrow), .live-tv-status { font-size: 14px; }
+.live-guide-empty p { font-size: 13px; }
+.footer-signoff, .footer-made { font-size: 9px; }
+.footer-eyebrow, .footer-contact-label { font-size: 10px; }
+.footer-legal-copy p:not(.footer-eyebrow) { font-size: 12px; line-height: 1.8; }
+.footer-legal-copy .footer-legal-small { font-size: 11px; }
+.footer-contact h3 { font-size: 24px; }
+.footer-contact a { font-size: 12px; }
+.entry-top-note, .entry-bottomline span { font-size: 9px; letter-spacing: 1.5px; }
+.entry-wordmark .wordmark-text { font-size: 23px; }
+.entry-wordmark .wordmark-icon { width: 45px; height: 45px; }
+.entry-copy .eyebrow { font-size: 11px; margin-bottom: 24px; }
+.entry-copy h1 { font-size: clamp(58px, 7.1vw, 94px); letter-spacing: -2.5px; }
+.entry-copy .hero-tagline { font-size: clamp(21px, 2.2vw, 26px); }
+.entry-copy .hero-description { max-width: 470px; font-size: 16px; line-height: 1.8; }
+.entry-button { min-width: 285px; min-height: 58px; font-size: 13px; }
+.entry-copy .hero-footnote { font-size: 9px; letter-spacing: 1.5px; }
+.entry-screen .hero-art { min-height: 405px; transform: scale(1.08); }
+@media (max-width: 800px) {
+  .site-header { min-height: 88px; }
+  .main-nav { gap: 10px; }
+  .nav-link { font-size: 12px; }
+  .entry-screen .hero-art { min-height: 280px; transform: scale(.9); }
+  .entry-copy h1 { font-size: clamp(54px, 9vw, 76px); }
+  .entry-copy .hero-description { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .announcement { font-size: 9px; }
+  .wordmark-text { font-size: 19px; }
+  .main-nav { overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+  .nav-link { flex: 0 0 auto; font-size: 12px; }
+  .section-heading h2 { font-size: 32px; }
+  .card-title-meta strong, .card-meta h3 { font-size: 17px; }
+  .card-title-meta small, .card-meta p { font-size: 10px; }
+  .entry-screen { padding-top: 24px; padding-bottom: 20px; }
+  .entry-copy .eyebrow { font-size: 9px; }
+  .entry-copy h1 { font-size: 61px; }
+  .entry-copy .hero-tagline { font-size: 22px; }
+  .entry-copy .hero-description { font-size: 14px; }
+  .entry-button { min-height: 56px; font-size: 12px; }
+  .entry-screen .hero-art { height: 275px; min-height: 275px; margin-top: -6px; transform: scale(.82); }
+  .entry-bottomline span { font-size: 8px; }
+  .footer-legal-copy p:not(.footer-eyebrow) { font-size: 11px; }
+}
