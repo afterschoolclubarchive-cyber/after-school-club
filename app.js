@@ -743,6 +743,13 @@ try {
 
 
 
+// El aviso superior siempre muestra la última serie incluida en el catálogo.
+const latestAddedSeries = demoItems.filter(item => item.kind === 'series').slice(-1)[0];
+const latestAddedTitle = document.getElementById('latest-added-title');
+if (latestAddedTitle && latestAddedSeries) {
+  latestAddedTitle.textContent = latestAddedSeries.title;
+}
+
 // Selector de apariencia: paleta y modo se guardan por separado.
 const themeStorageKey = 'after-school-club-theme';
 const themeModeStorageKey = 'after-school-club-theme-mode';
