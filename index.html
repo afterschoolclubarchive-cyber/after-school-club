@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18.7">
-  <script defer src="app.js?v=18.3"></script>
+  <link rel="stylesheet" href="styles.css?v=18.8">
+  <script defer src="app.js?v=18.4"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -45,7 +45,12 @@
   </section>
 
   <div id="app-shell" hidden>
-  <div class="announcement">TU PROGRAMACIÓN PARA DESPUÉS DE CLASE YA ESTÁ LISTA</div>
+  <div class="announcement" aria-label="Última incorporación al catálogo">
+    <span class="announcement-label">LO ÚLTIMO EN LLEGAR</span>
+    <span class="announcement-divider" aria-hidden="true">·</span>
+    <strong class="announcement-title" id="latest-added-title">Fanboy y Chum Chum</strong>
+    <span class="announcement-note">YA EN EL CLUB</span>
+  </div>
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="Inicio de After School Club">
       <span class="wordmark-icon">ASC</span>
