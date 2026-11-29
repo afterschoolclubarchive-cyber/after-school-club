@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18.2">
-  <script defer src="app.js?v=18.1"></script>
+  <link rel="stylesheet" href="styles.css?v=18.3">
+  <script defer src="app.js?v=18.2"></script>
 </head>
 <body>
   <section class="entry-screen" id="entry-screen" aria-label="Bienvenida a After School Club">
@@ -59,8 +59,45 @@
       <button class="nav-link" data-view="live-tv">TV en directo</button>
       <button class="nav-link" data-view="my-list">Mi lista <span class="list-count" id="list-count">0</span></button>
     </nav>
-    <div class="header-note">DESPUÉS DE CLASE · SIEMPRE</div>
+    <div class="header-tools">
+      <button class="theme-open-button" id="theme-open" type="button" aria-label="Personalizar los colores" aria-haspopup="dialog" aria-expanded="false">
+        <span class="theme-open-icon" aria-hidden="true">◐</span><span>Tema</span>
+      </button>
+      <div class="header-note">DESPUÉS DE CLASE · SIEMPRE</div>
+    </div>
   </header>
+
+  <div class="theme-backdrop" id="theme-backdrop" hidden>
+    <section class="theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-dialog-title" aria-describedby="theme-dialog-description">
+      <div class="theme-dialog-heading">
+        <div>
+          <p class="eyebrow">HAZ TUYO EL CLUB</p>
+          <h2 id="theme-dialog-title">Elige tus colores.</h2>
+          <p class="theme-dialog-description" id="theme-dialog-description">Prueba distintas paletas y quédate con la que más te guste.</p>
+        </div>
+        <button class="theme-close-button" id="theme-close" type="button" aria-label="Cerrar selector de apariencia">×</button>
+      </div>
+      <div class="theme-options" role="group" aria-label="Paletas de colores">
+        <button class="theme-option" type="button" data-theme-choice="classic" aria-pressed="true">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F5F0E7"></span><span style="background:#41465B"></span><span style="background:#D99B91"></span><span style="background:#AFC6D9"></span></span>
+          <span class="theme-option-copy"><strong>Clásico</strong><small>La paleta original, cálida y pastel.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="sunset" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F7EEE5"></span><span style="background:#684D4E"></span><span style="background:#D28B70"></span><span style="background:#D8B8A7"></span></span>
+          <span class="theme-option-copy"><strong>Atardecer</strong><small>Terracota, arena y tonos empolvados.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="ocean" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#EDF3F2"></span><span style="background:#294B59"></span><span style="background:#79AAA3"></span><span style="background:#A8C8D0"></span></span>
+          <span class="theme-option-copy"><strong>Océano</strong><small>Azules suaves y verde agua.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-choice="lavender" aria-pressed="false">
+          <span class="theme-preview" aria-hidden="true"><span style="background:#F2EFF6"></span><span style="background:#4C4563"></span><span style="background:#C494B2"></span><span style="background:#B8C5D9"></span></span>
+          <span class="theme-option-copy"><strong>Lavanda</strong><small>Lilas, malvas y azul grisáceo.</small></span><span class="theme-option-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+      <p class="theme-dialog-footnote">Tu elección se guarda en este navegador. Puedes cambiarla cuando quieras.</p>
+    </section>
+  </div>
 
   <main>
     <section class="view active" id="view-home">
